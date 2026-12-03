@@ -38,7 +38,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: radial-gradient(circle at 20% 10%, rgba(99,102,241,0.22), transparent 40%),
@@ -46,7 +46,9 @@
                   var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
+    :focus-visible { outline: 2.5px solid var(--cyan); outline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
     .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
@@ -76,7 +78,8 @@
     .vr-preview-left svg { width: 30px; height: 30px; }
     .vr-preview-actions { display: flex; align-items: center; gap: 10px; }
     .vr-btn-back {
-      padding: 7px 14px;
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.22);
       font-size: 0.82rem;
@@ -84,6 +87,7 @@
       color: #e2e8f0;
     }
     .vr-btn-book {
+      display: inline-flex; align-items: center; min-height: 44px;
       padding: 8px 16px;
       border-radius: 8px;
       background: #e11d48;
@@ -175,6 +179,7 @@
       margin-bottom: 28px;
     }
     .ftab {
+      min-height: 44px;
       padding: 10px 18px;
       border-radius: 10px;
       background: var(--glass);
@@ -216,6 +221,7 @@
       margin: 18px 0 36px;
     }
     .toggle-btn {
+      min-height: 44px;
       padding: 8px 18px;
       border-radius: 999px;
       border: none;
@@ -255,6 +261,10 @@
       .hero, .fpanel.active, .saas-pricing-grid { grid-template-columns: 1fr; }
       .saas-links { display: none; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -264,6 +274,9 @@
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <rect width="48" height="48" rx="12" fill="#0B1120"/>
         <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="38" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="10" cy="38" r="1.5" fill="#475569"/>
         <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
         <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
         <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
@@ -314,21 +327,21 @@
           <h3>Zero-Config Deployments</h3>
           <p>Push to main and NorthGrid automatically provisions preview environments, runs integration tests, and rolls out zero-downtime releases across edge regions.</p>
         </div>
-        <img src="../assets/images/saas-team.jpg" alt="Tech team collaborating on deployment">
+        <img src="../assets/images/saas-team.jpg" alt="Tech team collaborating on deployment" loading="lazy">
       </div>
       <div class="fpanel" id="fpanel-canada">
         <div>
           <h3>100% Canadian Data Centres</h3>
           <p>Keep sensitive healthcare, fintech, and enterprise customer records strictly inside Toronto and Montreal data centres with PIPEDA compliance built in.</p>
         </div>
-        <img src="../assets/images/saas-hero.jpg" alt="Canadian cloud infrastructure">
+        <img src="../assets/images/saas-hero.jpg" alt="Canadian cloud infrastructure" loading="lazy">
       </div>
       <div class="fpanel" id="fpanel-telemetry">
         <div>
           <h3>Sub-Second Latency Tracing</h3>
           <p>Inspect API bottlenecks, database queries, and error spikes in real time without stitching together five separate monitoring tools.</p>
         </div>
-        <img src="../assets/images/designer-workspace.jpg" alt="Real-time telemetry dashboard">
+        <img src="../assets/images/designer-workspace.jpg" alt="Real-time telemetry dashboard" loading="lazy">
       </div>
     </section>
 

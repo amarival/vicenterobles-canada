@@ -15,7 +15,7 @@
     onScroll();
   }
 
-  // 2. Mobile Hamburger Drawer
+  // 2. Mobile Hamburger Drawer (with focus & Escape key management)
   const hamburger = document.querySelector('[data-menu-toggle]');
   const mobileMenu = document.querySelector('[data-mobile-menu]');
   if (hamburger && mobileMenu) {
@@ -26,11 +26,26 @@
       mobileMenu.classList.toggle('open', isOpen);
       hamburger.setAttribute('aria-expanded', String(isOpen));
       document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (isOpen) {
+        const firstLink = mobileMenu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
     };
 
     hamburger.addEventListener('click', () => toggleMenu());
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => toggleMenu(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        toggleMenu(false);
+        hamburger.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && mobileMenu.classList.contains('open')) {
+        toggleMenu(false);
+      }
     });
   }
 
@@ -240,7 +255,9 @@
           btn.textContent = `${slot.replace(' EST', '')} (Booked)`;
         } else {
           btn.textContent = slot.replace(' EST', '');
-          if (callTimeInput.value === slot) btn.classList.add('selected');
+          const isSelected = callTimeInput.value === slot;
+          if (isSelected) btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', String(isSelected));
           btn.addEventListener('click', () => {
             callTimeInput.value = slot;
             renderTimeSlots(dateStr);
@@ -290,7 +307,9 @@
           btn.classList.add('unavailable');
           btn.setAttribute('aria-disabled', 'true');
         } else {
-          if (callDateInput.value === dateStr) btn.classList.add('selected');
+          const isSelected = callDateInput.value === dateStr;
+          if (isSelected) btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', String(isSelected));
           btn.addEventListener('click', () => {
             callDateInput.value = dateStr;
             callTimeInput.value = '';

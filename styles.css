@@ -119,6 +119,12 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
 }
 
 body {
@@ -159,6 +165,7 @@ a {
   font-weight: 600;
   font-size: 0.95rem;
   padding: 12px 22px;
+  min-height: 44px;
   border-radius: 10px;
   border: 1.5px solid transparent;
   cursor: pointer;
@@ -1010,8 +1017,9 @@ a {
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  padding: 7px 12px;
-  font-size: 0.8rem;
+  padding: 10px 14px;
+  min-height: 44px;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
@@ -1175,8 +1183,8 @@ a {
 }
 
 .cal-nav-btn {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--bg-alt);
@@ -1216,7 +1224,7 @@ a {
 }
 
 .cal-day {
-  height: 38px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid transparent;
   background: var(--bg-alt);
@@ -1279,6 +1287,7 @@ a {
 
 .time-slot-btn {
   padding: 10px 8px;
+  min-height: 44px;
   border-radius: 8px;
   border: 1.5px solid var(--border);
   background: #ffffff;
@@ -1456,6 +1465,8 @@ a {
   }
   .hamburger {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
   }
   .portfolio-grid,
   .pricing-grid,
@@ -1464,12 +1475,54 @@ a {
     grid-template-columns: 1fr;
   }
   .hero {
-    padding: 60px 0 72px;
+    padding: 56px 0 68px;
+  }
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
   .section {
-    padding: 64px 0;
+    padding: 60px 0;
   }
   .callout-box {
-    padding: 36px 24px;
+    padding: 32px 20px;
+  }
+  .email-copy-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .booking-form-card {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 0 16px;
+  }
+  .brand-wordmark strong {
+    font-size: 0.95rem;
+  }
+  .calendar-widget {
+    padding: 12px 10px;
+  }
+  .calendar-weekdays,
+  .calendar-days {
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
