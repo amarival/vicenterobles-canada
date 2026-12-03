@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="12" fill="#0B1120"/>
+  <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#1E293B" stroke-width="1.5"/>
+  <!-- Subtle web-grid accent -->
+  <circle cx="10" cy="10" r="1.5" fill="#334155"/>
+  <circle cx="38" cy="10" r="1.5" fill="#334155"/>
+  <circle cx="10" cy="38" r="1.5" fill="#334155"/>
+  <!-- Stylized geometric maple-leaf accent (top-right) -->
+  <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
+  <!-- Crisp VR Monogram -->
+  <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
+  <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
+</svg>
