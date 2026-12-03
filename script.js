@@ -215,7 +215,7 @@
       const dayOfWeek = selectedDate.getDay(); // 0=Sun, 2=Tue, 6=Sat
 
       if (dayOfWeek === 2) {
-        callError.textContent = 'Calls are not available on Tuesdays. Please choose Monday, Wednesday, Thursday, or Friday.';
+        callError.textContent = 'We are closed on Tuesdays. Please choose Monday, Wednesday, Thursday, or Friday.';
         callError.classList.add('visible');
         return;
       }
