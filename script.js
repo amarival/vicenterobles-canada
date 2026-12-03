@@ -159,24 +159,176 @@
     }
   }
 
-  // 6. Box 2: Solicit a Call Form Handler (No Tuesdays or Weekends)
+  // 6. Box 2: Solicit a Call Form Handler (Interactive Calendar + Time Slots)
   const solicitCallForm = document.getElementById('solicitCallForm');
   if (solicitCallForm) {
+    // You can pre-mark any already-booked dates/times here (YYYY-MM-DD: ['6:00 PM EST'])
+    const BOOKED_CALL_SLOTS = {};
+    const CALL_TIME_SLOTS = [
+      '5:00 PM EST', '5:30 PM EST', '6:00 PM EST', '6:30 PM EST',
+      '7:00 PM EST', '7:30 PM EST', '8:00 PM EST', '8:30 PM EST'
+    ];
+
     const callDateInput = document.getElementById('callDate');
+    const callTimeInput = document.getElementById('callTimeSlot');
+    const calMonthLabel = document.getElementById('calMonthLabel');
+    const calDaysGrid = document.getElementById('calDaysGrid');
+    const calPrevBtn = document.getElementById('calPrevBtn');
+    const calNextBtn = document.getElementById('calNextBtn');
+    const selectedDateLabel = document.getElementById('selectedDateLabel');
+    const timeSlotsGrid = document.getElementById('timeSlotsGrid');
+
     const callError = document.getElementById('callFormError');
     const callConfirm = document.getElementById('callFormConfirmation');
     const callMailtoRetry = document.getElementById('callMailtoRetry');
     const copyCallBtn = document.getElementById('copyCallBtn');
 
-    if (callDateInput) {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      callDateInput.min = `${yyyy}-${mm}-${dd}`;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
+    let latestCallText = '';
+
+    function getLocalBookedSlots() {
+      try {
+        return JSON.parse(localStorage.getItem('vr_booked_slots') || '{}');
+      } catch {
+        return {};
+      }
     }
 
-    let latestCallText = '';
+    function saveLocalBookedSlot(dateStr, timeSlot) {
+      const stored = getLocalBookedSlots();
+      if (!stored[dateStr]) stored[dateStr] = [];
+      if (!stored[dateStr].includes(timeSlot)) stored[dateStr].push(timeSlot);
+      try {
+        localStorage.setItem('vr_booked_slots', JSON.stringify(stored));
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    function getBookedForDate(dateStr) {
+      const preset = BOOKED_CALL_SLOTS[dateStr] || [];
+      const local = getLocalBookedSlots()[dateStr] || [];
+      return new Set([...preset, ...local]);
+    }
+
+    function isDateAvailable(dateObj) {
+      if (dateObj < today) return false;
+      const dow = dateObj.getDay();
+      // Only Mon (1), Wed (3), Thu (4), Fri (5). Closed on Tue (2), Sat (6), Sun (0).
+      return dow === 1 || dow === 3 || dow === 4 || dow === 5;
+    }
+
+    function renderTimeSlots(dateStr) {
+      timeSlotsGrid.innerHTML = '';
+      const booked = dateStr ? getBookedForDate(dateStr) : new Set();
+
+      CALL_TIME_SLOTS.forEach((slot) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'time-slot-btn';
+        const isTaken = booked.has(slot);
+
+        if (!dateStr) {
+          btn.disabled = true;
+          btn.textContent = slot.replace(' EST', '');
+          btn.title = 'Select an available date first';
+        } else if (isTaken) {
+          btn.disabled = true;
+          btn.textContent = `${slot.replace(' EST', '')} (Booked)`;
+        } else {
+          btn.textContent = slot.replace(' EST', '');
+          if (callTimeInput.value === slot) btn.classList.add('selected');
+          btn.addEventListener('click', () => {
+            callTimeInput.value = slot;
+            renderTimeSlots(dateStr);
+          });
+        }
+        timeSlotsGrid.appendChild(btn);
+      });
+    }
+
+    function renderCalendar() {
+      const monthDate = new Date(viewYear, viewMonth, 1);
+      calMonthLabel.textContent = monthDate.toLocaleDateString('en-CA', {
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const isCurrentMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+      calPrevBtn.disabled = isCurrentMonth;
+
+      calDaysGrid.innerHTML = '';
+      const firstDayOffset = monthDate.getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDayOffset; i++) {
+        const empty = document.createElement('span');
+        empty.className = 'cal-day empty';
+        calDaysGrid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(viewYear, viewMonth, day);
+        const yyyy = cellDate.getFullYear();
+        const mm = String(cellDate.getMonth() + 1).padStart(2, '0');
+        const dd = String(cellDate.getDate()).padStart(2, '0');
+        const dateStr = `${yyyy}-${mm}-${dd}`;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = String(day);
+
+        const bookedCount = getBookedForDate(dateStr).size;
+        const available = isDateAvailable(cellDate) && bookedCount < CALL_TIME_SLOTS.length;
+
+        if (!available) {
+          btn.disabled = true;
+          btn.classList.add('unavailable');
+          btn.setAttribute('aria-disabled', 'true');
+        } else {
+          if (callDateInput.value === dateStr) btn.classList.add('selected');
+          btn.addEventListener('click', () => {
+            callDateInput.value = dateStr;
+            callTimeInput.value = '';
+            selectedDateLabel.textContent = cellDate.toLocaleDateString('en-CA', {
+              weekday: 'short',
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric'
+            });
+            renderCalendar();
+            renderTimeSlots(dateStr);
+          });
+        }
+        calDaysGrid.appendChild(btn);
+      }
+    }
+
+    calPrevBtn.addEventListener('click', () => {
+      if (calPrevBtn.disabled) return;
+      viewMonth--;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear--;
+      }
+      renderCalendar();
+    });
+
+    calNextBtn.addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear++;
+      }
+      renderCalendar();
+    });
+
+    renderCalendar();
+    renderTimeSlots('');
 
     solicitCallForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -187,11 +339,11 @@
       const email = document.getElementById('callEmail').value.trim();
       const phone = document.getElementById('callPhone').value.trim();
       const dateStr = callDateInput.value;
-      const timeSlot = document.getElementById('callTimeSlot').value;
+      const timeSlot = callTimeInput.value;
       const notes = document.getElementById('callNotes').value.trim();
 
       if (!name || !email || !phone || !dateStr || !timeSlot) {
-        callError.textContent = 'Please enter your name, email, phone number, date, and time to schedule a call.';
+        callError.textContent = 'Please enter your name, email, phone number, and select an available date and time.';
         callError.classList.add('visible');
         return;
       }
@@ -212,15 +364,8 @@
 
       const [y, m, d] = dateStr.split('-').map(Number);
       const selectedDate = new Date(y, m - 1, d);
-      const dayOfWeek = selectedDate.getDay(); // 0=Sun, 2=Tue, 6=Sat
-
-      if (dayOfWeek === 2) {
-        callError.textContent = 'We are closed on Tuesdays. Please choose Monday, Wednesday, Thursday, or Friday.';
-        callError.classList.add('visible');
-        return;
-      }
-      if (dayOfWeek === 0 || dayOfWeek === 6) {
-        callError.textContent = 'Calls are only available on Mon, Wed, Thu & Fri (5:00 PM – 9:00 PM EST). Please pick a valid weekday.';
+      if (!isDateAvailable(selectedDate)) {
+        callError.textContent = 'That date is not available. Please select Monday, Wednesday, Thursday, or Friday.';
         callError.classList.add('visible');
         return;
       }
@@ -231,6 +376,9 @@
         month: 'long',
         day: 'numeric'
       });
+
+      saveLocalBookedSlot(dateStr, timeSlot);
+      renderTimeSlots(dateStr);
 
       const subject = `Call Scheduled: ${name} — ${formattedDate} at ${timeSlot}`;
       const bodyLines = [
