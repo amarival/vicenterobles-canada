@@ -66,7 +66,7 @@
         <span class="section-eyebrow" style="color:#fb7185;">Start Your Project</span>
         <h1>Tell Me About the Website You Want</h1>
         <p>
-          Share your business goals, preferred style, and pages you need. Consultation calls are available <strong>weekdays from 5:00 PM – 9:00 PM EST</strong>, or you can email me directly at <strong>vicente.roblesagguirre@gemail.com</strong>.
+          You can complete your entire website project directly through email at <strong>vicente.roblesagguirre@gemail.com</strong> — no call required. Prefer to talk? Use the separate <strong>Solicit a Call</strong> box below (available Mon, Wed, Thu &amp; Fri, 5:00 PM – 9:00 PM EST; no Tuesday calls).
         </p>
       </div>
     </section>
@@ -82,8 +82,9 @@
           </div>
 
           <div class="info-item">
-            <h3>Weekday Call Availability</h3>
-            <p>Monday – Friday, 5:00 PM – 9:00 PM EST</p>
+            <h3>Optional Call Availability</h3>
+            <p>Mon, Wed, Thu &amp; Fri: 5:00 PM – 9:00 PM EST</p>
+            <p style="font-size:0.86rem; font-weight:500; color:var(--accent); margin-top:4px;">No calls on Tuesdays or weekends. Calls are completely optional—you can do everything via email.</p>
           </div>
 
           <div class="info-item">
@@ -102,51 +103,117 @@
           </div>
         </aside>
 
-        <!-- Right Interactive Inquiry Form -->
-        <div class="booking-form-card">
-          <form id="bookingForm" class="form-grid" novalidate>
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="clientName">Your Name *</label>
-                <input type="text" id="clientName" name="clientName" placeholder="e.g., Alex Tremblay" required>
+        <!-- Right Column: Separate Email Inquiry & Solicit a Call Boxes -->
+        <div class="booking-forms-stack">
+          <!-- Box 1: Email Inquiry -->
+          <div class="booking-form-card">
+            <div class="form-card-header">
+              <h2>1. Send an Email</h2>
+              <p>Complete your entire website project directly through email—no call needed.</p>
+            </div>
+
+            <form id="bookingForm" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="clientName">Your Name *</label>
+                  <input type="text" id="clientName" name="clientName" placeholder="e.g., Alex Tremblay" required>
+                </div>
+                <div class="form-group">
+                  <label for="clientEmail">Your Email *</label>
+                  <input type="email" id="clientEmail" name="clientEmail" placeholder="alex@yourbusiness.ca" required>
+                </div>
               </div>
+
               <div class="form-group">
-                <label for="clientEmail">Your Email *</label>
-                <input type="email" id="clientEmail" name="clientEmail" placeholder="alex@yourbusiness.ca" required>
+                <label for="projectDetails">Describe the Website You Want *</label>
+                <textarea id="projectDetails" name="projectDetails" placeholder="Tell me about your business, which of the 4 sample styles you liked most (if any), the pages/features you need, and whether you're interested in the Monthly ($30/mo) or Yearly ($300/yr) hosting &amp; care plan..." required></textarea>
+              </div>
+
+              <div id="formError" class="form-error" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+                Send Email
+              </button>
+            </form>
+
+            <div id="formConfirmation" class="form-confirmation" role="status" aria-live="polite">
+              <h4>Your email draft is ready!</h4>
+              <p>
+                Your default email app should open with your message pre-filled to <strong>vicente.roblesagguirre@gemail.com</strong>. If you use webmail (like Gmail or Outlook in your browser), click the button below to copy your full message and paste it directly.
+              </p>
+              <div class="confirmation-actions">
+                <button type="button" id="copyInquiryBtn" class="btn btn-dark">Copy Message &amp; Email Address</button>
+                <a id="mailtoRetry" href="mailto:vicente.roblesagguirre@gemail.com" class="btn btn-outline">Open Email App Again</a>
               </div>
             </div>
+          </div>
 
-            <div class="form-group">
-              <label for="callTime">Preferred Weekday Call Time (Optional)</label>
-              <select id="callTime" name="callTime">
-                <option value="Email only">Email only (no call needed right now)</option>
-                <option value="Weekday 5:00–6:00 PM EST">Weekday 5:00 – 6:00 PM EST</option>
-                <option value="Weekday 6:00–7:00 PM EST">Weekday 6:00 – 7:00 PM EST</option>
-                <option value="Weekday 7:00–8:00 PM EST">Weekday 7:00 – 8:00 PM EST</option>
-                <option value="Weekday 8:00–9:00 PM EST">Weekday 8:00 – 9:00 PM EST</option>
-              </select>
+          <!-- Box 2: Solicit a Call -->
+          <div class="booking-form-card" id="solicit-call">
+            <div class="form-card-header">
+              <h2>2. Solicit a Call (Optional)</h2>
+              <p>Want to talk live? Select a date and time (Mon, Wed, Thu &amp; Fri, 5:00 PM – 9:00 PM EST • No Tuesday calls). Email and phone number are required to schedule.</p>
             </div>
 
-            <div class="form-group">
-              <label for="projectDetails">Describe the Website You Want *</label>
-              <textarea id="projectDetails" name="projectDetails" placeholder="Tell me about your business, which of the 4 sample styles you liked most (if any), the pages/features you need, and whether you're interested in the Monthly ($30/mo) or Yearly ($300/yr) hosting &amp; care plan..." required></textarea>
-            </div>
+            <form id="solicitCallForm" class="form-grid" novalidate>
+              <div class="form-group">
+                <label for="callName">Your Name *</label>
+                <input type="text" id="callName" name="callName" placeholder="e.g., Alex Tremblay" required>
+              </div>
 
-            <div id="formError" class="form-error" role="alert"></div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="callEmail">Your Email *</label>
+                  <input type="email" id="callEmail" name="callEmail" placeholder="alex@yourbusiness.ca" required>
+                </div>
+                <div class="form-group">
+                  <label for="callPhone">Your Phone Number *</label>
+                  <input type="tel" id="callPhone" name="callPhone" placeholder="(416) 555-0199" required>
+                </div>
+              </div>
 
-            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
-              Send Email
-            </button>
-          </form>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="callDate">Select Date * (No Tuesdays)</label>
+                  <input type="date" id="callDate" name="callDate" required>
+                </div>
+                <div class="form-group">
+                  <label for="callTimeSlot">Select Time * (EST)</label>
+                  <select id="callTimeSlot" name="callTimeSlot" required>
+                    <option value="">Choose a time...</option>
+                    <option value="5:00 PM EST">5:00 PM EST</option>
+                    <option value="5:30 PM EST">5:30 PM EST</option>
+                    <option value="6:00 PM EST">6:00 PM EST</option>
+                    <option value="6:30 PM EST">6:30 PM EST</option>
+                    <option value="7:00 PM EST">7:00 PM EST</option>
+                    <option value="7:30 PM EST">7:30 PM EST</option>
+                    <option value="8:00 PM EST">8:00 PM EST</option>
+                    <option value="8:30 PM EST">8:30 PM EST</option>
+                  </select>
+                </div>
+              </div>
 
-          <div id="formConfirmation" class="form-confirmation" role="status" aria-live="polite">
-            <h4>Your email draft is ready!</h4>
-            <p>
-              Your default email app should open with your message pre-filled to <strong>vicente.roblesagguirre@gemail.com</strong>. If you use webmail (like Gmail or Outlook in your browser), click the button below to copy your full message and paste it directly.
-            </p>
-            <div class="confirmation-actions">
-              <button type="button" id="copyInquiryBtn" class="btn btn-dark">Copy Message &amp; Email Address</button>
-              <a id="mailtoRetry" href="mailto:vicente.roblesagguirre@gemail.com" class="btn btn-outline">Open Email App Again</a>
+              <div class="form-group">
+                <label for="callNotes">Quick Note (Optional)</label>
+                <input type="text" id="callNotes" name="callNotes" placeholder="e.g., Restaurant website redesign / questions about pricing">
+              </div>
+
+              <div id="callFormError" class="form-error" role="alert"></div>
+
+              <button type="submit" class="btn btn-dark btn-lg" style="width:100%;">
+                Solicit a Call
+              </button>
+            </form>
+
+            <div id="callFormConfirmation" class="form-confirmation" role="status" aria-live="polite">
+              <h4>Your call request email is ready!</h4>
+              <p>
+                Your email app should open with a scheduled call notification to <strong>vicente.roblesagguirre@gemail.com</strong> including your selected date, time, email, and phone number. If you use webmail, copy the request below.
+              </p>
+              <div class="confirmation-actions">
+                <button type="button" id="copyCallBtn" class="btn btn-dark">Copy Call Request &amp; Email Address</button>
+                <a id="callMailtoRetry" href="mailto:vicente.roblesagguirre@gemail.com" class="btn btn-outline">Open Email App Again</a>
+              </div>
             </div>
           </div>
         </div>
@@ -192,7 +259,7 @@
           <h4>Contact &amp; Hours</h4>
           <ul class="footer-links">
             <li><a href="mailto:vicente.roblesagguirre@gemail.com">vicente.roblesagguirre@gemail.com</a></li>
-            <li>Calls: Weekdays, 5:00 PM – 9:00 PM EST</li>
+            <li>Optional Calls: Mon, Wed–Fri, 5:00 PM – 9:00 PM EST (No Tuesdays)</li>
             <li>Toronto, ON • Serving Clients Across Canada</li>
           </ul>
         </div>

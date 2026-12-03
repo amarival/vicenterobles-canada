@@ -1075,12 +1075,35 @@ a {
   color: var(--text);
 }
 
+.booking-forms-stack {
+  display: grid;
+  gap: 28px;
+}
+
 .booking-form-card {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 32px;
   box-shadow: var(--shadow-md);
+}
+
+.form-card-header {
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-card-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.form-card-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
 .form-grid {

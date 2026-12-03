@@ -75,7 +75,27 @@
     });
   });
 
-  // 5. Booking Inquiry Form Handler
+  // Helper for copying text with fallback
+  async function copyTextWithFeedback(btn, text, successLabel) {
+    if (!text) return;
+    const original = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+    }
+    btn.textContent = successLabel;
+    setTimeout(() => {
+      btn.textContent = original;
+    }, 2500);
+  }
+
+  // 5. Box 1: Email Inquiry Form Handler
   const bookingForm = document.getElementById('bookingForm');
   if (bookingForm) {
     const errorBox = document.getElementById('formError');
@@ -92,7 +112,6 @@
 
       const name = document.getElementById('clientName').value.trim();
       const email = document.getElementById('clientEmail').value.trim();
-      const callTime = document.getElementById('callTime').value;
       const details = document.getElementById('projectDetails').value.trim();
 
       if (!name || !email || !details) {
@@ -108,16 +127,15 @@
         return;
       }
 
-      const subject = `Website Project Inquiry from ${name} (${callTime})`;
+      const subject = `Website Project Inquiry (Email) from ${name}`;
       const bodyLines = [
         `Hi Vicente,`,
         ``,
-        `I would like to discuss a custom website build.`,
+        `I would like to start a custom website project via email.`,
         ``,
         `--- Client Details ---`,
         `Name: ${name}`,
         `Email: ${email}`,
-        `Preferred Weekday Call Time (5:00 PM - 9:00 PM EST): ${callTime}`,
         ``,
         `--- Website Requirements & Vision ---`,
         details,
@@ -131,29 +149,118 @@
       mailtoRetry.setAttribute('href', mailtoHref);
       confirmBox.classList.add('visible');
 
-      // Open default email client
       window.location.href = mailtoHref;
     });
 
     if (copyFallbackBtn) {
-      copyFallbackBtn.addEventListener('click', async () => {
-        if (!latestFormattedText) return;
-        const original = copyFallbackBtn.textContent;
-        try {
-          await navigator.clipboard.writeText(latestFormattedText);
-          copyFallbackBtn.textContent = 'Message & Email Copied!';
-        } catch {
-          const area = document.createElement('textarea');
-          area.value = latestFormattedText;
-          document.body.appendChild(area);
-          area.select();
-          document.execCommand('copy');
-          document.body.removeChild(area);
-          copyFallbackBtn.textContent = 'Message & Email Copied!';
-        }
-        setTimeout(() => {
-          copyFallbackBtn.textContent = original;
-        }, 2500);
+      copyFallbackBtn.addEventListener('click', () => {
+        copyTextWithFeedback(copyFallbackBtn, latestFormattedText, 'Message & Email Copied!');
+      });
+    }
+  }
+
+  // 6. Box 2: Solicit a Call Form Handler (No Tuesdays or Weekends)
+  const solicitCallForm = document.getElementById('solicitCallForm');
+  if (solicitCallForm) {
+    const callDateInput = document.getElementById('callDate');
+    const callError = document.getElementById('callFormError');
+    const callConfirm = document.getElementById('callFormConfirmation');
+    const callMailtoRetry = document.getElementById('callMailtoRetry');
+    const copyCallBtn = document.getElementById('copyCallBtn');
+
+    if (callDateInput) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      callDateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+
+    let latestCallText = '';
+
+    solicitCallForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      callError.classList.remove('visible');
+      callError.textContent = '';
+
+      const name = document.getElementById('callName').value.trim();
+      const email = document.getElementById('callEmail').value.trim();
+      const phone = document.getElementById('callPhone').value.trim();
+      const dateStr = callDateInput.value;
+      const timeSlot = document.getElementById('callTimeSlot').value;
+      const notes = document.getElementById('callNotes').value.trim();
+
+      if (!name || !email || !phone || !dateStr || !timeSlot) {
+        callError.textContent = 'Please enter your name, email, phone number, date, and time to schedule a call.';
+        callError.classList.add('visible');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        callError.textContent = 'Please enter a valid email address.';
+        callError.classList.add('visible');
+        return;
+      }
+
+      const digits = phone.replace(/\D/g, '');
+      if (digits.length < 7) {
+        callError.textContent = 'Please enter a valid phone number.';
+        callError.classList.add('visible');
+        return;
+      }
+
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const selectedDate = new Date(y, m - 1, d);
+      const dayOfWeek = selectedDate.getDay(); // 0=Sun, 2=Tue, 6=Sat
+
+      if (dayOfWeek === 2) {
+        callError.textContent = 'Calls are not available on Tuesdays. Please choose Monday, Wednesday, Thursday, or Friday.';
+        callError.classList.add('visible');
+        return;
+      }
+      if (dayOfWeek === 0 || dayOfWeek === 6) {
+        callError.textContent = 'Calls are only available on Mon, Wed, Thu & Fri (5:00 PM – 9:00 PM EST). Please pick a valid weekday.';
+        callError.classList.add('visible');
+        return;
+      }
+
+      const formattedDate = selectedDate.toLocaleDateString('en-CA', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      const subject = `Call Scheduled: ${name} — ${formattedDate} at ${timeSlot}`;
+      const bodyLines = [
+        `Hi Vicente,`,
+        ``,
+        `Someone has solicited a consultation call on your website:`,
+        ``,
+        `--- Scheduled Call Details ---`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone Number: ${phone}`,
+        `Date: ${formattedDate}`,
+        `Time: ${timeSlot}`,
+        notes ? `Topic / Notes: ${notes}` : `Topic / Notes: (Not specified)`,
+        ``,
+        `Sent via Vicente Robles Canada`
+      ];
+      const body = bodyLines.join('\n');
+      latestCallText = `To: ${TARGET_EMAIL}\nSubject: ${subject}\n\n${body}`;
+
+      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      callMailtoRetry.setAttribute('href', mailtoHref);
+      callConfirm.classList.add('visible');
+
+      window.location.href = mailtoHref;
+    });
+
+    if (copyCallBtn) {
+      copyCallBtn.addEventListener('click', () => {
+        copyTextWithFeedback(copyCallBtn, latestCallText, 'Call Request & Email Copied!');
       });
     }
   }
