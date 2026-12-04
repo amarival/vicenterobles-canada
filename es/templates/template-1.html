@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Maison Laurent — Alta cocina y café | Ejemplo Vicente Robles Canada</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-Regular.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/assets/fonts/PlayfairDisplay-Regular.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/assets/fonts/PlayfairDisplay-Italic.woff2') format('woff2');
+      font-weight: 400; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/assets/fonts/PlayfairDisplay-Bold.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
+    }
+
+    :root {
+      --bg: #0c0a09;
+      --surface: #171412;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #fafaf9;
+      --muted: #a8a29e;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+    :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    .vr-preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .vr-preview-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .vr-preview-left svg { width: 30px; height: 30px; }
+    .vr-preview-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .vr-btn-back {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .vr-btn-back:hover { background: rgba(255,255,255,0.08); }
+    .vr-btn-book {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .vr-btn-book:hover { background: #be123c; }
+
+    .resto-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .resto-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .resto-links { display: flex; gap: 28px; font-size: 0.9rem; color: var(--muted); }
+    .resto-links a:hover { color: var(--gold); }
+    .gold-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover, .gold-btn.solid { background: var(--gold); color: #0c0a09; }
+
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      padding: 72px 0;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12,10,9,0.92) 38%, rgba(12,10,9,0.55) 100%), url('/assets/images/restaurant-hero.jpg') center/cover no-repeat;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 620px; }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
+    .hero p { color: #d6d3d1; font-size: 1.06rem; margin-bottom: 30px; }
+
+    .section { padding: 88px 0; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 12px; }
+    .menu-tabs { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 36px; }
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 20px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .menu-grid { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .menu-grid.active { display: grid; }
+    .menu-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .menu-item h3 { font-family: 'Playfair Display', serif; font-size: 1.22rem; margin-bottom: 6px; }
+    .menu-item p { font-size: 0.9rem; color: var(--muted); }
+    .menu-price { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+    .story-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .story-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--border); }
+
+    .reserve-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .reserve-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .reserve-form input, .reserve-form select {
+      background: #0c0a09;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #ffffff;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .reserve-form .full { grid-column: 1 / -1; }
+    .reserve-msg {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 12px 14px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: #fef08a;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .resto-links { display: none; }
+      .menu-grid.active, .story-grid, .reserve-box, .reserve-form { grid-template-columns: 1fr; }
+      .reserve-box { padding: 28px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vr-preview-bar">
+    <a href="/es/" class="vr-preview-left">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#0B1120"/>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="38" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="10" cy="38" r="1.5" fill="#475569"/>
+        <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
+        <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
+        <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
+      </svg>
+      <span>Volver a Vicente Robles Canada</span>
+    </a>
+    <div class="vr-preview-actions">
+      <span style="font-size:0.78rem; color:#94a3b8;">Solo un sitio de ejemplo — el tuyo puede personalizarse por completo</span>
+      <a href="/es/#portfolio" class="vr-btn-back">← Todos los ejemplos</a>
+      <a href="/es/booking.html" class="vr-btn-book">¿Quieres un sitio así? Reserva ahora</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="resto-nav">
+      <a href="#" class="resto-brand">MAISON LAURENT</a>
+      <div class="resto-links">
+        <a href="#menu">Menú</a>
+        <a href="#story">El espacio</a>
+        <a href="#reserve">Reservas</a>
+      </div>
+      <a href="/es/booking.html" class="gold-btn">Reservar mesa</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">King Street West • Toronto</span>
+        <h1>Gastronomía canadiense de temporada, <em>de noche.</em></h1>
+        <p>Desde espresso matutino y hojaldres artesanales hasta un menú degustación íntimo de siete tiempos elaborado con granjas de Ontario y pesca costera.</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="/es/booking.html" class="gold-btn solid">Reservar mesa</a>
+          <a href="#menu" class="gold-btn">Explorar menú</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="container">
+      <span class="eyebrow">Selección culinaria</span>
+      <h2 class="section-title">Menú degustación y café</h2>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="dinner" type="button">Cena degustación</button>
+        <button class="tab-btn" data-tab="cafe" type="button">Café artesanal</button>
+        <button class="tab-btn" data-tab="wine" type="button">Vinos y cócteles</button>
+      </div>
+
+      <div class="menu-grid active" id="tab-dinner">
+        <div class="menu-item">
+          <div>
+            <h3>Crudo de vieiras de Digby</h3>
+            <p>Aguachile de espino amarillo, aceite de puerro asado, arroz silvestre crujiente de Ontario.</p>
+          </div>
+          <span class="menu-price">$28</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Pato Muscovy madurado</h3>
+            <p>Jugo de grosella negra, puré de tupinambo asado, brotes de abeto encurtidos.</p>
+          </div>
+          <span class="menu-price">$54</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Agnolotti de rebozuelos silvestres</h3>
+            <p>Queso Comté añejado 36 meses, emulsión de mantequilla tostada, trufa negra.</p>
+          </div>
+          <span class="menu-price">$38</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Ribeye AAA a la brasa</h3>
+            <p>Bordalesa de tuétano, puré de papa ahumado, maitake sellado.</p>
+          </div>
+          <span class="menu-price">$76</span>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="tab-cafe">
+        <div class="menu-item">
+          <div>
+            <h3>Cortado de origen único</h3>
+            <p>Tueste etíope de lote pequeño, leche entera orgánica o bebida de avena.</p>
+          </div>
+          <span class="menu-price">$6</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Kouign-amann de arce y cardamomo</h3>
+            <p>Hojaldre caramelizado glaseado con jarabe de arce oscuro de Quebec.</p>
+          </div>
+          <span class="menu-price">$8</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Tostada de salmón ahumado</h3>
+            <p>Pan de masa madre rústico, crème fraîche de eneldo, alcaparras crujientes.</p>
+          </div>
+          <span class="menu-price">$21</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Éclair de matcha y pistacho</h3>
+            <p>Crema diplomática de matcha ceremonial de Uji, pistacho siciliano tostado.</p>
+          </div>
+          <span class="menu-price">$11</span>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="tab-wine">
+        <div class="menu-item">
+          <div>
+            <h3>Pinot Noir de la península del Niágara</h3>
+            <p>Reserva 2021 • Cereza roja sedosa, notas de bosque, roble francés sutil.</p>
+          </div>
+          <span class="menu-price">$24 / copa</span>
+        </div>
+        <div class="menu-item">
+          <div>
+            <h3>Old Fashioned de cedro ahumado</h3>
+            <p>Whisky de centeno canadiense, bíter de arce, humo de cedro.</p>
+          </div>
+          <span class="menu-price">$22</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="section" style="padding-top:0;">
+    <div class="container story-grid">
+      <div class="story-photos">
+        <img src="/assets/images/restaurant-interior.jpg" alt="Salón elegante iluminado con velas" loading="lazy">
+        <img src="/assets/images/restaurant-dish.jpg" alt="Plato de alta cocina emplatedo con detalle" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">El ambiente</span>
+        <h2 class="section-title">Arquitectura íntima, noches sin prisa</h2>
+        <p style="color:var(--muted); margin-bottom:20px;">
+          Diseñado alrededor de un hogar abierto y una barra de nogal para 14 comensales, Maison Laurent combina hospitalidad clásica con ingredientes canadienses contemporáneos.
+        </p>
+        <p style="color:var(--muted);">
+          <strong>Horario de café:</strong> Todos los días, 8:00 AM – 3:00 PM<br>
+          <strong>Servicio de cena:</strong> Mar – Dom, 5:30 PM – 11:00 PM
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve" class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="reserve-box">
+        <div>
+          <span class="eyebrow">Reservas</span>
+          <h2 class="section-title" style="margin-bottom:10px;">Reserva tu velada</h2>
+          <p style="color:var(--muted);">Vista previa interactiva de reservas. Elige el número de personas y el horario.</p>
+        </div>
+        <form class="reserve-form" id="restoReserveForm">
+          <input type="text" placeholder="Tu nombre" required>
+          <select aria-label="Personas">
+            <option>2 personas</option>
+            <option>4 personas</option>
+            <option>6 personas</option>
+          </select>
+          <input type="date" required>
+          <select aria-label="Hora">
+            <option>6:30 PM</option>
+            <option>7:30 PM</option>
+            <option>8:30 PM</option>
+          </select>
+          <button type="submit" class="gold-btn solid full">Confirmar vista previa</button>
+          <div class="reserve-msg" id="restoMsg">¡Vista previa confirmada! (Demo — <a href="/es/booking.html" style="text-decoration:underline;">reserva un sitio real como este con Vicente</a>.)</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Maison Laurent • 418 King Street West, Toronto, ON • Ejemplo por <a href="/es/" style="color:var(--gold);">Vicente Robles Canada</a> • <a href="/es/privacy.html" style="text-decoration:underline;">Privacidad</a> • <a href="/es/terms.html" style="text-decoration:underline;">Términos</a></p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>NorthGrid Cloud — Plataforma SaaS canadiense | Ejemplo Vicente Robles Canada</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-Regular.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-Bold.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('/assets/fonts/SpaceGrotesk-Bold.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
+    }
+
+    :root {
+      --bg: #070b19;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(99,102,241,0.22), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(6,182,212,0.18), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    :focus-visible { outline: 2.5px solid var(--cyan); outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    .vr-preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .vr-preview-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .vr-preview-left svg { width: 30px; height: 30px; }
+    .vr-preview-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .vr-btn-back {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .vr-btn-book {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .saas-nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .saas-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .saas-dot { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--indigo), var(--cyan)); }
+    .saas-links { display: flex; gap: 28px; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+    .saas-links a:hover { color: #ffffff; }
+    .grad-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 72px 0 80px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #a5b4fc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.3rem, 4.5vw, 3.6rem); line-height: 1.1; margin-bottom: 18px; }
+    .hero h1 span {
+      background: linear-gradient(120deg, #818cf8, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .glass-card img { border-radius: 12px; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+    .section { padding: 72px 0; }
+    .feature-tabs { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .ftab {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ftab.active { background: rgba(99, 102, 241, 0.22); border-color: var(--indigo); color: #ffffff; }
+    .fpanel {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 32px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+    }
+    .fpanel.active { display: grid; }
+    .fpanel h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.65rem; margin-bottom: 10px; }
+    .fpanel p { color: var(--muted); }
+    .fpanel img { border-radius: 12px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 6px;
+      border-radius: 999px;
+      margin: 18px 0 36px;
+    }
+    .toggle-btn {
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-btn.active { background: var(--indigo); color: #ffffff; }
+    .saas-pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .sp-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px; padding: 28px; }
+    .sp-card.pro { border-color: var(--cyan); background: rgba(6, 182, 212, 0.08); }
+    .sp-price { font-family: 'Space Grotesk', sans-serif; font-size: 2.3rem; margin: 12px 0; }
+    .sp-list { list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 0.92rem; margin: 18px 0 24px; }
+
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .fpanel.active, .saas-pricing-grid { grid-template-columns: 1fr; }
+      .saas-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vr-preview-bar">
+    <a href="/es/" class="vr-preview-left">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#0B1120"/>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="38" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="10" cy="38" r="1.5" fill="#475569"/>
+        <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
+        <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
+        <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
+      </svg>
+      <span>Volver a Vicente Robles Canada</span>
+    </a>
+    <div class="vr-preview-actions">
+      <span style="font-size:0.78rem; color:#94a3b8;">Solo un sitio de ejemplo — el tuyo puede personalizarse por completo</span>
+      <a href="/es/#portfolio" class="vr-btn-back">← Todos los ejemplos</a>
+      <a href="/es/booking.html" class="vr-btn-book">¿Quieres un sitio así? Reserva ahora</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="saas-nav">
+      <a href="#" class="saas-logo"><span class="saas-dot"></span> NorthGrid Cloud</a>
+      <div class="saas-links">
+        <a href="#features">Plataforma</a>
+        <a href="#pricing">Precios</a>
+      </div>
+      <a href="/es/booking.html" class="grad-btn">Prueba gratuita</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="pill">Hecho en Toronto • Alojado en Canadá</span>
+        <h1>Lanza flujos en la nube <span>10x más rápido.</span></h1>
+        <p>NorthGrid ofrece a equipos de ingeniería canadienses pipelines CI/CD automatizados, residencia de datos en Canadá lista para SOC2 y observabilidad en vivo.</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="#pricing" class="grad-btn">Explorar planes</a>
+          <a href="#features" class="ftab">Ver plataforma</a>
+        </div>
+      </div>
+      <div class="glass-card">
+        <img src="/assets/images/saas-hero.jpg" alt="Desarrollador programando en la plataforma NorthGrid Cloud">
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:2.2rem; margin-bottom:16px;">Todo lo que tu equipo necesita</h2>
+      <div class="feature-tabs">
+        <button class="ftab active" data-ftab="auto" type="button">Flujos automatizados</button>
+        <button class="ftab" data-ftab="canada" type="button">Residencia canadiense</button>
+        <button class="ftab" data-ftab="telemetry" type="button">Telemetría en vivo</button>
+      </div>
+
+      <div class="fpanel active" id="fpanel-auto">
+        <div>
+          <h3>Despliegues sin configuración</h3>
+          <p>Envía tus cambios a la rama principal y NorthGrid crea entornos de vista previa, ejecuta pruebas de integración y despliega sin tiempo de inactividad.</p>
+        </div>
+        <img src="/assets/images/saas-team.jpg" alt="Equipo tecnológico colaborando en despliegue" loading="lazy">
+      </div>
+      <div class="fpanel" id="fpanel-canada">
+        <div>
+          <h3>Centros de datos 100 % en Canadá</h3>
+          <p>Mantén los datos sensibles de salud, fintech y empresas dentro de centros de datos en Toronto y Montreal con cumplimiento PIPEDA integrado.</p>
+        </div>
+        <img src="/assets/images/saas-hero.jpg" alt="Infraestructura en la nube canadiense" loading="lazy">
+      </div>
+      <div class="fpanel" id="fpanel-telemetry">
+        <div>
+          <h3>Rastreo de latencia en milisegundos</h3>
+          <p>Inspecciona cuellos de botella de API, consultas de bases de datos y errores en tiempo real desde un solo panel.</p>
+        </div>
+        <img src="/assets/images/designer-workspace.jpg" alt="Panel de telemetría en tiempo real" loading="lazy">
+      </div>
+    </section>
+
+    <section id="pricing" class="section" style="text-align:center;">
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:2.2rem;">Precios SaaS simples en CAD</h2>
+      <div class="toggle-wrap">
+        <button class="toggle-btn active" data-billing="monthly" type="button">Mensual</button>
+        <button class="toggle-btn" data-billing="annual" type="button">Anual (Ahorra 20%)</button>
+      </div>
+
+      <div class="saas-pricing-grid" style="text-align:left;">
+        <div class="sp-card">
+          <h3>Inicial</h3>
+          <div class="sp-price" data-monthly="$29" data-annual="$23">$29<span style="font-size:0.9rem; color:var(--muted);">/mes CAD</span></div>
+          <ul class="sp-list">
+            <li>✓ Hasta 3 miembros del equipo</li>
+            <li>✓ 100 GB de ancho de banda</li>
+            <li>✓ Soporte de comunidad</li>
+          </ul>
+          <a href="/es/booking.html" class="ftab" style="display:block; text-align:center;">Empezar</a>
+        </div>
+        <div class="sp-card pro">
+          <h3>Crecimiento (Popular)</h3>
+          <div class="sp-price" data-monthly="$79" data-annual="$63">$79<span style="font-size:0.9rem; color:var(--muted);">/mes CAD</span></div>
+          <ul class="sp-list">
+            <li>✓ Miembros ilimitados</li>
+            <li>✓ Regiones de Toronto y Montreal</li>
+            <li>✓ Soporte prioritario 24/7 en Slack</li>
+          </ul>
+          <a href="/es/booking.html" class="grad-btn" style="display:block; text-align:center;">Probar Crecimiento</a>
+        </div>
+        <div class="sp-card">
+          <h3>Empresa</h3>
+          <div class="sp-price" data-monthly="$199" data-annual="$159">$199<span style="font-size:0.9rem; color:var(--muted);">/mes CAD</span></div>
+          <ul class="sp-list">
+            <li>✓ VPC dedicado y SSO</li>
+            <li>✓ Garantías SLA a medida</li>
+            <li>✓ Arquitecto de soluciones</li>
+          </ul>
+          <a href="/es/booking.html" class="ftab" style="display:block; text-align:center;">Contactar ventas</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>NorthGrid Cloud Inc. • Toronto, ON • Ejemplo por <a href="/es/" style="color:#818cf8;">Vicente Robles Canada</a> • <a href="/es/privacy.html" style="text-decoration:underline;">Privacidad</a> • <a href="/es/terms.html" style="text-decoration:underline;">Términos</a></p>
+    </footer>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

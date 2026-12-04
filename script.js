@@ -623,10 +623,11 @@
         saasToggleBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const mode = btn.dataset.billing;
+        const moUnit = PAGE_LANG === 'fr' ? '/mois CAD' : (PAGE_LANG === 'es' ? '/mes CAD' : '/mo CAD');
         document.querySelectorAll('.sp-price').forEach((el) => {
           const val = el.dataset[mode];
           if (val) {
-            el.innerHTML = `${val}<span style="font-size:0.9rem; color:var(--muted);">/mo CAD</span>`;
+            el.innerHTML = `${val}<span style="font-size:0.9rem; color:var(--muted);">${moUnit}</span>`;
           }
         });
       });

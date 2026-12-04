@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Kensington &amp; Co. — Architecture et design intérieur | Exemple Vicente Robles Canada</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-Regular.woff2') format('woff2');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('/assets/fonts/SpaceGrotesk-Medium.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('/assets/fonts/SpaceGrotesk-Bold.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
+    }
+
+    :root {
+      --stone: #f4f2ed;
+      --stone-dark: #eae6dd;
+      --ink: #111111;
+      --muted: #57534e;
+      --line: #d6d3cb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    :focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    .vr-preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .vr-preview-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .vr-preview-left svg { width: 30px; height: 30px; }
+    .vr-preview-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .vr-btn-back {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .vr-btn-book {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .studio-header {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .studio-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .studio-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .studio-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .studio-links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+    .swiss-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      border-bottom: 1px solid var(--line);
+    }
+    .swiss-hero-left {
+      padding: 64px 48px 64px 0;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .swiss-index {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .swiss-hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .swiss-hero-right { padding: 36px 0 36px 36px; }
+    .swiss-hero-right img {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+      filter: contrast(1.04);
+    }
+    .ink-btn {
+      display: inline-block;
+      padding: 13px 24px;
+      background: var(--ink);
+      color: var(--stone);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .ink-btn:hover { background: #292524; }
+
+    .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .gallery-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .gallery-top h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.1rem;
+      letter-spacing: -0.02em;
+    }
+    .filter-group { display: flex; gap: 8px; }
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--stone);
+      border-color: var(--ink);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      transition: transform 0.25s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); }
+    .project-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .project-meta {
+      padding: 18px 20px;
+      border-top: 1px solid var(--line);
+    }
+    .project-meta span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .project-meta h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin-top: 4px;
+    }
+
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .discipline-box {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--stone-dark);
+    }
+    .discipline-box h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .discipline-box p { font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      padding: 36px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .swiss-hero { grid-template-columns: 1fr; }
+      .swiss-hero-left { border-right: none; border-bottom: 1px solid var(--line); padding: 44px 0; }
+      .swiss-hero-right { padding: 28px 0; }
+      .projects-grid, .disciplines-grid { grid-template-columns: 1fr; }
+      .studio-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="vr-preview-bar">
+    <a href="/fr/" class="vr-preview-left">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#0B1120"/>
+        <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+        <circle cx="10" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="38" cy="10" r="1.5" fill="#475569"/>
+        <circle cx="10" cy="38" r="1.5" fill="#475569"/>
+        <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
+        <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
+        <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
+      </svg>
+      <span>Retour à Vicente Robles Canada</span>
+    </a>
+    <div class="vr-preview-actions">
+      <span style="font-size:0.78rem; color:#94a3b8;">Exemple seulement — votre site peut être entièrement personnalisé</span>
+      <a href="/fr/#portfolio" class="vr-btn-back">← Tous les exemples</a>
+      <a href="/fr/booking.html" class="vr-btn-book">Vous voulez un site comme celui-ci ? Réservez</a>
+    </div>
+  </div>
+
+  <header class="studio-header">
+    <div class="container studio-nav">
+      <a href="#" class="studio-logo">Kensington &amp; Co.</a>
+      <nav class="studio-links">
+        <a href="#projects">Réalisations</a>
+        <a href="#disciplines">Pratique</a>
+        <a href="/fr/booking.html">Demander un devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="swiss-hero">
+      <div class="swiss-hero-left">
+        <span class="swiss-index">01 / Studio d’architecture et de design • Toronto</span>
+        <div>
+          <h1>Géométrie sobre. Matières chaleureuses.</h1>
+          <p style="color:var(--muted); margin-top:16px; max-width:440px;">
+            Nous concevons des résidences apaisantes et des espaces commerciaux sur mesure partout en Ontario, ancrés dans la lumière naturelle, le calcaire et le bois.
+          </p>
+        </div>
+        <div>
+          <a href="#projects" class="ink-btn">Voir les archives</a>
+        </div>
+      </div>
+      <div class="swiss-hero-right">
+        <img src="/assets/images/arch-hero.jpg" alt="Architecture résidentielle minimaliste moderne">
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="gallery-top">
+        <div>
+          <span class="swiss-index">02 / Portfolio</span>
+          <h2>Réalisations choisies (2023–2026)</h2>
+        </div>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all" type="button">Tous</button>
+          <button class="filter-btn" data-filter="residential" type="button">Résidentiel</button>
+          <button class="filter-btn" data-filter="commercial" type="button">Commercial</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-category="residential">
+          <img src="/assets/images/arch-living.jpg" alt="Intérieur de la résidence en calcaire de Rosedale" loading="lazy">
+          <div class="project-meta">
+            <span>Résidentiel • Rosedale, ON</span>
+            <h3>Maison Ravine en pierre calcaire</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="commercial">
+          <img src="/assets/images/arch-facade.jpg" alt="Pavillon en bois à Muskoka" loading="lazy">
+          <div class="project-meta">
+            <span>Commercial • Muskoka, ON</span>
+            <h3>Pavillon du lac Joseph</h3>
+          </div>
+        </article>
+        <article class="project-card" data-category="residential">
+          <img src="/assets/images/arch-hero.jpg" alt="Résidence moderne avec cour intérieure à The Annex" loading="lazy">
+          <div class="project-meta">
+            <span>Résidentiel • The Annex, Toronto</span>
+            <h3>Résidence Brunswick</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="disciplines" class="section">
+      <span class="swiss-index">03 / Savoir-faire</span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:2rem; margin:8px 0 28px;">Disciplines du studio</h2>
+      <div class="disciplines-grid">
+        <div class="discipline-box">
+          <h3>Design architectural</h3>
+          <p>Concept complet, faisabilité réglementaire, modélisation 3D et plans d’exécution.</p>
+        </div>
+        <div class="discipline-box">
+          <h3>Architecture intérieure</h3>
+          <p>Menuiserie sur mesure, détails de pierre, plans d’éclairage et sélection de mobilier.</p>
+        </div>
+        <div class="discipline-box">
+          <h3>Restauration patrimoniale</h3>
+          <p>Réutilisation adaptée et respectueuse des propriétés victoriennes et du milieu du siècle à Toronto.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Kensington &amp; Co. Architecture • 212, avenue Spadina, Toronto</span>
+      <span>Exemple par <a href="/fr/" style="text-decoration:underline; font-weight:600;">Vicente Robles Canada</a> • <a href="/fr/privacy.html" style="text-decoration:underline;">Confidentialité</a> • <a href="/fr/terms.html" style="text-decoration:underline;">Conditions</a></span>
+    </footer>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
