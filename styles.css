@@ -124,13 +124,13 @@ html {
 
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-width: thin;
+    scrollbar-width: auto;
     scrollbar-color: #e11d48 #0b1120;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 16px;
 }
 
 ::-webkit-scrollbar-track {
