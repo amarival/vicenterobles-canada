@@ -118,6 +118,7 @@
             <h3>Pricing Summary</h3>
             <p style="font-weight:500; color:var(--text-muted); font-size:0.92rem; line-height:1.6;">
               • Custom Website Build: <strong style="color:var(--text);">$2,000 – $2,500 CAD</strong><br>
+              • Payment Guarantee: <strong style="color:#15803d;">You don’t pay until the site is finished &amp; you’re satisfied</strong><br>
               • Monthly Hosting &amp; Care: <strong style="color:var(--text);">$30/month</strong> (5 minor updates)<br>
               • Yearly Deal: <strong style="color:var(--text);">$300/year</strong> (cancel anytime, non-refundable)<br>
               • Major / Extra Changes: <strong style="color:var(--text);">$50/hour</strong>
@@ -149,6 +150,11 @@
               <div class="form-group">
                 <label for="projectDetails">Describe the Website You Want *</label>
                 <textarea id="projectDetails" name="projectDetails" placeholder="Tell me about your business, which of the 4 sample styles you liked most (if any), the pages/features you need, and whether you're interested in the Monthly ($30/mo) or Yearly ($300/yr) hosting &amp; care plan..." required></textarea>
+              </div>
+
+              <div class="hp-field" aria-hidden="true">
+                <label for="companyWebsite">Leave this field empty</label>
+                <input type="text" id="companyWebsite" name="company_website" tabindex="-1" autocomplete="off">
               </div>
 
               <div id="formError" class="form-error" role="alert"></div>
@@ -225,6 +231,11 @@
                 <input type="text" id="callNotes" name="callNotes" placeholder="e.g., Restaurant website redesign / questions about pricing">
               </div>
 
+              <div class="hp-field" aria-hidden="true">
+                <label for="callFaxNumber">Leave this field empty</label>
+                <input type="text" id="callFaxNumber" name="fax_number" tabindex="-1" autocomplete="off">
+              </div>
+
               <div id="callFormError" class="form-error" role="alert"></div>
 
               <button type="submit" class="btn btn-dark btn-lg" style="width:100%;">
@@ -248,7 +259,7 @@
                 Call at your solicited time: <a href="tel:+16478556007" style="color:var(--accent); text-decoration:underline;">(647) 855-6007</a>
               </p>
               <p style="font-size:0.86rem;">
-                <strong>Please note:</strong> I probably won’t pick up unless you have already solicited a call or website inquiry above first.
+                <strong>Please note:</strong> I won’t pick up unless you have already solicited a call or website inquiry above first.
               </p>
             </div>
           </div>

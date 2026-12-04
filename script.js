@@ -110,6 +110,52 @@
     }, 2500);
   }
 
+  // Honeypot 24-hour spam block helpers
+  const SPAM_BLOCK_KEY = 'vr_spam_block_until';
+  const BLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
+
+  function isSpamBlocked() {
+    try {
+      const until = Number(localStorage.getItem(SPAM_BLOCK_KEY) || 0);
+      if (Date.now() < until) return true;
+      if (until > 0) localStorage.removeItem(SPAM_BLOCK_KEY);
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  function triggerSpamBlock() {
+    try {
+      localStorage.setItem(SPAM_BLOCK_KEY, String(Date.now() + BLOCK_DURATION_MS));
+    } catch {
+      // ignore storage errors
+    }
+    applySpamBlockUI();
+  }
+
+  function applySpamBlockUI() {
+    const msg = 'Automated spam detected. Email and call submissions have been paused for 24 hours.';
+    ['formError', 'callFormError'].forEach((id) => {
+      const box = document.getElementById(id);
+      if (box) {
+        box.textContent = msg;
+        box.classList.add('visible');
+      }
+    });
+    ['bookingForm', 'solicitCallForm'].forEach((formId) => {
+      const form = document.getElementById(formId);
+      if (form) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+      }
+    });
+  }
+
+  if (isSpamBlocked()) {
+    applySpamBlockUI();
+  }
+
   // 5. Box 1: Email Inquiry Form Handler
   const bookingForm = document.getElementById('bookingForm');
   if (bookingForm) {
@@ -124,6 +170,12 @@
       e.preventDefault();
       errorBox.classList.remove('visible');
       errorBox.textContent = '';
+
+      const hpField = document.getElementById('companyWebsite');
+      if (isSpamBlocked() || (hpField && hpField.value.trim() !== '')) {
+        triggerSpamBlock();
+        return;
+      }
 
       const name = document.getElementById('clientName').value.trim();
       const email = document.getElementById('clientEmail').value.trim();
@@ -353,6 +405,12 @@
       e.preventDefault();
       callError.classList.remove('visible');
       callError.textContent = '';
+
+      const hpCallField = document.getElementById('callFaxNumber');
+      if (isSpamBlocked() || (hpCallField && hpCallField.value.trim() !== '')) {
+        triggerSpamBlock();
+        return;
+      }
 
       const name = document.getElementById('callName').value.trim();
       const email = document.getElementById('callEmail').value.trim();
