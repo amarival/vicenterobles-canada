@@ -156,8 +156,28 @@
     applySpamBlockUI();
   }
 
-  // 5. Box 1: Email Inquiry Form Handler
+  // 5. Box 1: Email Inquiry Form Handler (with Cloudflare Turnstile gate)
   const bookingForm = document.getElementById('bookingForm');
+  const sendEmailBtn = document.getElementById('sendEmailBtn');
+  let turnstileVerified = false;
+
+  window.onTurnstileSuccess = function () {
+    turnstileVerified = true;
+    if (sendEmailBtn && !isSpamBlocked()) {
+      sendEmailBtn.disabled = false;
+    }
+  };
+
+  window.onTurnstileExpired = function () {
+    turnstileVerified = false;
+    if (sendEmailBtn) sendEmailBtn.disabled = true;
+  };
+
+  window.onTurnstileError = function () {
+    turnstileVerified = false;
+    if (sendEmailBtn) sendEmailBtn.disabled = true;
+  };
+
   if (bookingForm) {
     const errorBox = document.getElementById('formError');
     const confirmBox = document.getElementById('formConfirmation');
@@ -174,6 +194,12 @@
       const hpField = document.getElementById('companyWebsite');
       if (isSpamBlocked() || (hpField && hpField.value.trim() !== '')) {
         triggerSpamBlock();
+        return;
+      }
+
+      if (!turnstileVerified) {
+        errorBox.textContent = 'Please complete the security verification before sending your email.';
+        errorBox.classList.add('visible');
         return;
       }
 

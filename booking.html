@@ -11,6 +11,7 @@
   <meta property="og:locale" content="en_CA">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -159,7 +160,9 @@
 
               <div id="formError" class="form-error" role="alert"></div>
 
-              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgRacvgAktLRN0t" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileError"></div>
+
+              <button type="submit" id="sendEmailBtn" class="btn btn-primary btn-lg" style="width:100%;" disabled>
                 Send Email
               </button>
             </form>
