@@ -307,8 +307,8 @@
     // You can pre-mark any already-booked dates/times here (YYYY-MM-DD: ['6:00 PM EST'])
     const BOOKED_CALL_SLOTS = {};
     const CALL_TIME_SLOTS = [
-      '5:00 PM EST', '5:30 PM EST', '6:00 PM EST', '6:30 PM EST',
-      '7:00 PM EST', '7:30 PM EST', '8:00 PM EST', '8:30 PM EST'
+      '6:00 PM EST', '6:30 PM EST',
+      '7:00 PM EST', '7:30 PM EST', '8:00 PM EST'
     ];
 
     const callDateInput = document.getElementById('callDate');
