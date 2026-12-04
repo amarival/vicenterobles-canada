@@ -120,26 +120,31 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: clip;
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent) var(--bg-dark);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #e11d48 #0b1120;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 11px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark);
+  background: #0b1120;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
+  background: #e11d48;
   border-radius: 999px;
-  border: 2.5px solid var(--bg-dark);
+  border: 3px solid #0b1120;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-hover);
+  background: #be123c;
 }
 
 :focus-visible {
