@@ -4,6 +4,55 @@
 
 (function () {
   const TARGET_EMAIL = 'vicente.roblesagguirre@gemail.com';
+  const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  const LOCALE_MAP = { en: 'en-CA', fr: 'fr-CA', es: 'es-ES' };
+  const LOCALE = LOCALE_MAP[PAGE_LANG] || 'en-CA';
+
+  const I18N = {
+    en: {
+      copied: 'Copied!',
+      copiedMsg: 'Message & Email Copied!',
+      copiedCall: 'Call Request & Email Copied!',
+      spamBlocked: 'Automated spam detected. Email and call submissions have been paused for 24 hours.',
+      turnstileReq: 'Please complete the security verification before sending your email.',
+      emailFieldsReq: 'Please fill in your name, email address, and project details.',
+      invalidEmail: 'Please enter a valid email address.',
+      callFieldsReq: 'Please enter your name, email, phone number, and select an available date and time.',
+      invalidPhone: 'Please enter a valid phone number.',
+      dateUnavail: 'That date is not available. Please select Monday, Wednesday, Thursday, or Friday.',
+      selectDateFirst: 'Select an available date first',
+      bookedLabel: 'Booked'
+    },
+    fr: {
+      copied: 'Copié !',
+      copiedMsg: 'Message et courriel copiés !',
+      copiedCall: 'Demande d’appel et courriel copiés !',
+      spamBlocked: 'Pourriel automatisé détecté. Les envois sont suspendus pendant 24 heures.',
+      turnstileReq: 'Veuillez compléter la vérification de sécurité avant d’envoyer votre courriel.',
+      emailFieldsReq: 'Veuillez remplir votre nom, votre courriel et la description de votre projet.',
+      invalidEmail: 'Veuillez entrer une adresse courriel valide.',
+      callFieldsReq: 'Veuillez entrer votre nom, courriel, téléphone et choisir une date et une heure.',
+      invalidPhone: 'Veuillez entrer un numéro de téléphone valide.',
+      dateUnavail: 'Cette date n’est pas disponible. Veuillez choisir lundi, mercredi, jeudi ou vendredi.',
+      selectDateFirst: 'Choisissez d’abord une date disponible',
+      bookedLabel: 'Réservé'
+    },
+    es: {
+      copied: '¡Copiado!',
+      copiedMsg: '¡Mensaje y correo copiados!',
+      copiedCall: '¡Solicitud de llamada y correo copiados!',
+      spamBlocked: 'Spam automatizado detectado. Los envíos se han pausado por 24 horas.',
+      turnstileReq: 'Por favor completa la verificación de seguridad antes de enviar tu correo.',
+      emailFieldsReq: 'Por favor ingresa tu nombre, correo electrónico y los detalles del proyecto.',
+      invalidEmail: 'Por favor ingresa un correo electrónico válido.',
+      callFieldsReq: 'Por favor ingresa tu nombre, correo, teléfono y selecciona una fecha y hora disponibles.',
+      invalidPhone: 'Por favor ingresa un número de teléfono válido.',
+      dateUnavail: 'Esa fecha no está disponible. Elige lunes, miércoles, jueves o viernes.',
+      selectDateFirst: 'Selecciona primero una fecha disponible',
+      bookedLabel: 'Ocupado'
+    }
+  };
+  const T = I18N[PAGE_LANG] || I18N.en;
 
   // 1. Sticky Header Scroll Shadow
   const header = document.querySelector('.site-header');
@@ -74,7 +123,7 @@
       const original = btn.textContent;
       try {
         await navigator.clipboard.writeText(TARGET_EMAIL);
-        btn.textContent = 'Copied!';
+        btn.textContent = T.copied;
       } catch {
         const temp = document.createElement('input');
         temp.value = TARGET_EMAIL;
@@ -82,7 +131,7 @@
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
-        btn.textContent = 'Copied!';
+        btn.textContent = T.copied;
       }
       setTimeout(() => {
         btn.textContent = original;
@@ -135,7 +184,7 @@
   }
 
   function applySpamBlockUI() {
-    const msg = 'Automated spam detected. Email and call submissions have been paused for 24 hours.';
+    const msg = T.spamBlocked;
     ['formError', 'callFormError'].forEach((id) => {
       const box = document.getElementById(id);
       if (box) {
@@ -198,7 +247,7 @@
       }
 
       if (!turnstileVerified) {
-        errorBox.textContent = 'Please complete the security verification before sending your email.';
+        errorBox.textContent = T.turnstileReq;
         errorBox.classList.add('visible');
         return;
       }
@@ -208,14 +257,14 @@
       const details = document.getElementById('projectDetails').value.trim();
 
       if (!name || !email || !details) {
-        errorBox.textContent = 'Please fill in your name, email address, and project details.';
+        errorBox.textContent = T.emailFieldsReq;
         errorBox.classList.add('visible');
         return;
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
-        errorBox.textContent = 'Please enter a valid email address.';
+        errorBox.textContent = T.invalidEmail;
         errorBox.classList.add('visible');
         return;
       }
@@ -247,7 +296,7 @@
 
     if (copyFallbackBtn) {
       copyFallbackBtn.addEventListener('click', () => {
-        copyTextWithFeedback(copyFallbackBtn, latestFormattedText, 'Message & Email Copied!');
+        copyTextWithFeedback(copyFallbackBtn, latestFormattedText, T.copiedMsg);
       });
     }
   }
@@ -327,10 +376,10 @@
         if (!dateStr) {
           btn.disabled = true;
           btn.textContent = slot.replace(' EST', '');
-          btn.title = 'Select an available date first';
+          btn.title = T.selectDateFirst;
         } else if (isTaken) {
           btn.disabled = true;
-          btn.textContent = `${slot.replace(' EST', '')} (Booked)`;
+          btn.textContent = `${slot.replace(' EST', '')} (${T.bookedLabel})`;
         } else {
           btn.textContent = slot.replace(' EST', '');
           const isSelected = callTimeInput.value === slot;
@@ -347,7 +396,7 @@
 
     function renderCalendar() {
       const monthDate = new Date(viewYear, viewMonth, 1);
-      calMonthLabel.textContent = monthDate.toLocaleDateString('en-CA', {
+      calMonthLabel.textContent = monthDate.toLocaleDateString(LOCALE, {
         month: 'long',
         year: 'numeric'
       });
@@ -391,7 +440,7 @@
           btn.addEventListener('click', () => {
             callDateInput.value = dateStr;
             callTimeInput.value = '';
-            selectedDateLabel.textContent = cellDate.toLocaleDateString('en-CA', {
+            selectedDateLabel.textContent = cellDate.toLocaleDateString(LOCALE, {
               weekday: 'short',
               month: 'short',
               day: 'numeric',
@@ -446,21 +495,21 @@
       const notes = document.getElementById('callNotes').value.trim();
 
       if (!name || !email || !phone || !dateStr || !timeSlot) {
-        callError.textContent = 'Please enter your name, email, phone number, and select an available date and time.';
+        callError.textContent = T.callFieldsReq;
         callError.classList.add('visible');
         return;
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
-        callError.textContent = 'Please enter a valid email address.';
+        callError.textContent = T.invalidEmail;
         callError.classList.add('visible');
         return;
       }
 
       const digits = phone.replace(/\D/g, '');
       if (digits.length < 7) {
-        callError.textContent = 'Please enter a valid phone number.';
+        callError.textContent = T.invalidPhone;
         callError.classList.add('visible');
         return;
       }
@@ -468,12 +517,12 @@
       const [y, m, d] = dateStr.split('-').map(Number);
       const selectedDate = new Date(y, m - 1, d);
       if (!isDateAvailable(selectedDate)) {
-        callError.textContent = 'That date is not available. Please select Monday, Wednesday, Thursday, or Friday.';
+        callError.textContent = T.dateUnavail;
         callError.classList.add('visible');
         return;
       }
 
-      const formattedDate = selectedDate.toLocaleDateString('en-CA', {
+      const formattedDate = selectedDate.toLocaleDateString(LOCALE, {
         weekday: 'long',
         year: 'numeric',
         month: 'long',
@@ -511,7 +560,7 @@
 
     if (copyCallBtn) {
       copyCallBtn.addEventListener('click', () => {
-        copyTextWithFeedback(copyCallBtn, latestCallText, 'Call Request & Email Copied!');
+        copyTextWithFeedback(copyCallBtn, latestCallText, T.copiedCall);
       });
     }
   }
