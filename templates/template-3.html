@@ -392,27 +392,6 @@
     </footer>
   </div>
 
-  <script>
-    document.querySelectorAll('.ftab[data-ftab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.ftab[data-ftab]').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.fpanel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('fpanel-' + btn.dataset.ftab).classList.add('active');
-      });
-    });
-
-    document.querySelectorAll('.toggle-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const mode = btn.dataset.billing;
-        document.querySelectorAll('.sp-price').forEach((el) => {
-          const val = el.dataset[mode];
-          el.innerHTML = `${val}<span style="font-size:0.9rem; color:var(--muted);">/mo CAD</span>`;
-        });
-      });
-    });
-  </script>
+  <script src="../script.js"></script>
 </body>
 </html>

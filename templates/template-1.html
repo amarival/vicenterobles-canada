@@ -514,19 +514,6 @@
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.menu-grid').forEach(g => g.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      });
-    });
-    document.getElementById('restoReserveForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('restoMsg').style.display = 'block';
-    });
-  </script>
+  <script src="../script.js"></script>
 </body>
 </html>

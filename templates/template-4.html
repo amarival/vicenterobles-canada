@@ -337,17 +337,6 @@
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.sfilter').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.sfilter').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const type = btn.dataset.type;
-        document.querySelectorAll('.class-card').forEach((card) => {
-          card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
-        });
-      });
-    });
-  </script>
+  <script src="../script.js"></script>
 </body>
 </html>

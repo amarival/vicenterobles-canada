@@ -515,4 +515,87 @@
       });
     }
   }
+
+  // 7. Portfolio Template Interactive Controls (CSP-compliant external script)
+  // Template 1: Restaurant Menu Tabs & Reservation Preview
+  const restoTabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+  if (restoTabBtns.length > 0) {
+    restoTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        restoTabBtns.forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.menu-grid').forEach((g) => g.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById('tab-' + btn.dataset.tab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+  }
+  const restoReserveForm = document.getElementById('restoReserveForm');
+  if (restoReserveForm) {
+    restoReserveForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('restoMsg');
+      if (msg) msg.style.display = 'block';
+    });
+  }
+
+  // Template 2: Architecture Project Category Filters
+  const archFilterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  if (archFilterBtns.length > 0) {
+    archFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        archFilterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.project-card').forEach((card) => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+  }
+
+  // Template 3: SaaS Feature Tabs & Monthly/Annual Toggle
+  const saasTabBtns = document.querySelectorAll('.ftab[data-ftab]');
+  if (saasTabBtns.length > 0) {
+    saasTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        saasTabBtns.forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.fpanel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById('fpanel-' + btn.dataset.ftab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+  }
+  const saasToggleBtns = document.querySelectorAll('.toggle-btn[data-billing]');
+  if (saasToggleBtns.length > 0) {
+    saasToggleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        saasToggleBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.billing;
+        document.querySelectorAll('.sp-price').forEach((el) => {
+          const val = el.dataset[mode];
+          if (val) {
+            el.innerHTML = `${val}<span style="font-size:0.9rem; color:var(--muted);">/mo CAD</span>`;
+          }
+        });
+      });
+    });
+  }
+
+  // Template 4: Fitness Schedule Filters
+  const fitFilterBtns = document.querySelectorAll('.sfilter[data-type]');
+  if (fitFilterBtns.length > 0) {
+    fitFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fitFilterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const type = btn.dataset.type;
+        document.querySelectorAll('.class-card').forEach((card) => {
+          card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+        });
+      });
+    });
+  }
 })();
