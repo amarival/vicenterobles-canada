@@ -24,30 +24,30 @@
       bookedLabel: 'Booked'
     },
     fr: {
-      copied: 'CopiÃ© !',
-      copiedMsg: 'Message et courriel copiÃ©s !',
-      copiedCall: 'Demande dâ€™appel et courriel copiÃ©s !',
-      spamBlocked: 'Pourriel automatisÃ© dÃ©tectÃ©. Les envois sont suspendus pendant 24 heures.',
-      turnstileReq: 'Veuillez complÃ©ter la vÃ©rification de sÃ©curitÃ© avant dâ€™envoyer votre courriel.',
+      copied: 'Copié !',
+      copiedMsg: 'Message et courriel copiés !',
+      copiedCall: 'Demande d’appel et courriel copiés !',
+      spamBlocked: 'Pourriel automatisé détecté. Les envois sont suspendus pendant 24 heures.',
+      turnstileReq: 'Veuillez compléter la vérification de sécurité avant d’envoyer votre courriel.',
       emailFieldsReq: 'Veuillez remplir votre nom, votre courriel et la description de votre projet.',
       invalidEmail: 'Veuillez entrer une adresse courriel valide.',
-      callFieldsReq: 'Veuillez entrer votre nom, courriel, tÃ©lÃ©phone et choisir une date et une heure.',
-      invalidPhone: 'Veuillez entrer un numÃ©ro de tÃ©lÃ©phone valide.',
-      dateUnavail: 'Cette date nâ€™est pas disponible. Veuillez choisir lundi, mercredi, jeudi ou vendredi.',
-      selectDateFirst: 'Choisissez dâ€™abord une date disponible',
-      bookedLabel: 'RÃ©servÃ©'
+      callFieldsReq: 'Veuillez entrer votre nom, courriel, téléphone et choisir une date et une heure.',
+      invalidPhone: 'Veuillez entrer un numéro de téléphone valide.',
+      dateUnavail: 'Cette date n’est pas disponible. Veuillez choisir lundi, mercredi, jeudi ou vendredi.',
+      selectDateFirst: 'Choisissez d’abord une date disponible',
+      bookedLabel: 'Réservé'
     },
     es: {
-      copied: 'Â¡Copiado!',
-      copiedMsg: 'Â¡Mensaje y correo copiados!',
-      copiedCall: 'Â¡Solicitud de llamada y correo copiados!',
-      spamBlocked: 'Spam automatizado detectado. Los envÃ­os se han pausado por 24 horas.',
-      turnstileReq: 'Por favor completa la verificaciÃ³n de seguridad antes de enviar tu correo.',
-      emailFieldsReq: 'Por favor ingresa tu nombre, correo electrÃ³nico y los detalles del proyecto.',
-      invalidEmail: 'Por favor ingresa un correo electrÃ³nico vÃ¡lido.',
-      callFieldsReq: 'Por favor ingresa tu nombre, correo, telÃ©fono y selecciona una fecha y hora disponibles.',
-      invalidPhone: 'Por favor ingresa un nÃºmero de telÃ©fono vÃ¡lido.',
-      dateUnavail: 'Esa fecha no estÃ¡ disponible. Elige lunes, miÃ©rcoles, jueves o viernes.',
+      copied: '¡Copiado!',
+      copiedMsg: '¡Mensaje y correo copiados!',
+      copiedCall: '¡Solicitud de llamada y correo copiados!',
+      spamBlocked: 'Spam automatizado detectado. Los envíos se han pausado por 24 horas.',
+      turnstileReq: 'Por favor completa la verificación de seguridad antes de enviar tu correo.',
+      emailFieldsReq: 'Por favor ingresa tu nombre, correo electrónico y los detalles del proyecto.',
+      invalidEmail: 'Por favor ingresa un correo electrónico válido.',
+      callFieldsReq: 'Por favor ingresa tu nombre, correo, teléfono y selecciona una fecha y hora disponibles.',
+      invalidPhone: 'Por favor ingresa un número de teléfono válido.',
+      dateUnavail: 'Esa fecha no está disponible. Elige lunes, miércoles, jueves o viernes.',
       selectDateFirst: 'Selecciona primero una fecha disponible',
       bookedLabel: 'Ocupado'
     }
@@ -532,7 +532,7 @@
       saveLocalBookedSlot(dateStr, timeSlot);
       renderTimeSlots(dateStr);
 
-      const subject = `Call Scheduled: ${name} â€” ${formattedDate} at ${timeSlot}`;
+      const subject = `Call Scheduled: ${name} — ${formattedDate} at ${timeSlot}`;
       const bodyLines = [
         `Hi Vicente,`,
         ``,
