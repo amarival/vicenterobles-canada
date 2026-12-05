@@ -563,8 +563,8 @@ a {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.28);
 }
 
 .hero h1 {
