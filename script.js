@@ -21,7 +21,19 @@
       invalidPhone: 'Please enter a valid phone number.',
       dateUnavail: 'That date is not available. Please select Monday, Wednesday, Thursday, or Friday.',
       selectDateFirst: 'Select an available date first',
-      bookedLabel: 'Booked'
+      bookedLabel: 'Booked',
+      sending: 'Sending...',
+      sendEmailBtn: 'Send Email',
+      unsupportedFile: 'Unsupported file type: {name}. Allowed: PDF, Word docs, text, images, or website links.',
+      maxSizeExceeded: 'Total attached files cannot exceed 10 MB.',
+      invalidUrl: 'Please enter a valid website URL (e.g., https://example.com).',
+      filesCountLabel: '{count} file(s) • {size} / 10 MB',
+      removeLabel: 'Remove',
+      confirmSentTitle: 'Email sent!',
+      confirmSentDesc: 'Your project details, reference websites, and attached files have been sent directly to vicente.roblesagguirre@gmail.com. I will reply personally soon.',
+      confirmFallbackTitle: 'Your email draft is ready!',
+      confirmFallbackDesc: 'Automatic sending could not complete right now. Use "Copy Message & Email Address" or "Open Email App" below to send directly (re-attach any files in your email app).',
+      sendFailedPrefix: 'Could not send automatically right now — please use the email options below.'
     },
     fr: {
       copied: 'Copié !',
@@ -35,7 +47,19 @@
       invalidPhone: 'Veuillez entrer un numéro de téléphone valide.',
       dateUnavail: 'Cette date n’est pas disponible. Veuillez choisir lundi, mercredi, jeudi ou vendredi.',
       selectDateFirst: 'Choisissez d’abord une date disponible',
-      bookedLabel: 'Réservé'
+      bookedLabel: 'Réservé',
+      sending: 'Envoi en cours...',
+      sendEmailBtn: 'Envoyer le courriel',
+      unsupportedFile: 'Type de fichier non pris en charge : {name}. Formats acceptés : PDF, Word, texte, images ou liens Web.',
+      maxSizeExceeded: 'La taille totale des fichiers joints ne peut pas dépasser 10 Mo.',
+      invalidUrl: 'Veuillez entrer une adresse de site Web valide (ex. : https://exemple.ca).',
+      filesCountLabel: '{count} fichier(s) • {size} / 10 Mo',
+      removeLabel: 'Supprimer',
+      confirmSentTitle: 'Courriel envoyé !',
+      confirmSentDesc: 'Les détails de votre projet, vos sites de référence et vos fichiers joints ont été envoyés directement à vicente.roblesagguirre@gmail.com. Je vous répondrai personnellement sous peu.',
+      confirmFallbackTitle: 'Votre brouillon de courriel est prêt !',
+      confirmFallbackDesc: 'L’envoi automatique n’a pas pu aboutir pour le moment. Utilisez « Copier le message et le courriel » ou « Ouvrir la messagerie » ci-dessous (joignez vos fichiers dans votre messagerie).',
+      sendFailedPrefix: 'Impossible d’envoyer automatiquement pour le moment — veuillez utiliser les options ci-dessous.'
     },
     es: {
       copied: '¡Copiado!',
@@ -49,7 +73,19 @@
       invalidPhone: 'Por favor ingresa un número de teléfono válido.',
       dateUnavail: 'Esa fecha no está disponible. Elige lunes, miércoles, jueves o viernes.',
       selectDateFirst: 'Selecciona primero una fecha disponible',
-      bookedLabel: 'Ocupado'
+      bookedLabel: 'Ocupado',
+      sending: 'Enviando...',
+      sendEmailBtn: 'Enviar correo',
+      unsupportedFile: 'Tipo de archivo no compatible: {name}. Permitidos: PDF, Word, texto, imágenes o enlaces web.',
+      maxSizeExceeded: 'El tamaño total de los archivos adjuntos no puede superar los 10 MB.',
+      invalidUrl: 'Por favor ingresa una URL de sitio web válida (ej., https://ejemplo.com).',
+      filesCountLabel: '{count} archivo(s) • {size} / 10 MB',
+      removeLabel: 'Eliminar',
+      confirmSentTitle: '¡Correo enviado!',
+      confirmSentDesc: 'Los detalles de tu proyecto, sitios de referencia y archivos adjuntos se han enviado directamente a vicente.roblesagguirre@gmail.com. Te responderé personalmente pronto.',
+      confirmFallbackTitle: '¡Tu borrador de correo está listo!',
+      confirmFallbackDesc: 'No se pudo completar el envío automático en este momento. Usa "Copiar mensaje y correo" o "Abrir aplicación de correo" abajo (adjunta tus archivos manualmente).',
+      sendFailedPrefix: 'No se pudo enviar automáticamente en este momento — usa las opciones de correo de abajo.'
     }
   };
   const T = I18N[PAGE_LANG] || I18N.en;
@@ -230,15 +266,315 @@
   if (bookingForm) {
     const errorBox = document.getElementById('formError');
     const confirmBox = document.getElementById('formConfirmation');
+    const confirmTitle = document.getElementById('confirmTitle');
+    const confirmDesc = document.getElementById('confirmDesc');
     const mailtoRetry = document.getElementById('mailtoRetry');
     const copyFallbackBtn = document.getElementById('copyInquiryBtn');
 
+    const dropzone = document.getElementById('fileDropzone');
+    const fileInput = document.getElementById('projectFiles');
+    const filesListEl = document.getElementById('attachedFilesList');
+    const filesMetaEl = document.getElementById('filesMeta');
+    const refUrlInput = document.getElementById('refUrlInput');
+    const addRefUrlBtn = document.getElementById('addRefUrlBtn');
+    const refUrlsListEl = document.getElementById('refUrlsList');
+
+    const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+    const ALLOWED_EXTS = new Set([
+      'pdf', 'doc', 'docx', 'txt', 'rtf', 'odt', 'pages', 'md', 'csv',
+      'png', 'jpg', 'jpeg', 'webp', 'svg'
+    ]);
+    const URL_SHORTCUT_EXTS = new Set(['url', 'webloc']);
+
+    let attachedFiles = [];
+    let referenceUrls = [];
     let latestFormattedText = '';
 
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    function showFormError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add('visible');
+    }
+
+    function clearFormError() {
       errorBox.classList.remove('visible');
       errorBox.textContent = '';
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function getExt(filename) {
+      const parts = String(filename || '').toLowerCase().split('.');
+      return parts.length > 1 ? parts.pop() : '';
+    }
+
+    function normalizeAndValidateUrl(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return null;
+      const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      try {
+        const parsed = new URL(withScheme);
+        if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || !parsed.hostname.includes('.')) {
+          return null;
+        }
+        return parsed.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function addReferenceUrl(raw) {
+      const normalized = normalizeAndValidateUrl(raw);
+      if (!normalized) return false;
+      if (!referenceUrls.includes(normalized)) {
+        referenceUrls.push(normalized);
+        renderReferenceUrls();
+      }
+      return true;
+    }
+
+    function extractUrlsFromText(text) {
+      const found = [];
+      const matches = String(text || '').match(/https?:\/\/[^\s<>"')]+/gi) || [];
+      matches.forEach((m) => {
+        const clean = m.replace(/[.,;]+$/, '');
+        const valid = normalizeAndValidateUrl(clean);
+        if (valid && !found.includes(valid)) found.push(valid);
+      });
+      return found;
+    }
+
+    function renderAttachedFiles() {
+      if (!filesListEl || !filesMetaEl) return;
+      filesListEl.innerHTML = '';
+      let totalBytes = 0;
+
+      attachedFiles.forEach((file, index) => {
+        totalBytes += file.size;
+        const li = document.createElement('li');
+        li.className = 'attached-file-item';
+
+        const info = document.createElement('div');
+        info.className = 'attached-file-info';
+
+        const badge = document.createElement('span');
+        badge.className = 'file-ext-badge';
+        badge.textContent = (getExt(file.name) || 'FILE').toUpperCase();
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'attached-file-name';
+        nameSpan.textContent = file.name;
+        nameSpan.title = file.name;
+
+        const sizeSpan = document.createElement('span');
+        sizeSpan.className = 'attached-file-size';
+        sizeSpan.textContent = formatBytes(file.size);
+
+        info.appendChild(badge);
+        info.appendChild(nameSpan);
+        info.appendChild(sizeSpan);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'item-remove-btn';
+        removeBtn.setAttribute('aria-label', `${T.removeLabel} ${file.name}`);
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', () => {
+          attachedFiles.splice(index, 1);
+          renderAttachedFiles();
+        });
+
+        li.appendChild(info);
+        li.appendChild(removeBtn);
+        filesListEl.appendChild(li);
+      });
+
+      filesMetaEl.textContent = attachedFiles.length > 0
+        ? T.filesCountLabel.replace('{count}', String(attachedFiles.length)).replace('{size}', formatBytes(totalBytes))
+        : '';
+    }
+
+    function renderReferenceUrls() {
+      if (!refUrlsListEl) return;
+      refUrlsListEl.innerHTML = '';
+
+      referenceUrls.forEach((url, index) => {
+        const li = document.createElement('li');
+        li.className = 'ref-url-chip';
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = url.replace(/^https?:\/\//i, '');
+        link.title = url;
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'item-remove-btn';
+        removeBtn.setAttribute('aria-label', `${T.removeLabel} ${url}`);
+        removeBtn.textContent = '×';
+        removeBtn.addEventListener('click', () => {
+          referenceUrls.splice(index, 1);
+          renderReferenceUrls();
+        });
+
+        li.appendChild(link);
+        li.appendChild(removeBtn);
+        refUrlsListEl.appendChild(li);
+      });
+    }
+
+    async function handleIncomingFiles(fileList) {
+      clearFormError();
+      const files = Array.from(fileList || []);
+      let currentTotal = attachedFiles.reduce((sum, f) => sum + f.size, 0);
+
+      for (const file of files) {
+        const ext = getExt(file.name);
+
+        if (URL_SHORTCUT_EXTS.has(ext)) {
+          try {
+            const content = await file.text();
+            const urls = extractUrlsFromText(content);
+            if (urls.length > 0) {
+              urls.forEach((u) => addReferenceUrl(u));
+              continue;
+            }
+          } catch {
+            // fall through to unsupported check
+          }
+          showFormError(T.unsupportedFile.replace('{name}', file.name));
+          continue;
+        }
+
+        if (!ALLOWED_EXTS.has(ext)) {
+          showFormError(T.unsupportedFile.replace('{name}', file.name));
+          continue;
+        }
+
+        if (attachedFiles.some((f) => f.name === file.name && f.size === file.size)) {
+          continue;
+        }
+
+        if (currentTotal + file.size > MAX_TOTAL_BYTES) {
+          showFormError(T.maxSizeExceeded);
+          continue;
+        }
+
+        attachedFiles.push(file);
+        currentTotal += file.size;
+      }
+
+      renderAttachedFiles();
+    }
+
+    if (dropzone && fileInput) {
+      let dragDepth = 0;
+
+      dropzone.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', async () => {
+        if (fileInput.files && fileInput.files.length > 0) {
+          await handleIncomingFiles(fileInput.files);
+          fileInput.value = '';
+        }
+      });
+
+      dropzone.addEventListener('dragenter', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragDepth += 1;
+        dropzone.classList.add('drag-over');
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+        dropzone.classList.add('drag-over');
+      });
+
+      dropzone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) {
+          dropzone.classList.remove('drag-over');
+        }
+      });
+
+      dropzone.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragDepth = 0;
+        dropzone.classList.remove('drag-over');
+        clearFormError();
+
+        const dt = e.dataTransfer;
+        if (!dt) return;
+
+        if (dt.files && dt.files.length > 0) {
+          await handleIncomingFiles(dt.files);
+        }
+
+        const uriList = dt.getData('text/uri-list') || '';
+        const plainText = dt.getData('text/plain') || '';
+        const candidateLines = uriList
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter((line) => line && !line.startsWith('#'));
+
+        const droppedUrls = [];
+        candidateLines.forEach((line) => {
+          const valid = normalizeAndValidateUrl(line);
+          if (valid) droppedUrls.push(valid);
+        });
+        extractUrlsFromText(plainText).forEach((u) => {
+          if (!droppedUrls.includes(u)) droppedUrls.push(u);
+        });
+
+        droppedUrls.forEach((u) => addReferenceUrl(u));
+      });
+    }
+
+    if (refUrlInput && addRefUrlBtn) {
+      const submitPendingUrl = () => {
+        clearFormError();
+        const raw = refUrlInput.value.trim();
+        if (!raw) return true;
+        if (!addReferenceUrl(raw)) {
+          showFormError(T.invalidUrl);
+          return false;
+        }
+        refUrlInput.value = '';
+        return true;
+      };
+
+      addRefUrlBtn.addEventListener('click', submitPendingUrl);
+      refUrlInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitPendingUrl();
+        }
+      });
+    }
+
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearFormError();
 
       const hpField = document.getElementById('companyWebsite');
       if (isSpamBlocked() || (hpField && hpField.value.trim() !== '')) {
@@ -247,9 +583,16 @@
       }
 
       if (!turnstileVerified) {
-        errorBox.textContent = T.turnstileReq;
-        errorBox.classList.add('visible');
+        showFormError(T.turnstileReq);
         return;
+      }
+
+      if (refUrlInput && refUrlInput.value.trim()) {
+        if (!addReferenceUrl(refUrlInput.value.trim())) {
+          showFormError(T.invalidUrl);
+          return;
+        }
+        refUrlInput.value = '';
       }
 
       const name = document.getElementById('clientName').value.trim();
@@ -257,15 +600,13 @@
       const details = document.getElementById('projectDetails').value.trim();
 
       if (!name || !email || !details) {
-        errorBox.textContent = T.emailFieldsReq;
-        errorBox.classList.add('visible');
+        showFormError(T.emailFieldsReq);
         return;
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(email)) {
-        errorBox.textContent = T.invalidEmail;
-        errorBox.classList.add('visible');
+        showFormError(T.invalidEmail);
         return;
       }
 
@@ -280,18 +621,86 @@
         `Email: ${email}`,
         ``,
         `--- Website Requirements & Vision ---`,
-        details,
-        ``,
-        `Sent via Vicente Robles Canada`
+        details
       ];
+      if (referenceUrls.length > 0) {
+        bodyLines.push('', '--- Reference Websites ---', ...referenceUrls);
+      }
+      if (attachedFiles.length > 0) {
+        bodyLines.push('', '--- Attached Files ---', ...attachedFiles.map((f) => `${f.name} (${formatBytes(f.size)})`));
+      }
+      bodyLines.push('', 'Sent via Vicente Robles Canada');
+
       const body = bodyLines.join('\n');
       latestFormattedText = `To: ${TARGET_EMAIL}\nSubject: ${subject}\n\n${body}`;
-
       const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       mailtoRetry.setAttribute('href', mailtoHref);
-      confirmBox.classList.add('visible');
 
-      window.location.href = mailtoHref;
+      const formData = new FormData();
+      formData.append('name', name);
+      formData.append('email', email);
+      formData.append('_replyto', email);
+      formData.append('_subject', subject);
+      formData.append('_captcha', 'false');
+      formData.append('_template', 'table');
+      formData.append('project_details', details);
+      formData.append('reference_websites', referenceUrls.length > 0 ? referenceUrls.join('\n') : 'None provided');
+      formData.append(
+        'attached_files_list',
+        attachedFiles.length > 0
+          ? attachedFiles.map((f) => `${f.name} (${formatBytes(f.size)})`).join(', ')
+          : 'None'
+      );
+      attachedFiles.forEach((file) => {
+        formData.append('attachment[]', file, file.name);
+      });
+
+      if (sendEmailBtn) {
+        sendEmailBtn.disabled = true;
+        sendEmailBtn.textContent = T.sending;
+      }
+
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json().catch(() => ({}));
+        const isSuccess = response.ok && (result.success === true || result.success === 'true');
+
+        if (!isSuccess) {
+          throw new Error(result.message || 'Submission failed');
+        }
+
+        if (confirmTitle) confirmTitle.textContent = T.confirmSentTitle;
+        if (confirmDesc) confirmDesc.textContent = T.confirmSentDesc;
+        confirmBox.classList.add('visible');
+
+        bookingForm.reset();
+        attachedFiles = [];
+        referenceUrls = [];
+        renderAttachedFiles();
+        renderReferenceUrls();
+
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+          turnstileVerified = false;
+        }
+        if (sendEmailBtn) {
+          sendEmailBtn.textContent = T.sendEmailBtn;
+          sendEmailBtn.disabled = !turnstileVerified;
+        }
+      } catch {
+        showFormError(T.sendFailedPrefix);
+        if (confirmTitle) confirmTitle.textContent = T.confirmFallbackTitle;
+        if (confirmDesc) confirmDesc.textContent = T.confirmFallbackDesc;
+        confirmBox.classList.add('visible');
+        if (sendEmailBtn) {
+          sendEmailBtn.textContent = T.sendEmailBtn;
+          sendEmailBtn.disabled = false;
+        }
+      }
     });
 
     if (copyFallbackBtn) {

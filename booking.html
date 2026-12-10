@@ -154,21 +154,51 @@
               <p>Complete your entire website project directly through email—no call needed.</p>
             </div>
 
-            <form id="bookingForm" class="form-grid" novalidate>
+            <form id="bookingForm" class="form-grid" action="https://formsubmit.co/vicente.roblesagguirre@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+              <input type="hidden" name="_subject" value="New Website Project Inquiry">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="clientName">Your Name *</label>
-                  <input type="text" id="clientName" name="clientName" placeholder="e.g., Alex Tremblay" required>
+                  <input type="text" id="clientName" name="name" placeholder="e.g., Alex Tremblay" required>
                 </div>
                 <div class="form-group">
                   <label for="clientEmail">Your Email *</label>
-                  <input type="email" id="clientEmail" name="clientEmail" placeholder="alex@yourbusiness.ca" required>
+                  <input type="email" id="clientEmail" name="email" placeholder="alex@yourbusiness.ca" required>
                 </div>
               </div>
 
               <div class="form-group">
                 <label for="projectDetails">Describe the Website You Want *</label>
-                <textarea id="projectDetails" name="projectDetails" placeholder="Tell me about your business, which of the 4 sample styles you liked most (if any), the pages/features you need, and whether you're interested in the Monthly ($30/mo) or Yearly ($300/yr) hosting &amp; care plan..." required></textarea>
+                <textarea id="projectDetails" name="project_details" placeholder="Tell me about your business, which of the 4 sample styles you liked most (if any), the pages/features you need, and whether you're interested in the Monthly ($30/mo) or Yearly ($300/yr) hosting &amp; care plan..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="projectFiles">Files &amp; Websites to Base It On (Optional)</label>
+                <div id="fileDropzone" class="file-dropzone" role="button" tabindex="0" aria-label="Drag files here or click to attach PDFs, documents, images, or website links">
+                  <div class="dropzone-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <p class="dropzone-title">Drag files here</p>
+                  <p class="dropzone-hint">Drop PDFs, Word docs (.doc, .docx), text files, images, or drag a website link here — or click to browse (max 10 MB total)</p>
+                  <input type="file" id="projectFiles" name="attachment[]" class="sr-only" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.pages,.md,.csv,.png,.jpg,.jpeg,.webp,.svg,.url,.webloc">
+                </div>
+                <ul id="attachedFilesList" class="attached-files-list" aria-live="polite"></ul>
+                <div id="filesMeta" class="files-meta"></div>
+
+                <div class="ref-url-box">
+                  <label for="refUrlInput" class="ref-url-label">Websites to base yours off of (paste or drag URLs)</label>
+                  <div class="ref-url-row">
+                    <input type="url" id="refUrlInput" placeholder="https://example.com" autocomplete="off">
+                    <button type="button" id="addRefUrlBtn" class="btn btn-outline">Add Website</button>
+                  </div>
+                  <ul id="refUrlsList" class="ref-urls-list" aria-live="polite"></ul>
+                </div>
               </div>
 
               <div class="hp-field" aria-hidden="true">
@@ -190,13 +220,13 @@
             </form>
 
             <div id="formConfirmation" class="form-confirmation" role="status" aria-live="polite">
-              <h4>Your email draft is ready!</h4>
-              <p>
-                Your default email app should open with your message pre-filled to <strong>vicente.roblesagguirre@gmail.com</strong>. If you use webmail (like Gmail or Outlook in your browser), click the button below to copy your full message and paste it directly.
+              <h4 id="confirmTitle">Email sent!</h4>
+              <p id="confirmDesc">
+                Your project details, reference websites, and attached files have been sent directly to <strong>vicente.roblesagguirre@gmail.com</strong>. I will reply personally soon.
               </p>
               <div class="confirmation-actions">
                 <button type="button" id="copyInquiryBtn" class="btn btn-dark">Copy Message &amp; Email Address</button>
-                <a id="mailtoRetry" href="mailto:vicente.roblesagguirre@gmail.com" class="btn btn-outline">Open Email App Again</a>
+                <a id="mailtoRetry" href="mailto:vicente.roblesagguirre@gmail.com" class="btn btn-outline">Open Email App</a>
               </div>
             </div>
           </div>
