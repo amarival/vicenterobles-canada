@@ -13,7 +13,7 @@
       copied: 'Copied!',
       copiedMsg: 'Message & Email Copied!',
       copiedCall: 'Call Request & Email Copied!',
-      spamBlocked: 'Automated spam detected. Email and call submissions have been paused for 24 hours.',
+      spamBlocked: 'Submission blocked by spam protection. Please refresh the page and try again.',
       turnstileReq: 'Please complete the security verification before sending your email.',
       emailFieldsReq: 'Please fill in your name, email address, and project details.',
       invalidEmail: 'Please enter a valid email address.',
@@ -39,7 +39,7 @@
       copied: 'Copié !',
       copiedMsg: 'Message et courriel copiés !',
       copiedCall: 'Demande d’appel et courriel copiés !',
-      spamBlocked: 'Pourriel automatisé détecté. Les envois sont suspendus pendant 24 heures.',
+      spamBlocked: 'Envoi bloqué par la protection anti-pourriel. Veuillez actualiser la page et réessayer.',
       turnstileReq: 'Veuillez compléter la vérification de sécurité avant d’envoyer votre courriel.',
       emailFieldsReq: 'Veuillez remplir votre nom, votre courriel et la description de votre projet.',
       invalidEmail: 'Veuillez entrer une adresse courriel valide.',
@@ -65,7 +65,7 @@
       copied: '¡Copiado!',
       copiedMsg: '¡Mensaje y correo copiados!',
       copiedCall: '¡Solicitud de llamada y correo copiados!',
-      spamBlocked: 'Spam automatizado detectado. Los envíos se han pausado por 24 horas.',
+      spamBlocked: 'Envío bloqueado por la protección antispam. Por favor recarga la página e inténtalo de nuevo.',
       turnstileReq: 'Por favor completa la verificación de seguridad antes de enviar tu correo.',
       emailFieldsReq: 'Por favor ingresa tu nombre, correo electrónico y los detalles del proyecto.',
       invalidEmail: 'Por favor ingresa un correo electrónico válido.',
@@ -195,73 +195,55 @@
     }, 2500);
   }
 
-  // Honeypot 24-hour spam block helpers
-  const SPAM_BLOCK_KEY = 'vr_spam_block_until';
-  const BLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
-
-  function isSpamBlocked() {
-    try {
-      const until = Number(localStorage.getItem(SPAM_BLOCK_KEY) || 0);
-      if (Date.now() < until) return true;
-      if (until > 0) localStorage.removeItem(SPAM_BLOCK_KEY);
-      return false;
-    } catch {
-      return false;
-    }
+  // Honeypot helpers (without persistent 24h localStorage lockout)
+  try {
+    localStorage.removeItem('vr_spam_block_until');
+  } catch {
+    // ignore storage errors
   }
 
-  function triggerSpamBlock() {
-    try {
-      localStorage.setItem(SPAM_BLOCK_KEY, String(Date.now() + BLOCK_DURATION_MS));
-    } catch {
-      // ignore storage errors
-    }
-    applySpamBlockUI();
-  }
-
-  function applySpamBlockUI() {
-    const msg = T.spamBlocked;
-    ['formError', 'callFormError'].forEach((id) => {
-      const box = document.getElementById(id);
-      if (box) {
-        box.textContent = msg;
-        box.classList.add('visible');
-      }
-    });
-    ['bookingForm', 'solicitCallForm'].forEach((formId) => {
-      const form = document.getElementById(formId);
-      if (form) {
-        const submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) submitBtn.disabled = true;
-      }
+  function isHoneypotFilled(selectors) {
+    return selectors.some((sel) => {
+      const el = document.querySelector(sel);
+      return Boolean(el && el.value.trim() !== '');
     });
   }
 
-  if (isSpamBlocked()) {
-    applySpamBlockUI();
-  }
-
-  // 5. Box 1: Email Inquiry Form Handler (with Cloudflare Turnstile gate)
+  // 5. Box 1: Email Inquiry Form Handler (with resilient Cloudflare Turnstile check)
   const bookingForm = document.getElementById('bookingForm');
   const sendEmailBtn = document.getElementById('sendEmailBtn');
-  let turnstileVerified = false;
+  let turnstileState = 'pending'; // 'pending' | 'verified' | 'expired' | 'unavailable'
 
   window.onTurnstileSuccess = function () {
-    turnstileVerified = true;
-    if (sendEmailBtn && !isSpamBlocked()) {
-      sendEmailBtn.disabled = false;
-    }
+    turnstileState = 'verified';
   };
 
   window.onTurnstileExpired = function () {
-    turnstileVerified = false;
-    if (sendEmailBtn) sendEmailBtn.disabled = true;
+    turnstileState = 'expired';
   };
 
   window.onTurnstileError = function () {
-    turnstileVerified = false;
-    if (sendEmailBtn) sendEmailBtn.disabled = true;
+    turnstileState = 'unavailable';
   };
+
+  function hasTurnstileToken() {
+    if (turnstileState === 'verified') return true;
+    if (!bookingForm) return false;
+    const tokenInput = bookingForm.querySelector('input[name="cf-turnstile-response"]');
+    if (tokenInput && tokenInput.value.trim() !== '') {
+      turnstileState = 'verified';
+      return true;
+    }
+    return false;
+  }
+
+  function shouldRequireTurnstile() {
+    if (hasTurnstileToken()) return false;
+    if (turnstileState === 'unavailable') return false;
+    // If Cloudflare Turnstile script was blocked or failed to initialize, allow honeypot-protected submit
+    if (!window.turnstile) return false;
+    return true;
+  }
 
   if (bookingForm) {
     const errorBox = document.getElementById('formError');
@@ -576,13 +558,15 @@
       e.preventDefault();
       clearFormError();
 
-      const hpField = document.getElementById('companyWebsite');
-      if (isSpamBlocked() || (hpField && hpField.value.trim() !== '')) {
-        triggerSpamBlock();
+      if (isHoneypotFilled(['#hpCheckEmail', '#companyWebsite'])) {
+        showFormError(T.spamBlocked);
         return;
       }
 
-      if (!turnstileVerified) {
+      if (shouldRequireTurnstile()) {
+        if (turnstileState === 'expired' && window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset();
+        }
         showFormError(T.turnstileReq);
         return;
       }
@@ -643,6 +627,7 @@
       formData.append('_subject', subject);
       formData.append('_captcha', 'false');
       formData.append('_template', 'table');
+      formData.append('_honey', '');
       formData.append('project_details', details);
       formData.append('reference_websites', referenceUrls.length > 0 ? referenceUrls.join('\n') : 'None provided');
       formData.append(
@@ -683,13 +668,13 @@
         renderAttachedFiles();
         renderReferenceUrls();
 
-        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+        if (window.turnstile && typeof window.turnstile.reset === 'function' && turnstileState !== 'unavailable') {
           window.turnstile.reset();
-          turnstileVerified = false;
+          turnstileState = 'pending';
         }
         if (sendEmailBtn) {
           sendEmailBtn.textContent = T.sendEmailBtn;
-          sendEmailBtn.disabled = !turnstileVerified;
+          sendEmailBtn.disabled = false;
         }
       } catch {
         showFormError(T.sendFailedPrefix);
@@ -890,9 +875,9 @@
       callError.classList.remove('visible');
       callError.textContent = '';
 
-      const hpCallField = document.getElementById('callFaxNumber');
-      if (isSpamBlocked() || (hpCallField && hpCallField.value.trim() !== '')) {
-        triggerSpamBlock();
+      if (isHoneypotFilled(['#hpCheckCall', '#callFaxNumber'])) {
+        callError.textContent = T.spamBlocked;
+        callError.classList.add('visible');
         return;
       }
 
