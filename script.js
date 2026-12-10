@@ -222,8 +222,13 @@
     turnstileState = 'expired';
   };
 
-  window.onTurnstileError = function () {
+  window.onTurnstileError = function (errorCode) {
     turnstileState = 'unavailable';
+    if (sendEmailBtn) sendEmailBtn.disabled = false;
+    const widget = document.querySelector('.cf-turnstile');
+    if (widget) widget.style.display = 'none';
+    if (errorCode) console.warn('Turnstile unavailable:', errorCode);
+    return true;
   };
 
   function hasTurnstileToken() {
