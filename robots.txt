@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vicenterobles-canada.pages.dev/sitemap.xml
+Sitemap: https://vicenterobles-canada.amarival.workers.dev/sitemap.xml
