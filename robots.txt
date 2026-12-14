@@ -23,7 +23,7 @@ User-agent: *
 Allow: /
 
 # AI Knowledge Files
-# llms.txt: https://vicenterobles-canada.amarival.workers.dev/llms.txt
-# llms-full.txt: https://vicenterobles-canada.amarival.workers.dev/llms-full.txt
+# llms.txt: https://yourwebpage.online/llms.txt
+# llms-full.txt: https://yourwebpage.online/llms-full.txt
 
-Sitemap: https://vicenterobles-canada.amarival.workers.dev/sitemap.xml
+Sitemap: https://yourwebpage.online/sitemap.xml

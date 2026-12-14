@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vicente Robles Canada - Shared Interactive Script
+   yourwebpage.online - Shared Interactive Script
    ========================================================================== */
 
 (function () {
@@ -611,7 +611,7 @@
 
       const subject = `Website Project Inquiry (Email) from ${name}`;
       const bodyLines = [
-        `Hi Vicente,`,
+        `Hello yourwebpage.online,`,
         ``,
         `I would like to start a custom website project via email.`,
         ``,
@@ -628,7 +628,7 @@
       if (attachedFiles.length > 0) {
         bodyLines.push('', '--- Attached Files ---', ...attachedFiles.map((f) => `${f.name} (${formatBytes(f.size)})`));
       }
-      bodyLines.push('', 'Sent via Vicente Robles Canada');
+      bodyLines.push('', 'Sent via yourwebpage.online');
 
       const body = bodyLines.join('\n');
       latestFormattedText = `To: ${TARGET_EMAIL}\nSubject: ${subject}\n\n${body}`;
@@ -943,7 +943,7 @@
 
       const subject = `Call Scheduled: ${name} — ${formattedDate} at ${timeSlot}`;
       const bodyLines = [
-        `Hi Vicente,`,
+        `Hello yourwebpage.online,`,
         ``,
         `Someone has solicited a consultation call on your website:`,
         ``,
@@ -955,7 +955,7 @@
         `Time: ${timeSlot}`,
         notes ? `Topic / Notes: ${notes}` : `Topic / Notes: (Not specified)`,
         ``,
-        `Sent via Vicente Robles Canada`
+        `Sent via yourwebpage.online`
       ];
       const body = bodyLines.join('\n');
       latestCallText = `To: ${TARGET_EMAIL}\nSubject: ${subject}\n\n${body}`;

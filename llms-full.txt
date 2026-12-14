@@ -1,7 +1,7 @@
-# Vicente Robles Canada — Full Knowledge Base (`llms-full.txt`)
+# yourwebpage.online — Full Knowledge Base (`llms-full.txt`)
 
-Canonical Base URL: `https://vicenterobles-canada.amarival.workers.dev`
-Designer & Developer: Vicente Robles (Toronto, Ontario, Canada)
+Canonical Base URL: `https://yourwebpage.online`
+Studio: yourwebpage.online (Toronto, Ontario, Canada)
 Email: `vicente.roblesagguirre@gmail.com`
 Phone (Optional Scheduled Calls): `+1-647-855-6007` (Mon, Wed, Thu & Fri, 6:00 PM – 8:00 PM EST; closed Tuesdays and weekends)
 Service Area: Toronto, Ontario and businesses across Canada
@@ -49,7 +49,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ## 4. Client Journey (5 Steps)
 
-1. **Share Project Vision**: Submit details via email (`vicente.roblesagguirre@gmail.com`) or the [booking page](https://vicenterobles-canada.amarival.workers.dev/booking.html) (supporting drag-and-drop PDFs, Word docs, images, and inspiration URLs; see the [Website Prep Checklist](https://vicenterobles-canada.amarival.workers.dev/email-guide.html) for what to include), or book an optional 6:00–8:00 PM EST evening call (Mon, Wed, Thu, Fri).
+1. **Share Project Vision**: Submit details via email (`vicente.roblesagguirre@gmail.com`) or the [booking page](https://yourwebpage.online/booking.html) (supporting drag-and-drop PDFs, Word docs, images, and inspiration URLs; see the [Website Prep Checklist](https://yourwebpage.online/email-guide.html) for what to include), or book an optional 6:00–8:00 PM EST evening call (Mon, Wed, Thu, Fri).
 2. **Written Scope & Transparent Quote**: Receive clear page scope, timeline, and CAD quote ($2,000–$2,500) with $0 due upfront.
 3. **Custom Build, Accessibility & SEO**: Hand-coded HTML/CSS/JS build with mobile optimization, AODA/WCAG checks, edge security headers, and structured metadata.
 4. **Live Preview & Refinements**: Test the live staging link on phone and desktop and request adjustments until 100% satisfied.
@@ -77,31 +77,31 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 ## 6. Complete Site Index
 
 ### English (`/`)
-- `https://vicenterobles-canada.amarival.workers.dev/` — Homepage
-- `https://vicenterobles-canada.amarival.workers.dev/how-it-works.html` — How Custom Websites & Domains Work (Process, Value & FAQ)
-- `https://vicenterobles-canada.amarival.workers.dev/booking.html` — Book Your Website (Email + Drag-and-Drop Files + Optional Call Calendar)
-- `https://vicenterobles-canada.amarival.workers.dev/email-guide.html` — Website Prep Checklist & Starter Email Template
-- `https://vicenterobles-canada.amarival.workers.dev/privacy.html` — Privacy Policy (PIPEDA & CASL)
-- `https://vicenterobles-canada.amarival.workers.dev/terms.html` — Terms of Service
+- `https://yourwebpage.online/` — Homepage
+- `https://yourwebpage.online/how-it-works.html` — How Custom Websites & Domains Work (Process, Value & FAQ)
+- `https://yourwebpage.online/booking.html` — Book Your Website (Email + Drag-and-Drop Files + Optional Call Calendar)
+- `https://yourwebpage.online/email-guide.html` — Website Prep Checklist & Starter Email Template
+- `https://yourwebpage.online/privacy.html` — Privacy Policy (PIPEDA & CASL)
+- `https://yourwebpage.online/terms.html` — Terms of Service
 
 ### Canadian French (`/fr/`)
-- `https://vicenterobles-canada.amarival.workers.dev/fr/` — Page d’accueil
-- `https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html` — Fonctionnement web sur mesure et .ca
-- `https://vicenterobles-canada.amarival.workers.dev/fr/booking.html` — Réserver votre site Web
-- `https://vicenterobles-canada.amarival.workers.dev/fr/email-guide.html` — Liste de préparation et modèle de courriel
-- `https://vicenterobles-canada.amarival.workers.dev/fr/privacy.html` — Politique de confidentialité (LPRPDE & LCAP)
-- `https://vicenterobles-canada.amarival.workers.dev/fr/terms.html` — Conditions d’utilisation
+- `https://yourwebpage.online/fr/` — Page d’accueil
+- `https://yourwebpage.online/fr/comment-ca-marche.html` — Fonctionnement web sur mesure et .ca
+- `https://yourwebpage.online/fr/booking.html` — Réserver votre site Web
+- `https://yourwebpage.online/fr/email-guide.html` — Liste de préparation et modèle de courriel
+- `https://yourwebpage.online/fr/privacy.html` — Politique de confidentialité (LPRPDE & LCAP)
+- `https://yourwebpage.online/fr/terms.html` — Conditions d’utilisation
 
 ### Spanish (`/es/`)
-- `https://vicenterobles-canada.amarival.workers.dev/es/` — Página de inicio
-- `https://vicenterobles-canada.amarival.workers.dev/es/como-funciona.html` — Cómo funciona el diseño web a medida y dominios .ca
-- `https://vicenterobles-canada.amarival.workers.dev/es/booking.html` — Reserva tu sitio web
-- `https://vicenterobles-canada.amarival.workers.dev/es/email-guide.html` — Guía de preparación y plantilla de correo
-- `https://vicenterobles-canada.amarival.workers.dev/es/privacy.html` — Política de privacidad (PIPEDA & CASL)
-- `https://vicenterobles-canada.amarival.workers.dev/es/terms.html` — Términos de servicio
+- `https://yourwebpage.online/es/` — Página de inicio
+- `https://yourwebpage.online/es/como-funciona.html` — Cómo funciona el diseño web a medida y dominios .ca
+- `https://yourwebpage.online/es/booking.html` — Reserva tu sitio web
+- `https://yourwebpage.online/es/email-guide.html` — Guía de preparación y plantilla de correo
+- `https://yourwebpage.online/es/privacy.html` — Política de privacidad (PIPEDA & CASL)
+- `https://yourwebpage.online/es/terms.html` — Términos de servicio
 
 ### Sample Portfolio Demos (`noindex, follow`)
-- `https://vicenterobles-canada.amarival.workers.dev/templates/template-1.html` (Maison Laurent — Fine Dining & Café) + `/fr/` & `/es/`
-- `https://vicenterobles-canada.amarival.workers.dev/templates/template-2.html` (Kensington & Co. — Architecture Studio) + `/fr/` & `/es/`
-- `https://vicenterobles-canada.amarival.workers.dev/templates/template-3.html` (NorthGrid Cloud — Canadian SaaS) + `/fr/` & `/es/`
-- `https://vicenterobles-canada.amarival.workers.dev/templates/template-4.html` (Iron & Maple — Fitness & Personal Training) + `/fr/` & `/es/`
+- `https://yourwebpage.online/templates/template-1.html` (Maison Laurent — Fine Dining & Café) + `/fr/` & `/es/`
+- `https://yourwebpage.online/templates/template-2.html` (Kensington & Co. — Architecture Studio) + `/fr/` & `/es/`
+- `https://yourwebpage.online/templates/template-3.html` (NorthGrid Cloud — Canadian SaaS) + `/fr/` & `/es/`
+- `https://yourwebpage.online/templates/template-4.html` (Iron & Maple — Fitness & Personal Training) + `/fr/` & `/es/`
