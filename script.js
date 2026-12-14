@@ -195,6 +195,16 @@
     }, 2500);
   }
 
+  document.querySelectorAll('[data-copy-template]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy-template');
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        copyTextWithFeedback(btn, targetEl.textContent.trim(), T.copied);
+      }
+    });
+  });
+
   // Honeypot helpers (without persistent 24h localStorage lockout)
   try {
     localStorage.removeItem('vr_spam_block_until');

@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://vicenterobles-canada.amarival.workers.dev/booking.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/booking.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/booking.html" />
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://vicenterobles-canada.amarival.workers.dev/fr/booking.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/booking.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/booking.html" />
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://vicenterobles-canada.amarival.workers.dev/es/booking.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/booking.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/booking.html" />
@@ -113,5 +113,34 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/terms.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://vicenterobles-canada.amarival.workers.dev/es/terms.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vicenterobles-canada.amarival.workers.dev/terms.html" />
+  </url>
+
+  <!-- Website Prep Checklist / Email Guide -->
+  <url>
+    <loc>https://vicenterobles-canada.amarival.workers.dev/email-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicenterobles-canada.amarival.workers.dev/es/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicenterobles-canada.amarival.workers.dev/email-guide.html" />
+  </url>
+  <url>
+    <loc>https://vicenterobles-canada.amarival.workers.dev/fr/email-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicenterobles-canada.amarival.workers.dev/es/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicenterobles-canada.amarival.workers.dev/email-guide.html" />
+  </url>
+  <url>
+    <loc>https://vicenterobles-canada.amarival.workers.dev/es/email-guide.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://vicenterobles-canada.amarival.workers.dev/es/email-guide.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vicenterobles-canada.amarival.workers.dev/email-guide.html" />
   </url>
 </urlset>
