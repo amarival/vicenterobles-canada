@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonctionnement web sur mesure et .ca | Vicente Robles</title>
+  <meta name="description" content="Voyez pourquoi le code sur mesure, les domaines .ca, l’accessibilité et la sécurité surpassent les modèles à Toronto. Guide et FAQ.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html">
+  <link rel="alternate" hreflang="en" href="https://vicenterobles-canada.amarival.workers.dev/how-it-works.html">
+  <link rel="alternate" hreflang="fr" href="https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html">
+  <link rel="alternate" hreflang="es" href="https://vicenterobles-canada.amarival.workers.dev/es/como-funciona.html">
+  <link rel="alternate" hreflang="x-default" href="https://vicenterobles-canada.amarival.workers.dev/how-it-works.html">
+  <meta property="og:title" content="Fonctionnement web sur mesure et .ca | Vicente Robles">
+  <meta property="og:description" content="Voyez pourquoi le code sur mesure, les domaines .ca, l’accessibilité et la sécurité surpassent les modèles à Toronto. Guide et FAQ.">
+  <meta property="og:url" content="https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_CA">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://vicenterobles-canada.amarival.workers.dev/#business",
+        "name": "Vicente Robles Canada",
+        "url": "https://vicenterobles-canada.amarival.workers.dev/fr/",
+        "description": "Conception Web sur mesure en HTML, CSS et JavaScript pur, accessibilité LAPHO/WCAG, sécurité en périphérie et référencement SEO/AIO à Toronto, en Ontario et partout au Canada.",
+        "email": "vicente.roblesagguirre@gmail.com",
+        "telephone": "+1-647-855-6007",
+        "priceRange": "2 000 $ - 2 500 $ CAD",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Toronto",
+          "addressRegion": "ON",
+          "addressCountry": "CA"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Toronto" },
+          { "@type": "AdministrativeArea", "name": "Ontario" },
+          { "@type": "Country", "name": "Canada" }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html#service",
+        "name": "Conception Web sur mesure, domaines .CA et hébergement edge",
+        "serviceType": "Conception de sites Web sur mesure",
+        "provider": { "@id": "https://vicenterobles-canada.amarival.workers.dev/#business" },
+        "areaServed": { "@type": "Country", "name": "Canada" },
+        "description": "Sites Web codés à la main avec propriété à 100 % du domaine et du code source, accompagnement .ca (ACEI/CIRA), accessibilité LAPHO/WCAG, en-têtes de sécurité Cloudflare et SEO/AIO technique.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "CAD",
+          "price": "2000-2500",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Suis-je propriétaire à 100 % de mon nom de domaine .ca ou .com et du code source ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Votre nom de domaine est enregistré directement dans votre propre compte de registraire afin que vous contrôliez les renouvellements, les DNS et les transferts. Après le paiement final, vous obtenez aussi 100 % de la propriété du code source et des fichiers, sans aucun blocage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qui peut enregistrer un domaine .ca selon les règles de l’ACEI (CIRA) ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Selon les exigences de présence canadienne de l’Autorité canadienne pour les enregistrements Internet (ACEI/CIRA), les domaines .ca sont accessibles aux citoyens canadiens, résidents permanents, sociétés et entreprises canadiennes ainsi qu’aux titulaires de marques déposées au Canada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pourquoi le HTML, CSS et JavaScript codés à la main sont-ils meilleurs que WordPress ou les constructeurs visuels ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Les constructeurs glisser-déposer et les CMS chargés d’extensions envoient des mégaoctets de scripts inutiles, ralentissent la navigation mobile et exigent des correctifs de sécurité fréquents. Un code sur mesure propre se charge presque instantanément, sans extension vulnérable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que signifie la conformité LAPHO (AODA) et WCAG pour mon entreprise en Ontario ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Loi sur l’accessibilité pour les personnes handicapées de l’Ontario (LAPHO / AODA) s’appuie sur les normes WCAG. Chaque site inclut des repères sémantiques, une navigation au clavier, un lien d’évitement, des étiquettes accessibles et un contraste lisible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment protégez-vous mon site et mes formulaires sans extensions tierces ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L’architecture statique en périphérie n’expose aucune base de données ni panneau d’administration aux pirates. Les formulaires sont protégés par des champs pièges anti-pourriel (honeypot) et Cloudflare Turnstile, tandis que les en-têtes edge appliquent HTTPS (HSTS) et CSP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je obtenir un site bilingue ou trilingue (français, anglais, espagnol) ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Les sites multilingues utilisent des dossiers de langue propres, des balises hreflang, des métadonnées localisées et des plans de site XML adaptés afin que Google et les moteurs d’IA affichent la bonne langue à chaque client au Canada."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/fr/" class="brand-link" aria-label="Vicente Robles Canada Accueil">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#0B1120"/>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#1E293B" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="1.5" fill="#334155"/>
+          <circle cx="38" cy="10" r="1.5" fill="#334155"/>
+          <circle cx="10" cy="38" r="1.5" fill="#334155"/>
+          <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
+          <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
+          <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
+        </svg>
+        <div class="brand-wordmark">
+          <strong>Vicente Robles Canada</strong>
+          <span>Toronto • Design Web</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="/fr/#portfolio">Portfolio</a></li>
+          <li><a href="/fr/#about">À propos</a></li>
+          <li><a href="/fr/#pricing">Tarifs</a></li>
+          <li><a href="/fr/booking.html">Réserver un site</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="navigation" aria-label="Sélecteur de langue">
+          <a href="/how-it-works.html" class="lang-link" aria-label="English">EN</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="/fr/comment-ca-marche.html" class="lang-link active" aria-current="true" aria-label="Français canadien (actuel)">FR</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="/es/como-funciona.html" class="lang-link" aria-label="Español">ES</a>
+        </div>
+        <a href="/fr/booking.html" class="btn btn-primary">Réserver votre site</a>
+        <button class="hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-menu-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" data-mobile-menu aria-label="Navigation mobile">
+    <a href="/fr/#portfolio" class="mobile-nav-item">Portfolio</a>
+    <a href="/fr/#about" class="mobile-nav-item">À propos</a>
+    <a href="/fr/#pricing" class="mobile-nav-item">Tarifs</a>
+    <a href="/fr/booking.html" class="mobile-nav-item">Réserver un site</a>
+    <div class="mobile-lang-switcher" role="navigation" aria-label="Sélecteur de langue">
+      <a href="/how-it-works.html" class="lang-link" aria-label="English">EN</a>
+      <a href="/fr/comment-ca-marche.html" class="lang-link active" aria-current="true" aria-label="Français canadien (actuel)">FR</a>
+      <a href="/es/como-funciona.html" class="lang-link" aria-label="Español">ES</a>
+    </div>
+    <a href="/fr/booking.html" class="btn btn-primary btn-lg">Réserver votre site</a>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="booking-hero">
+      <div class="container">
+        <span class="section-eyebrow" style="color:#fb7185;">Processus, domaines et ingénierie</span>
+        <h1>Comment fonctionnent nos sites Web sur mesure et pourquoi ils surpassent les modèles</h1>
+        <p>
+          Une explication claire de l’enregistrement de votre adresse <strong>.ca</strong> ou <strong>.com</strong> à votre nom, du travail réel derrière un code sur mesure accessible et sécurisé à Toronto, et de la valeur de notre architecture moderne sans frais d’agence superflus.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container hiw-block">
+        <nav class="hiw-toc" aria-label="Sections de la page">
+          <strong>Sur cette page :</strong>
+          <div class="hiw-toc-links">
+            <a href="#domains">1. Domaines et règles .CA</a>
+            <a href="#craftsmanship">2. Code sur mesure vs modèles</a>
+            <a href="#value">3. Valeur de nos forfaits</a>
+            <a href="#journey">4. Parcours étape par étape</a>
+            <a href="#faq">5. FAQ pour PME</a>
+          </div>
+        </nav>
+
+        <!-- A) Getting Your Web Address -->
+        <article id="domains" class="hiw-block" style="padding-top:16px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Partie 1 • Adresse Web et propriété</span>
+            <h2>Obtenir votre adresse Web (.CA et domaines personnalisés)</h2>
+            <p>
+              Votre nom de domaine est l’actif numérique de votre entreprise. Contrairement aux agences qui réservent les domaines à leur nom, votre adresse Web vous appartient à 100 % dès le départ.
+            </p>
+          </div>
+
+          <div class="hiw-card-grid">
+            <div class="hiw-info-card">
+              <h3>Règles .CA de l’ACEI (CIRA)</h3>
+              <p>
+                Un domaine <strong>.ca</strong> inspire immédiatement confiance aux clients de Toronto, de l’Ontario et du Québec. Selon les critères de présence canadienne de l’ACEI (CIRA), le .ca est ouvert aux citoyens canadiens, résidents permanents, entreprises enregistrées au Canada et détenteurs de marques canadiennes.
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Propriété à 100 % du client</h3>
+              <p>
+                Que vous choisissiez un domaine <strong>.ca</strong>, <strong>.com</strong> ou <strong>.org</strong> chez Cloudflare Registrar, Namecheap ou GoDaddy, le domaine est inscrit dans <em>votre</em> compte. Vous gardez le plein contrôle des renouvellements et transferts, sans dépendance.
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Configuration DNS et SSL gratuit</h3>
+              <p>
+                Lors de la mise en ligne, je configure vos enregistrements DNS (<code>A</code>, <code>AAAA</code>, <code>CNAME</code> ainsi que <code>MX</code>/<code>SPF</code> pour préserver vos courriels professionnels) et j’active automatiquement un certificat SSL/HTTPS gratuit.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- B) The Real Work Behind a Custom Website -->
+        <article id="craftsmanship" class="hiw-block" style="padding-top:24px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Partie 2 • Conception et ingénierie</span>
+            <h2>Le vrai travail derrière un site Web sur mesure</h2>
+            <p>
+              Les constructeurs glisser-déposer produisent des pages lourdes remplies de scripts inutiles. Écrire un code HTML5, CSS3 et JavaScript pur à la main offre à votre entreprise une rapidité, une accessibilité et une sécurité nettement supérieures.
+            </p>
+          </div>
+
+          <div class="hiw-compare-wrap">
+            <table class="hiw-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Critère</th>
+                  <th scope="col">Site sur mesure codé à la main (Vicente Robles Canada)</th>
+                  <th scope="col">Modèles glisser-déposer et CMS lourds</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Vitesse et code</th>
+                  <td class="hiw-col-good">HTML5, CSS3 et JS légers et sémantiques — chargement quasi instantané sur réseau mobile.</td>
+                  <td class="hiw-col-bad">Charge des mégaoctets de constructeurs visuels, scripts inutilisés et feuilles de style superflues.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ergonomie mobile</th>
+                  <td class="hiw-col-good">Grilles adaptatives conçues d’abord pour le mobile, boutons tactiles de 44 px+ et mise en page nette.</td>
+                  <td class="hiw-col-bad">Ruptures d’affichage génériques, boutons trop petits ou sauts de mise en page au défilement.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accessibilité LAPHO / WCAG</th>
+                  <td class="hiw-col-good">Liens d’évitement, hiérarchie sémantique, navigation clavier complète, étiquettes ARIA et contrastes conformes.</td>
+                  <td class="hiw-col-bad">Étiquettes manquantes, contrastes insuffisants et pièges clavier non conformes aux normes ontariennes.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sécurité sans extensions</th>
+                  <td class="hiw-col-good">Aucune base de données ni extension vulnérable ; en-têtes edge Cloudflare CSP/HSTS, honeypot et Turnstile.</td>
+                  <td class="hiw-col-bad">Mises à jour constantes d’extensions tierces, cibles de piratage et bris après mise à jour automatique.</td>
+                </tr>
+                <tr>
+                  <th scope="row">SEO et visibilité IA (AIO)</th>
+                  <td class="hiw-col-good">Titres et méta descriptions uniques, balises canonical/hreflang, JSON-LD, sitemap XML et <code>llms.txt</code>.</td>
+                  <td class="hiw-col-bad">Métadonnées répétitives, URL encombrées et structure DOM confuse pour Google et les moteurs d’IA.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hiw-card-grid">
+            <div class="hiw-info-card">
+              <h3>Accessibilité LAPHO / WCAG</h3>
+              <p>
+                En Ontario, un site accessible profite à tous vos visiteurs. Chaque projet intègre des repères sémantiques, une navigation clavier fluide, des descriptions d’images précises et des contrastes lisibles selon les normes WCAG et la LAPHO (AODA).
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Sécurité renforcée en périphérie</h3>
+              <p>
+                Sans extensions fragiles, votre site s’appuie sur des en-têtes de sécurité stricts (HSTS, CSP, X-Frame-Options) ainsi que des champs pièges anti-pourriel non remplis par l’auto-complétion et Cloudflare Turnstile.
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>SEO technique et AIO</h3>
+              <p>
+                Chaque page comporte des balises méta optimisées pour mobile, des données structurées Schema.org JSON-LD, un plan de site XML, des résumés <code>llms.txt</code> et un suivi Google Search Console pour maximiser votre visibilité locale.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- C) Why Our Deals Deliver High Value -->
+        <article id="value" class="hiw-block" style="padding-top:24px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Partie 3 • Architecture légère et tarifs clairs</span>
+            <h2>Pourquoi nos forfaits offrent une valeur supérieure</h2>
+            <p>
+              Les agences traditionnelles facturent souvent de 5 000 $ à 15 000 $ plus des frais mensuels élevés pour maintenir des serveurs lents. Notre architecture edge moderne élimine ce superflu pour offrir plus de rapidité à un prix juste en CAD.
+            </p>
+          </div>
+
+          <div class="hiw-card-grid hiw-card-grid-2">
+            <div class="hiw-info-card">
+              <h3>Création unique à 2 000 $ – 2 500 $ CAD (0 $ d’avance)</h3>
+              <p>
+                Vous <strong>ne payez rien avant que votre site Web soit créé et que vous soyez satisfait à 100 %</strong>. Cet investissement inclut le design UI/UX, le code sur mesure, l’accessibilité, les formulaires, le SEO et la remise complète du code source.
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Entretien optionnel à 30 $/mois ou 300 $/an</h3>
+              <p>
+                L’hébergement edge moderne évite les coûts de serveurs lourds : hébergement, SSL, maintenance de sécurité et jusqu’à <strong>5 mises à jour mineures/mois</strong> ne coûtent que <strong>30 $/mois</strong> (ou <strong>300 $/an</strong>, soit 60 $ d’économie)—annulable en tout temps.
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Portée trilingue (français, anglais, espagnol)</h3>
+              <p>
+                Rejoignez les clients francophones de l’Ontario et du Québec comme les clientèles anglophones et hispanophones partout au Canada grâce à une structure multilingue claire avec balises <code>hreflang</code>.
+              </p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Contact direct, sans intermédiaire</h3>
+              <p>
+                Vous échangez directement avec la personne qui conçoit et programme votre site—100 % par courriel ou lors d’un appel optionnel en soirée (18 h – 20 h HNE). Les ajouts majeurs sont estimés clairement à <strong>50 $/heure</strong> avant exécution.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- D) Step-by-Step Client Journey -->
+        <article id="journey" class="hiw-block" style="padding-top:24px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Partie 4 • De l’idée à la mise en ligne</span>
+            <h2>Votre parcours étape par étape</h2>
+            <p>
+              Voici exactement comment se déroule la création de votre site Web, du premier message jusqu’au lancement sur votre domaine.
+            </p>
+          </div>
+
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-num">01</div>
+              <div>
+                <h4>Partagez vos besoins par courriel ou appel optionnel</h4>
+                <p>Rendez-vous sur la <a href="/fr/booking.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">page de réservation</a> pour envoyer vos objectifs, glisser vos PDF/documents/images et liens d’inspiration, ou consultez notre <a href="/fr/email-guide.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">liste de préparation</a>.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">02</div>
+              <div>
+                <h4>Proposition claire et devis transparent (2 000 $ – 2 500 $ CAD)</h4>
+                <p>Vous recevez par écrit la portée exacte, les pages prévues, l’échéancier et les étapes de domaine—avec 0 $ à payer d’avance.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">03</div>
+              <div>
+                <h4>Design, programmation sur mesure, accessibilité et SEO</h4>
+                <p>Je développe votre site de A à Z en optimisant la vitesse, l’expérience mobile, l’accessibilité LAPHO/WCAG, la sécurité et le référencement SEO/AIO.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">04</div>
+              <div>
+                <h4>Révision sur aperçu en direct et ajustements</h4>
+                <p>Vous testez l’aperçu en ligne sur votre téléphone et votre ordinateur, et nous peaufinons textes, couleurs et mise en page jusqu’à votre approbation complète.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">05</div>
+              <div>
+                <h4>Mise en ligne, remise à 100 % et entretien optionnel</h4>
+                <p>Une fois le site approuvé et réglé, nous relions votre domaine, soumettons votre sitemap à Google Search Console et vous remettons 100 % des fichiers et accès.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FAQ Section -->
+        <article id="faq" class="hiw-block" style="padding-top:24px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Partie 5 • Foire aux questions</span>
+            <h2>Questions fréquentes des entreprises de Toronto et du Canada</h2>
+            <p>
+              Réponses directes aux questions les plus posées avant de lancer un site Web sur mesure.
+            </p>
+          </div>
+
+          <div class="hiw-faq-list">
+            <div class="hiw-faq-item">
+              <h3>Suis-je propriétaire à 100 % de mon nom de domaine .ca ou .com et du code source ?</h3>
+              <p>Oui. Votre nom de domaine est enregistré directement dans votre propre compte de registraire afin que vous contrôliez les renouvellements, les DNS et les transferts. Après le paiement final, vous obtenez aussi 100 % de la propriété du code source et des fichiers, sans aucun blocage.</p>
+            </div>
+            <div class="hiw-faq-item">
+              <h3>Qui peut enregistrer un domaine .ca selon les règles de l’ACEI (CIRA) ?</h3>
+              <p>Selon les exigences de présence canadienne de l’Autorité canadienne pour les enregistrements Internet (ACEI/CIRA), les domaines .ca sont accessibles aux citoyens canadiens, résidents permanents, sociétés et entreprises canadiennes ainsi qu’aux titulaires de marques déposées au Canada.</p>
+            </div>
+            <div class="hiw-faq-item">
+              <h3>Pourquoi le HTML, CSS et JavaScript codés à la main sont-ils meilleurs que WordPress ou les constructeurs visuels ?</h3>
+              <p>Les constructeurs glisser-déposer et les CMS chargés d’extensions envoient des mégaoctets de scripts inutiles, ralentissent la navigation mobile et exigent des correctifs de sécurité fréquents. Un code sur mesure propre se charge presque instantanément, sans extension vulnérable.</p>
+            </div>
+            <div class="hiw-faq-item">
+              <h3>Que signifie la conformité LAPHO (AODA) et WCAG pour mon entreprise en Ontario ?</h3>
+              <p>La Loi sur l’accessibilité pour les personnes handicapées de l’Ontario (LAPHO / AODA) s’appuie sur les normes WCAG. Chaque site inclut des repères sémantiques, une navigation au clavier, un lien d’évitement, des étiquettes accessibles et un contraste lisible.</p>
+            </div>
+            <div class="hiw-faq-item">
+              <h3>Comment protégez-vous mon site et mes formulaires sans extensions tierces ?</h3>
+              <p>L’architecture statique en périphérie n’expose aucune base de données ni panneau d’administration aux pirates. Les formulaires sont protégés par des champs pièges anti-pourriel (honeypot) et Cloudflare Turnstile, tandis que les en-têtes edge appliquent HTTPS (HSTS) et CSP.</p>
+            </div>
+            <div class="hiw-faq-item">
+              <h3>Puis-je obtenir un site bilingue ou trilingue (français, anglais, espagnol) ?</h3>
+              <p>Oui. Les sites multilingues utilisent des dossiers de langue propres, des balises hreflang, des métadonnées localisées et des plans de site XML adaptés afin que Google et les moteurs d’IA affichent la bonne langue à chaque client au Canada.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bottom CTA -->
+        <div class="callout-box">
+          <div>
+            <span class="section-eyebrow" style="color:#fb7185;">Zéro risque • 0 $ d’avance</span>
+            <h2>Prêt à lancer un site Web rapide qui vous appartient vraiment ?</h2>
+            <p>
+              Envoyez votre projet, vos PDF ou vos liens d’inspiration par courriel—ou demandez un appel optionnel en soirée (lun., mer.–ven., 18 h – 20 h HNE).
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="/fr/booking.html" class="btn btn-primary btn-lg">Démarrer votre projet sur mesure</a>
+            <a href="/fr/email-guide.html" class="btn btn-outline-light btn-lg">Voir la liste de préparation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/fr/" class="brand-link" style="color:#ffffff;">
+            <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#0B1120"/>
+              <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+              <circle cx="10" cy="10" r="1.5" fill="#475569"/>
+              <circle cx="38" cy="10" r="1.5" fill="#475569"/>
+              <circle cx="10" cy="38" r="1.5" fill="#475569"/>
+              <path d="M36 12L37.4 15.2L40.5 14.4L38.8 17.2L41 18.8L37.6 19.6L38 22L36 20.6L34 22L34.4 19.6L31 18.8L33.2 17.2L31.5 14.4L34.6 15.2L36 12Z" fill="#E11D48"/>
+              <path d="M11 16L16.5 32H19.8L25.2 16H21.7L18.15 27.3L14.6 16H11Z" fill="#F8FAFC"/>
+              <path d="M26.5 16V32H29.7V25.6H32.5L35.8 32H39.4L35.6 25C37.6 24.2 38.8 22.5 38.8 20.3C38.8 17.5 36.7 16 33.4 16H26.5ZM29.7 18.7H33C34.7 18.7 35.6 19.4 35.6 20.6C35.6 21.9 34.7 22.7 33 22.7H29.7V18.7Z" fill="#F8FAFC"/>
+            </svg>
+            <div class="brand-wordmark">
+              <strong>Vicente Robles Canada</strong>
+              <span>Toronto • Design Web</span>
+            </div>
+          </a>
+          <p>Sites Web sur mesure conçus et développés à zéro à Toronto, en Ontario, pour les entreprises partout au Canada.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Liens rapides</h4>
+          <ul class="footer-links">
+            <li><a href="/fr/#portfolio">Exemples de portfolio</a></li>
+            <li><a href="/fr/#about">À propos et processus</a></li>
+            <li><a href="/fr/#pricing">Tarifs et entretien</a></li>
+            <li><a href="/fr/comment-ca-marche.html">Comment fonctionnent nos sites et domaines</a></li>
+            <li><a href="/fr/booking.html">Réserver un site</a></li>
+            <li><a href="/fr/email-guide.html">Liste de préparation</a></li>
+            <li><a href="/fr/privacy.html">Politique de confidentialité</a></li>
+            <li><a href="/fr/terms.html">Conditions d’utilisation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact et heures</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:vicente.roblesagguirre@gmail.com">vicente.roblesagguirre@gmail.com</a></li>
+            <li>Appels optionnels : lun., mer.–ven., 18 h – 20 h HNE (Fermé le mardi)</li>
+            <li>Toronto, ON • Service partout au Canada</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Vicente Robles Canada. Tous droits réservés.</span>
+        <span>Conçu en HTML5, CSS3 et JavaScript pur.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=20261214"></script>
+</body>
+</html>

@@ -1,4 +1,29 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
+
+# AI Knowledge Files
+# llms.txt: https://vicenterobles-canada.amarival.workers.dev/llms.txt
+# llms-full.txt: https://vicenterobles-canada.amarival.workers.dev/llms-full.txt
 
 Sitemap: https://vicenterobles-canada.amarival.workers.dev/sitemap.xml

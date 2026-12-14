@@ -1,0 +1,107 @@
+# Vicente Robles Canada — Full Knowledge Base (`llms-full.txt`)
+
+Canonical Base URL: `https://vicenterobles-canada.amarival.workers.dev`
+Designer & Developer: Vicente Robles (Toronto, Ontario, Canada)
+Email: `vicente.roblesagguirre@gmail.com`
+Phone (Optional Scheduled Calls): `+1-647-855-6007` (Mon, Wed, Thu & Fri, 6:00 PM – 8:00 PM EST; closed Tuesdays and weekends)
+Service Area: Toronto, Ontario and businesses across Canada
+Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es/`)
+
+---
+
+## 1. Core Offering & Pricing (CAD)
+
+- **One-Time Custom Website Build**: **$2,000 – $2,500 CAD**
+  - **Zero-Risk Payment Guarantee**: **$0 upfront** — clients pay nothing until the website is built and they are 100% satisfied.
+  - **100% Ownership**: Upon final payment, the client owns 100% of all source code, image/font assets, domain registration, and hosting configuration with zero agency lock-in.
+  - **Includes**: Handcrafted UI/UX design from scratch, mobile-first responsive engineering, clean semantic HTML5/CSS3/Vanilla JS, contact/booking forms with anti-spam hardening, AODA/WCAG accessibility, technical SEO & AIO setup, Google Search Console sitemap submission, and full domain launch.
+- **Optional Monthly Hosting & Care Plan**: **$30/month**
+  - No long-term lock-in; cancel anytime (non-refundable on elapsed periods) and keep your site.
+  - Includes hosting, SSL monitoring, security & Turnstile/honeypot maintenance, and up to **5 minor updates per month** (text, links, menu items, hours, images).
+- **Optional Yearly Hosting & Care Plan**: **$300/year** (Best Value — saves $60/year vs. monthly)
+  - Same hosting, SSL, security maintenance, and up to 5 minor updates per month.
+- **Major / Extra Changes**: **$50/hour**
+  - Flat hourly rate for structural redesigns, new pages, or changes exceeding the 5 monthly minor updates (estimated transparently by email or call beforehand).
+
+---
+
+## 2. Getting Your Web Address (`.ca` & Custom Domains)
+
+- **CIRA `.ca` Canadian Presence Requirements**:
+  - `.ca` domains immediately signal Canadian identity to local searchers in Toronto, Ontario, Quebec, and nationwide.
+  - Under CIRA (Canadian Internet Registration Authority) rules, `.ca` registrations are open to Canadian citizens, permanent residents, Canadian corporations/partnerships, and registered Canadian trademark holders.
+- **100% Client Registrar Ownership**:
+  - Domains (`.ca`, `.com`, `.org`, etc.) are registered directly inside the client's own registrar account (e.g., Cloudflare Registrar, Namecheap, GoDaddy) so the business owner controls renewals, DNS, and transfers.
+- **DNS & Free Automatic SSL**:
+  - DNS records (`A`, `AAAA`, `CNAME`, and business email `MX`/`SPF` records) and automatic HTTPS/SSL certificates are configured at launch so existing company email continues uninterrupted.
+
+---
+
+## 3. Why Hand-Coded Custom Websites Beat Templates
+
+- **Speed & Lean Architecture**: Clean semantic HTML5, CSS3, and Vanilla JS avoids megabytes of unused page-builder scripts, CSS bloat, and slow database queries, resulting in near-instant loads on Cloudflare's global edge network.
+- **Mobile-First Engineering**: Purpose-built responsive grids, 44px+ accessible touch targets, and clean scaling from 360px phones to wide desktop monitors.
+- **AODA & WCAG Accessibility**: Designed for Ontario's Accessibility for Ontarians with Disabilities Act (AODA) and WCAG standards—skip-to-main-content links, semantic landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`), keyboard navigation, focus states, descriptive `alt` text, and high contrast.
+- **Security Hardening Without Plugins**: Zero WordPress/CMS plugin vulnerabilities or exposed admin databases; enforced Cloudflare edge HTTP security headers (`Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`) plus non-autofill honeypot spam traps and Cloudflare Turnstile.
+- **SEO & AI Optimization (AIO)**: Unique `<title>` (50–60 chars) and mobile-optimized `<meta name="description">` (125–155 chars) tags on every page, canonical links, multilingual `hreflang` (`en`, `fr`, `es`, `x-default`), Schema.org JSON-LD `@graph` (`ProfessionalService`, `Service`, `FAQPage`), XML `sitemap.xml`, `robots.txt`, `llms.txt`, and Google Search Console indexing.
+
+---
+
+## 4. Client Journey (5 Steps)
+
+1. **Share Project Vision**: Submit details via email (`vicente.roblesagguirre@gmail.com`) or the [booking page](https://vicenterobles-canada.amarival.workers.dev/booking.html) (supporting drag-and-drop PDFs, Word docs, images, and inspiration URLs; see the [Website Prep Checklist](https://vicenterobles-canada.amarival.workers.dev/email-guide.html) for what to include), or book an optional 6:00–8:00 PM EST evening call (Mon, Wed, Thu, Fri).
+2. **Written Scope & Transparent Quote**: Receive clear page scope, timeline, and CAD quote ($2,000–$2,500) with $0 due upfront.
+3. **Custom Build, Accessibility & SEO**: Hand-coded HTML/CSS/JS build with mobile optimization, AODA/WCAG checks, edge security headers, and structured metadata.
+4. **Live Preview & Refinements**: Test the live staging link on phone and desktop and request adjustments until 100% satisfied.
+5. **Launch & 100% Handoff**: Upon approval and final payment, configure custom domain DNS/SSL, submit sitemap to Google Search Console, and hand over 100% of source code and accounts (with optional $30/mo or $300/yr care).
+
+---
+
+## 5. Frequently Asked Questions (FAQ)
+
+- **Do I own my .ca or .com domain name and source code 100%?**
+  Yes. Your domain is registered in your own registrar account and, upon final payment, you receive 100% ownership of all website source code and assets with zero lock-in.
+- **Who can register a .ca domain under CIRA rules?**
+  Canadian citizens, permanent residents, Canadian corporations/partnerships, and registered Canadian trademark holders meeting CIRA Canadian Presence Requirements.
+- **Why is hand-coded HTML, CSS, and JavaScript better than WordPress or drag-and-drop templates?**
+  It eliminates megabytes of unused builder scripts, loads faster on mobile connections, avoids constant plugin patching, and gives complete visual and technical control.
+- **What does AODA and WCAG accessibility compliance mean for my Toronto business?**
+  Sites are engineered with semantic landmarks, keyboard navigation, skip links, accessible form labels, and readable contrast ratios aligned with Ontario's AODA and WCAG guidelines.
+- **How do you keep my contact forms and website secure without plugins?**
+  Static edge hosting removes database/login attack surfaces; forms use non-autofill honeypot traps and Cloudflare Turnstile, paired with edge HSTS, CSP, and clickjacking headers.
+- **What if I want a bilingual or trilingual website (English, French, Spanish)?**
+  Clean language folders (`/`, `/fr/`, `/es/`), bidirectional `hreflang` tags, localized SEO metadata, and matching XML sitemaps ensure Google and AI search engines serve the right language to every visitor.
+
+---
+
+## 6. Complete Site Index
+
+### English (`/`)
+- `https://vicenterobles-canada.amarival.workers.dev/` — Homepage
+- `https://vicenterobles-canada.amarival.workers.dev/how-it-works.html` — How Custom Websites & Domains Work (Process, Value & FAQ)
+- `https://vicenterobles-canada.amarival.workers.dev/booking.html` — Book Your Website (Email + Drag-and-Drop Files + Optional Call Calendar)
+- `https://vicenterobles-canada.amarival.workers.dev/email-guide.html` — Website Prep Checklist & Starter Email Template
+- `https://vicenterobles-canada.amarival.workers.dev/privacy.html` — Privacy Policy (PIPEDA & CASL)
+- `https://vicenterobles-canada.amarival.workers.dev/terms.html` — Terms of Service
+
+### Canadian French (`/fr/`)
+- `https://vicenterobles-canada.amarival.workers.dev/fr/` — Page d’accueil
+- `https://vicenterobles-canada.amarival.workers.dev/fr/comment-ca-marche.html` — Fonctionnement web sur mesure et .ca
+- `https://vicenterobles-canada.amarival.workers.dev/fr/booking.html` — Réserver votre site Web
+- `https://vicenterobles-canada.amarival.workers.dev/fr/email-guide.html` — Liste de préparation et modèle de courriel
+- `https://vicenterobles-canada.amarival.workers.dev/fr/privacy.html` — Politique de confidentialité (LPRPDE & LCAP)
+- `https://vicenterobles-canada.amarival.workers.dev/fr/terms.html` — Conditions d’utilisation
+
+### Spanish (`/es/`)
+- `https://vicenterobles-canada.amarival.workers.dev/es/` — Página de inicio
+- `https://vicenterobles-canada.amarival.workers.dev/es/como-funciona.html` — Cómo funciona el diseño web a medida y dominios .ca
+- `https://vicenterobles-canada.amarival.workers.dev/es/booking.html` — Reserva tu sitio web
+- `https://vicenterobles-canada.amarival.workers.dev/es/email-guide.html` — Guía de preparación y plantilla de correo
+- `https://vicenterobles-canada.amarival.workers.dev/es/privacy.html` — Política de privacidad (PIPEDA & CASL)
+- `https://vicenterobles-canada.amarival.workers.dev/es/terms.html` — Términos de servicio
+
+### Sample Portfolio Demos (`noindex, follow`)
+- `https://vicenterobles-canada.amarival.workers.dev/templates/template-1.html` (Maison Laurent — Fine Dining & Café) + `/fr/` & `/es/`
+- `https://vicenterobles-canada.amarival.workers.dev/templates/template-2.html` (Kensington & Co. — Architecture Studio) + `/fr/` & `/es/`
+- `https://vicenterobles-canada.amarival.workers.dev/templates/template-3.html` (NorthGrid Cloud — Canadian SaaS) + `/fr/` & `/es/`
+- `https://vicenterobles-canada.amarival.workers.dev/templates/template-4.html` (Iron & Maple — Fitness & Personal Training) + `/fr/` & `/es/`
