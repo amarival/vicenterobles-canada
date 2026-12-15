@@ -992,7 +992,17 @@
   if (restoReserveForm) {
     restoReserveForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const hp = restoReserveForm.querySelector('input[name="_hp_resto"]');
+      if (hp && hp.value.trim() !== '') return;
+
+      const nameInput = restoReserveForm.querySelector('input[type="text"]:not([name="_hp_resto"])');
+      const dateInput = restoReserveForm.querySelector('input[type="date"]');
       const msg = document.getElementById('restoMsg');
+      if (!nameInput || !nameInput.value.trim() || !dateInput || !dateInput.value) {
+        if (nameInput && !nameInput.value.trim()) nameInput.focus();
+        else if (dateInput && !dateInput.value) dateInput.focus();
+        return;
+      }
       if (msg) msg.style.display = 'block';
     });
   }

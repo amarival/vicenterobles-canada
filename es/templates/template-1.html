@@ -8,6 +8,7 @@
   <meta name="description" content="Explora el ejemplo gastronómico Maison Laurent diseñado por yourwebpage.online. Presenta estilo editorial oscuro, menú interactivo y reservas.">
   <meta property="og:title" content="Ejemplo restaurante Maison Laurent | yourwebpage.online">
   <meta property="og:description" content="Explora el ejemplo gastronómico Maison Laurent diseñado por yourwebpage.online. Presenta estilo editorial oscuro, menú interactivo y reservas.">
+  <meta property="og:url" content="https://yourwebpage.online/es/templates/template-1.html">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <style>
     @font-face {
@@ -57,7 +58,7 @@
     }
     :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    img { max-width: 100%; height: auto; display: block; }
     .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
     .vr-preview-bar {
@@ -221,6 +222,7 @@
       font-family: inherit;
       font-size: 0.92rem;
     }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
     .reserve-form .full { grid-column: 1 / -1; }
     .reserve-msg {
       display: none;
@@ -245,6 +247,7 @@
       .menu-grid.active, .story-grid, .reserve-box, .reserve-form { grid-template-columns: 1fr; }
       .reserve-box { padding: 28px 20px; }
     }
+    @media (max-width: 480px) { .container { padding: 0 16px; } .vr-preview-bar { padding: 10px 14px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -277,7 +280,7 @@
 
   <div class="container">
     <nav class="resto-nav">
-      <a href="#" class="resto-brand">MAISON LAURENT</a>
+      <a href="#main-content" class="resto-brand">MAISON LAURENT</a>
       <div class="resto-links">
         <a href="#menu">Menú</a>
         <a href="#story">El espacio</a>
@@ -287,7 +290,7 @@
     </nav>
   </div>
 
-  <section class="hero">
+  <section id="main-content" class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="container">
       <div class="hero-content">
@@ -397,8 +400,8 @@
   <section id="story" class="section" style="padding-top:0;">
     <div class="container story-grid">
       <div class="story-photos">
-        <img src="/assets/images/restaurant-interior.jpg" alt="Salón elegante iluminado con velas" loading="lazy">
-        <img src="/assets/images/restaurant-dish.jpg" alt="Plato de alta cocina emplatedo con detalle" loading="lazy">
+        <img src="/assets/images/restaurant-interior.jpg" alt="Salón elegante iluminado con velas" loading="lazy" width="1400" height="933" decoding="async">
+        <img src="/assets/images/restaurant-dish.jpg" alt="Plato de alta cocina emplatedo con detalle" loading="lazy" width="1400" height="2100" decoding="async">
       </div>
       <div>
         <span class="eyebrow">El ambiente</span>
@@ -423,13 +426,14 @@
           <p style="color:var(--muted);">Vista previa interactiva de reservas. Elige el número de personas y el horario.</p>
         </div>
         <form class="reserve-form" id="restoReserveForm">
-          <input type="text" placeholder="Tu nombre" required>
+          <div class="hp-field" aria-hidden="true"><label for="hpResto">No completar</label><input type="text" id="hpResto" name="_hp_resto" tabindex="-1" autocomplete="new-password"></div>
+          <input type="text" aria-label="Tu nombre" placeholder="Tu nombre" required>
           <select aria-label="Personas">
             <option>2 personas</option>
             <option>4 personas</option>
             <option>6 personas</option>
           </select>
-          <input type="date" required>
+          <input type="date" aria-label="Fecha de reserva" required>
           <select aria-label="Hora">
             <option>6:30 PM</option>
             <option>7:30 PM</option>

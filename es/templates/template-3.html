@@ -8,6 +8,7 @@
   <meta name="description" content="Explora el ejemplo SaaS canadiense NorthGrid Cloud creado por yourwebpage.online. Incluye pestañas de funciones, precios y sección de equipo.">
   <meta property="og:title" content="Ejemplo SaaS canadiense NorthGrid | yourwebpage.online">
   <meta property="og:description" content="Explora el ejemplo SaaS canadiense NorthGrid Cloud creado por yourwebpage.online. Incluye pestañas de funciones, precios y sección de equipo.">
+  <meta property="og:url" content="https://yourwebpage.online/es/templates/template-3.html">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <style>
     @font-face {
@@ -54,7 +55,7 @@
     }
     :focus-visible { outline: 2.5px solid var(--cyan); outline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    img { max-width: 100%; height: auto; display: block; }
     .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
     .vr-preview-bar {
@@ -226,6 +227,7 @@
       .hero, .fpanel.active, .saas-pricing-grid { grid-template-columns: 1fr; }
       .saas-links { display: none; }
     }
+    @media (max-width: 480px) { .container { padding: 0 16px; } .vr-preview-bar { padding: 10px 14px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -258,7 +260,7 @@
 
   <div class="container">
     <nav class="saas-nav">
-      <a href="#" class="saas-logo"><span class="saas-dot"></span> NorthGrid Cloud</a>
+      <a href="#main-content" class="saas-logo"><span class="saas-dot"></span> NorthGrid Cloud</a>
       <div class="saas-links">
         <a href="#features">Plataforma</a>
         <a href="#pricing">Precios</a>
@@ -266,7 +268,7 @@
       <a href="/es/booking.html" class="grad-btn">Prueba gratuita</a>
     </nav>
 
-    <section class="hero">
+    <section id="main-content" class="hero">
       <div>
         <span class="pill">Hecho en Toronto • Alojado en Canadá</span>
         <h1>Lanza flujos en la nube <span>10x más rápido.</span></h1>
@@ -277,7 +279,7 @@
         </div>
       </div>
       <div class="glass-card">
-        <img src="/assets/images/saas-hero.jpg" alt="Desarrollador programando en la plataforma NorthGrid Cloud">
+        <img src="/assets/images/saas-hero.jpg" alt="Desarrollador programando en la plataforma NorthGrid Cloud" width="1400" height="933" decoding="async">
       </div>
     </section>
 
@@ -294,21 +296,21 @@
           <h3>Despliegues sin configuración</h3>
           <p>Envía tus cambios a la rama principal y NorthGrid crea entornos de vista previa, ejecuta pruebas de integración y despliega sin tiempo de inactividad.</p>
         </div>
-        <img src="/assets/images/saas-team.jpg" alt="Equipo tecnológico colaborando en despliegue" loading="lazy">
+        <img src="/assets/images/saas-team.jpg" alt="Equipo tecnológico colaborando en despliegue" loading="lazy" width="1400" height="2100" decoding="async">
       </div>
       <div class="fpanel" id="fpanel-canada">
         <div>
           <h3>Centros de datos 100 % en Canadá</h3>
           <p>Mantén los datos sensibles de salud, fintech y empresas dentro de centros de datos en Toronto y Montreal con cumplimiento PIPEDA integrado.</p>
         </div>
-        <img src="/assets/images/saas-hero.jpg" alt="Infraestructura en la nube canadiense" loading="lazy">
+        <img src="/assets/images/saas-hero.jpg" alt="Infraestructura en la nube canadiense" loading="lazy" width="1400" height="933" decoding="async">
       </div>
       <div class="fpanel" id="fpanel-telemetry">
         <div>
           <h3>Rastreo de latencia en milisegundos</h3>
           <p>Inspecciona cuellos de botella de API, consultas de bases de datos y errores en tiempo real desde un solo panel.</p>
         </div>
-        <img src="/assets/images/designer-workspace.jpg" alt="Panel de telemetría en tiempo real" loading="lazy">
+        <img src="/assets/images/designer-workspace.jpg" alt="Panel de telemetría en tiempo real" loading="lazy" width="1400" height="927" decoding="async">
       </div>
     </section>
 
