@@ -41,12 +41,12 @@
   }
   </script>
 </head>
-<body>
+<body id="top">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
   <!-- Sticky Top Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="/es/" class="brand-link" aria-label="yourwebpage.online Inicio">
+      <a href="#top" class="brand-link" aria-label="yourwebpage.online Inicio">
         <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
           <rect width="48" height="48" rx="12" fill="#0B1120"/>
           <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#1E293B" stroke-width="1.5"/>
@@ -67,6 +67,7 @@
 
       <nav aria-label="Navegación principal">
         <ul class="nav-links">
+          <li><a href="#top" class="active">Inicio</a></li>
           <li><a href="#portfolio">Portafolio</a></li>
           <li><a href="#about">Acerca de</a></li>
           <li><a href="#pricing">Precios</a></li>
@@ -96,6 +97,7 @@
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
+    <a href="#top" class="mobile-nav-item">Inicio</a>
     <a href="#portfolio" class="mobile-nav-item">Portafolio</a>
     <a href="#about" class="mobile-nav-item">Acerca de</a>
     <a href="#pricing" class="mobile-nav-item">Precios</a>
