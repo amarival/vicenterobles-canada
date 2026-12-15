@@ -870,11 +870,27 @@ a {
 /* ==========================================================================
    About & Consultation Process
    ========================================================================== */
+.about-container {
+  max-width: min(1320px, 94vw);
+  display: grid;
+  gap: 32px;
+}
+
 .about-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 52px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 44px;
   align-items: center;
+}
+
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-intro .section-desc {
+  margin-bottom: 8px;
 }
 
 .about-image-card {
@@ -919,13 +935,22 @@ a {
   margin: 26px 0 30px;
 }
 
+.process-steps.process-steps-2x2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 18px;
+  margin: 0;
+}
+
 .process-step {
   display: flex;
   gap: 16px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   border-radius: var(--radius-md);
   background: var(--bg);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .step-num {
@@ -2151,6 +2176,11 @@ a {
   .footer-grid,
   .form-row-2 {
     grid-template-columns: 1fr;
+  }
+  .process-steps.process-steps-2x2 {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
   .hero {
     padding: 56px 0 68px;
