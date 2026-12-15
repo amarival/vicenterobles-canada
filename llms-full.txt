@@ -25,13 +25,12 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ---
 
-## 2. Getting Your Web Address (`.ca` & Custom Domains)
+## 2. Getting Your Web Address (Choosing an Available Custom Domain)
 
-- **CIRA `.ca` Canadian Presence Requirements**:
-  - `.ca` domains immediately signal Canadian identity to local searchers in Toronto, Ontario, Quebec, and nationwide.
-  - Under CIRA (Canadian Internet Registration Authority) rules, `.ca` registrations are open to Canadian citizens, permanent residents, Canadian corporations/partnerships, and registered Canadian trademark holders.
+- **Checking Real-Time Domain Availability**:
+  - Because exact names aren't always available in every extension, we check real-time availability across `.com`, `.ca`, `.online`, `.org`, and clean variations to pick a short, trustworthy domain that is actually available for the client's business (note: `.ca` domains also require meeting CIRA's Canadian Presence Requirements).
 - **100% Client Registrar Ownership**:
-  - Domains (`.ca`, `.com`, `.org`, etc.) are registered directly inside the client's own registrar account (e.g., Cloudflare Registrar, Namecheap, GoDaddy) so the business owner controls renewals, DNS, and transfers.
+  - Whichever available extension is chosen, the domain is registered directly inside the client's own registrar account (e.g., Cloudflare Registrar, Namecheap, GoDaddy) so the business owner controls renewals, DNS, and transfers.
 - **DNS & Free Automatic SSL**:
   - DNS records (`A`, `AAAA`, `CNAME`, and business email `MX`/`SPF` records) and automatic HTTPS/SSL certificates are configured at launch so existing company email continues uninterrupted.
 
@@ -59,10 +58,10 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ## 5. Frequently Asked Questions (FAQ)
 
-- **Do I own my .ca or .com domain name and source code 100%?**
-  Yes. Your domain is registered in your own registrar account and, upon final payment, you receive 100% ownership of all website source code and assets with zero lock-in.
-- **Who can register a .ca domain under CIRA rules?**
-  Canadian citizens, permanent residents, Canadian corporations/partnerships, and registered Canadian trademark holders meeting CIRA Canadian Presence Requirements.
+- **Do I own my custom domain name and source code 100%?**
+  Yes. Your chosen available domain (`.com`, `.ca`, `.online`, `.org`, or another extension) is registered in your own registrar account and, upon final payment, you receive 100% ownership of all website source code and assets with zero lock-in.
+- **What if my preferred .ca or .com domain name is already taken?**
+  We check live domain availability together and pick a clean, memorable option that fits your business—whether `.com`, `.ca` (subject to CIRA Canadian Presence Requirements), `.online`, `.org`, or a clean variation.
 - **Why is hand-coded HTML, CSS, and JavaScript better than WordPress or drag-and-drop templates?**
   It eliminates megabytes of unused builder scripts, loads faster on mobile connections, avoids constant plugin patching, and gives complete visual and technical control.
 - **What does AODA and WCAG accessibility compliance mean for my Toronto business?**
@@ -86,7 +85,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ### Canadian French (`/fr/`)
 - `https://yourwebpage.online/fr/` — Page d’accueil
-- `https://yourwebpage.online/fr/comment-ca-marche.html` — Fonctionnement web sur mesure et .ca
+- `https://yourwebpage.online/fr/comment-ca-marche.html` — Sites Web sur mesure et domaines disponibles
 - `https://yourwebpage.online/fr/booking.html` — Réserver votre site Web
 - `https://yourwebpage.online/fr/email-guide.html` — Liste de préparation et modèle de courriel
 - `https://yourwebpage.online/fr/privacy.html` — Politique de confidentialité (LPRPDE & LCAP)
@@ -94,7 +93,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ### Spanish (`/es/`)
 - `https://yourwebpage.online/es/` — Página de inicio
-- `https://yourwebpage.online/es/como-funciona.html` — Cómo funciona el diseño web a medida y dominios .ca
+- `https://yourwebpage.online/es/como-funciona.html` — Cómo funciona el diseño web a medida y dominios disponibles
 - `https://yourwebpage.online/es/booking.html` — Reserva tu sitio web
 - `https://yourwebpage.online/es/email-guide.html` — Guía de preparación y plantilla de correo
 - `https://yourwebpage.online/es/privacy.html` — Política de privacidad (PIPEDA & CASL)

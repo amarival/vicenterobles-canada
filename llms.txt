@@ -13,7 +13,7 @@
 ## English Pages (/)
 
 - [Home — yourwebpage.online](https://yourwebpage.online/): Overview of custom web design, portfolio demos, process, and CAD pricing.
-- [How Custom Websites & Domains Work](https://yourwebpage.online/how-it-works.html): Deep dive into CIRA `.ca` domain ownership, hand-coded HTML/CSS/JS vs. templates, AODA/WCAG accessibility, edge security, value breakdown, and FAQ.
+- [How Custom Websites & Domains Work](https://yourwebpage.online/how-it-works.html): Deep dive into choosing an available custom domain, 100% ownership, hand-coded HTML/CSS/JS vs. templates, AODA/WCAG accessibility, edge security, value breakdown, and FAQ.
 - [Book Your Website](https://yourwebpage.online/booking.html): Send project requirements via email (with drag-and-drop PDFs, Word docs, images, and reference URLs) or request an optional evening call.
 - [Website Prep Checklist](https://yourwebpage.online/email-guide.html): Complete 6-part checklist and copy-paste starter template of what to send in a project email.
 - [Privacy Policy](https://yourwebpage.online/privacy.html): Plain-English PIPEDA and CASL privacy policy.
@@ -22,7 +22,7 @@
 ## French Pages (/fr/)
 
 - [Accueil — yourwebpage.online](https://yourwebpage.online/fr/): Présentation des services Web sur mesure, exemples et tarifs en CAD.
-- [Fonctionnement web sur mesure et .ca](https://yourwebpage.online/fr/comment-ca-marche.html): Règles `.ca` de l’ACEI (CIRA), code sur mesure vs modèles, accessibilité LAPHO/WCAG, sécurité edge, valeur et FAQ.
+- [Sites Web sur mesure et domaines](https://yourwebpage.online/fr/comment-ca-marche.html): Choix d’un domaine disponible, propriété à 100 %, code sur mesure vs modèles, accessibilité LAPHO/WCAG, sécurité edge, valeur et FAQ.
 - [Réserver votre site Web](https://yourwebpage.online/fr/booking.html): Envoi de projet par courriel avec glisser-déposer de fichiers ou demande d’appel optionnel en soirée.
 - [Liste de préparation](https://yourwebpage.online/fr/email-guide.html): Aide-mémoire complet et modèle prêt à copier pour préparer votre courriel.
 - [Politique de confidentialité](https://yourwebpage.online/fr/privacy.html): Politique LPRPDE (PIPEDA) et LCAP (CASL).
@@ -31,7 +31,7 @@
 ## Spanish Pages (/es/)
 
 - [Inicio — yourwebpage.online](https://yourwebpage.online/es/): Resumen de diseño web a medida, ejemplos reales y precios en CAD.
-- [Cómo funciona el diseño web a medida](https://yourwebpage.online/es/como-funciona.html): Reglas `.ca` de CIRA, código hecho a mano vs. plantillas, accesibilidad AODA/WCAG, seguridad en el borde, valor y FAQ.
+- [Cómo funciona el diseño web a medida](https://yourwebpage.online/es/como-funciona.html): Elección de dominio disponible, propiedad al 100 %, código hecho a mano vs. plantillas, accesibilidad AODA/WCAG, seguridad en el borde, valor y FAQ.
 - [Reserva tu sitio web](https://yourwebpage.online/es/booking.html): Envío de requisitos por correo con archivos adjuntos o solicitud de llamada opcional por la tarde.
 - [Guía de preparación](https://yourwebpage.online/es/email-guide.html): Lista completa de 6 pasos y plantilla lista para copiar antes de escribir tu correo.
 - [Política de privacidad](https://yourwebpage.online/es/privacy.html): Política conforme a PIPEDA y CASL.
