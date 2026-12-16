@@ -143,10 +143,10 @@
       <nav aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="/es/#top">Inicio</a></li>
+          <li><a href="/es/#services">Servicios</a></li>
+          <li><a href="/es/seguridad.html">Seguridad</a></li>
+          <li><a href="/es/como-funciona.html" class="active">Cómo funciona</a></li>
           <li><a href="/es/#portfolio">Portafolio</a></li>
-          <li><a href="/es/#about">Acerca de</a></li>
-          <li><a href="/es/#pricing">Precios</a></li>
-          <li><a href="/es/booking.html">Reservar sitio</a></li>
         </ul>
       </nav>
 
@@ -158,7 +158,7 @@
           <span class="lang-sep" aria-hidden="true">|</span>
           <a href="/es/como-funciona.html" class="lang-link active" aria-current="true" aria-label="Español (actual)">ES</a>
         </div>
-        <a href="/es/booking.html" class="btn btn-primary">Reserva tu sitio web</a>
+        <a href="/es/booking.html" class="btn btn-primary">Iniciar proyecto</a>
         <button class="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -173,27 +173,34 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
     <a href="/es/#top" class="mobile-nav-item">Inicio</a>
+    <a href="/es/#services" class="mobile-nav-item">Servicios</a>
+    <a href="/es/seguridad.html" class="mobile-nav-item">Seguridad</a>
+    <a href="/es/como-funciona.html" class="mobile-nav-item">Cómo funciona</a>
     <a href="/es/#portfolio" class="mobile-nav-item">Portafolio</a>
-    <a href="/es/#about" class="mobile-nav-item">Acerca de</a>
-    <a href="/es/#pricing" class="mobile-nav-item">Precios</a>
-    <a href="/es/booking.html" class="mobile-nav-item">Reservar sitio</a>
     <div class="mobile-lang-switcher" role="navigation" aria-label="Selector de idioma">
       <a href="/how-it-works.html" class="lang-link" aria-label="English">EN</a>
       <a href="/fr/comment-ca-marche.html" class="lang-link" aria-label="Français canadien">FR</a>
       <a href="/es/como-funciona.html" class="lang-link active" aria-current="true" aria-label="Español (actual)">ES</a>
     </div>
-    <a href="/es/booking.html" class="btn btn-primary btn-lg">Reserva tu sitio web</a>
+    <a href="/es/booking.html" class="btn btn-primary btn-lg">Iniciar proyecto</a>
   </div>
 
   <main id="main-content" tabindex="-1">
     <!-- Hero -->
-    <section class="booking-hero">
+    <section class="booking-hero felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
       <div class="container">
-        <span class="section-eyebrow" style="color:#fb7185;">Proceso, dominios e ingeniería</span>
+        <span class="section-eyebrow">Proceso, dominios e ingeniería</span>
         <h1>Cómo funciona tu sitio web a medida y por qué supera a las plantillas</h1>
         <p>
           Una guía clara y sin tecnicismos sobre cómo elegir y registrar un dominio disponible a tu nombre, el trabajo real detrás de una web accesible y segura en Toronto, y por qué nuestra arquitectura moderna ofrece más valor sin costos ocultos de agencia.
         </p>
+        <div class="cta-row" style="margin-top:22px;">
+          <a href="/es/booking.html" class="btn btn-primary btn-lg">Iniciar proyecto ($0 inicial)</a>
+          <a href="/es/seguridad.html" class="btn btn-outline-light btn-lg">Explorar detalles de seguridad →</a>
+        </div>
       </div>
     </section>
 
@@ -311,10 +318,19 @@
               </p>
             </div>
           </div>
+          <div class="cta-row">
+            <a href="/es/seguridad.html" class="btn btn-dark">Explorar seguridad y arquitectura →</a>
+            <a href="/es/booking.html" class="btn btn-outline">Iniciar proyecto ($0 inicial)</a>
+          </div>
         </article>
+      </div>
+    </section>
 
-        <!-- C) Why Our Deals Deliver High Value -->
-        <article id="value" class="hiw-block" style="padding-top:24px;">
+        <!-- C) Why Our Deals Deliver High Value (Dark Felt-Blue Glass) -->
+    <section id="value" class="section felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+      <div class="container hiw-block" style="position:relative; z-index:2;">
           <div class="hiw-block-head">
             <span class="section-eyebrow">Parte 3 • Arquitectura ágil y precios en CAD</span>
             <h2>Por qué nuestros planes ofrecen mayor valor</h2>
@@ -349,7 +365,11 @@
               </p>
             </div>
           </div>
-        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container hiw-block">
 
         <!-- D) Step-by-Step Client Journey -->
         <article id="journey" class="hiw-block" style="padding-top:24px;">
@@ -410,46 +430,47 @@
             </p>
           </div>
 
-          <div class="hiw-faq-list">
-            <div class="hiw-faq-item">
-              <h3>¿Soy dueño al 100 % de mi dominio personalizado y del código fuente?</h3>
-              <p>Sí. El dominio disponible que elijas (.com, .ca, .online, .org u otra extensión) se registra directamente en tu propia cuenta de registrador para que controles renovaciones, DNS y transferencias. Al completar el pago final, también recibes el 100 % de propiedad del código fuente y archivos, sin ataduras.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>¿Qué pasa si el dominio .ca o .com que quiero ya está ocupado?</h3>
-              <p>Como muchos nombres populares ya están registrados, revisamos juntos la disponibilidad en tiempo real para elegir una dirección limpia y disponible para tu negocio—ya sea .com, .ca (sujeto a las reglas de presencia canadiense de CIRA), .online, .org o una variante clara.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>¿Por qué es mejor el HTML, CSS y JavaScript hecho a mano que WordPress o plantillas visuales?</h3>
-              <p>Los constructores de arrastrar y soltar y los CMS con muchos plugins cargan megabytes de scripts innecesarios, frenan la navegación móvil y exigen parches frecuentes. El código limpio hecho a mano carga casi al instante, sin plugins vulnerables.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>¿Qué significa cumplir con AODA y WCAG para mi negocio en Toronto?</h3>
-              <p>La ley AODA de Ontario se alinea con las pautas de accesibilidad WCAG. Cada sitio incluye enlaces para saltar al contenido, estructura semántica, navegación por teclado, etiquetas accesibles y contraste legible para todos los clientes.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>¿Cómo mantienen seguros mis formularios y el sitio web sin plugins?</h3>
-              <p>La arquitectura estática en el borde no tiene base de datos ni panel de acceso que atacar. Los formularios cuentan con trampas honeypot antispam y Cloudflare Turnstile, y los encabezados de seguridad de Cloudflare aplican HTTPS (HSTS) y CSP.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>¿Puedo tener un sitio bilingüe o trilingüe (español, inglés y francés)?</h3>
-              <p>Sí. Los sitios multilingües se construyen con carpetas por idioma, etiquetas hreflang, metadatos localizados y sitemaps XML para que Google y los buscadores con IA muestren el idioma adecuado a cada cliente en Canadá.</p>
-            </div>
+          <div class="accordion-list">
+            <details class="glass-accordion">
+              <summary>¿Soy dueño al 100 % de mi dominio personalizado y del código fuente? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Sí. El dominio disponible que elijas (.com, .ca, .online, .org u otra extensión) se registra directamente en tu propia cuenta de registrador para que controles renovaciones, DNS y transferencias. Al completar el pago final, también recibes el 100 % de propiedad del código fuente y archivos, sin ataduras.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>¿Qué pasa si el dominio .ca o .com que quiero ya está ocupado? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Como muchos nombres populares ya están registrados, revisamos juntos la disponibilidad en tiempo real para elegir una dirección limpia y disponible para tu negocio—ya sea .com, .ca (sujeto a las reglas de presencia canadiense de CIRA), .online, .org o una variante clara.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>¿Por qué es mejor el HTML, CSS y JavaScript hecho a mano que WordPress o plantillas visuales? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Los constructores de arrastrar y soltar y los CMS con muchos plugins cargan megabytes de scripts innecesarios, frenan la navegación móvil y exigen parches frecuentes. El código limpio hecho a mano carga casi al instante, sin plugins vulnerables.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>¿Qué significa cumplir con AODA y WCAG para mi negocio en Toronto? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">La ley AODA de Ontario se alinea con las pautas de accesibilidad WCAG. Cada sitio incluye enlaces para saltar al contenido, estructura semántica, navegación por teclado, etiquetas accesibles y contraste legible para todos los clientes.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>¿Cómo mantienen seguros mis formularios y el sitio web sin plugins? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">La arquitectura estática en el borde no tiene base de datos ni panel de acceso que atacar. Los formularios cuentan con trampas honeypot antispam y Cloudflare Turnstile, y los encabezados de seguridad de Cloudflare aplican HTTPS (HSTS) y CSP. Ver <a href="/es/seguridad.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">Seguridad y arquitectura</a>.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>¿Puedo tener un sitio bilingüe o trilingüe (español, inglés y francés)? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Sí. Los sitios multilingües se construyen con carpetas por idioma, etiquetas hreflang, metadatos localizados y sitemaps XML para que Google y los buscadores con IA muestren el idioma adecuado a cada cliente en Canadá.</div>
+            </details>
           </div>
         </article>
 
         <!-- Bottom CTA -->
-        <div class="callout-box">
-          <div>
-            <span class="section-eyebrow" style="color:#fb7185;">Cero riesgo • $0 por adelantado</span>
+        <div class="callout-box felt-surface glass-panel">
+          <div class="felt-grain" aria-hidden="true"></div>
+          <div style="position:relative; z-index:2;">
+            <span class="section-eyebrow">Cero riesgo • $0 por adelantado</span>
             <h2>¿Listo para lanzar un sitio web rápido que realmente es tuyo?</h2>
             <p>
               Envía tu idea, PDFs o enlaces de referencia por correo—o solicita una llamada opcional por la tarde (lun., mié.–vie., 6:00–8:00 PM EST).
             </p>
           </div>
           <div class="callout-actions">
-            <a href="/es/booking.html" class="btn btn-primary btn-lg">Inicia tu proyecto a medida</a>
-            <a href="/es/email-guide.html" class="btn btn-outline-light btn-lg">Ver guía de preparación</a>
+            <a href="/es/booking.html" class="btn btn-primary btn-lg" style="width:100%;">Inicia tu proyecto a medida →</a>
+            <a href="/es/email-guide.html" class="btn btn-outline-light btn-lg" style="width:100%;">Ver guía de preparación</a>
           </div>
         </div>
       </div>
@@ -457,7 +478,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer felt-surface">
+    <div class="felt-grain" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -479,40 +501,50 @@
               <span>Diseño Web a Medida</span>
             </div>
           </a>
-          <p>Sitios web diseñados y construidos desde cero en Toronto, Ontario, para negocios en todo Canadá.</p>
+          <p>Sitios web hechos a mano para velocidad, seguridad, accesibilidad AODA y propiedad total en Toronto y todo Canadá.</p>
+          <a href="/es/booking.html" class="btn btn-primary">Iniciar proyecto ($0 inicial) →</a>
         </div>
 
         <div class="footer-col">
-          <h2>Enlaces rápidos</h2>
+          <h2>Explorar</h2>
           <ul class="footer-links">
-            <li><a href="/es/#portfolio">Ejemplos de portafolio</a></li>
-            <li><a href="/es/#about">Acerca de y proceso</a></li>
-            <li><a href="/es/#pricing">Precios y cuidado</a></li>
-            <li><a href="/es/como-funciona.html">Cómo funcionan nuestros sitios y dominios</a></li>
-            <li><a href="/es/booking.html">Reservar un sitio</a></li>
+            <li><a href="/es/#services">Servicios y entregables</a></li>
+            <li><a href="/es/seguridad.html">Seguridad y arquitectura</a></li>
+            <li><a href="/es/como-funciona.html">Cómo funciona y dominios</a></li>
+            <li><a href="/es/#portfolio">Demos de portafolio</a></li>
+            <li><a href="/es/#pricing">Precios en CAD</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Recursos y legal</h2>
+          <ul class="footer-links">
+            <li><a href="/es/booking.html">Reservar sitio o llamada</a></li>
             <li><a href="/es/email-guide.html">Guía de preparación</a></li>
-            <li><a href="/es/privacy.html">Política de privacidad</a></li>
+            <li><a href="/es/privacy.html">Política de privacidad (PIPEDA)</a></li>
             <li><a href="/es/terms.html">Términos de servicio</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h2>Contacto y horarios</h2>
+          <h2>Idiomas y horarios</h2>
           <ul class="footer-links">
+            <li><a href="/how-it-works.html">English (Canada)</a></li>
+            <li><a href="/fr/comment-ca-marche.html">Français canadien</a></li>
+            <li><a href="/es/como-funciona.html">Español</a></li>
             <li><a href="mailto:vicente.roblesagguirre@gmail.com">vicente.roblesagguirre@gmail.com</a></li>
-            <li>Llamadas opcionales: lun., mié.–vie., 6:00 PM – 8:00 PM EST (Cerrado los martes)</li>
-            <li>Toronto, ON • Atendiendo en todo Canadá</li>
+            <li>Llamadas: lun., mié.–vie., 6:00–8:00 PM EST (Cerrado martes)</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 yourwebpage.online. Todos los derechos reservados.</span>
-        <span>Construido con HTML5, CSS3 y JavaScript puro.</span>
+        <span>Construido con HTML5, CSS3 y JavaScript puro • Toronto, ON y Canadá.</span>
       </div>
     </div>
   </footer>
 
-  <script src="/script.js?v=20261214"></script>
+  <script src="/script.js"></script>
 </body>
 </html>

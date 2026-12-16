@@ -23,6 +23,7 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "yourwebpage.online",
+    "url": "https://yourwebpage.online/es/",
     "description": "Diseño web a medida, seguridad y mantenimiento en Toronto, Ontario y todo Canadá. No pagas nada hasta que tu sitio web esté creado.",
     "areaServed": {
       "@type": "Country",
@@ -43,17 +44,18 @@
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-  <!-- Sticky Top Navigation -->
+
+  <!-- Barra superior transparente a efecto vidrio -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand-link" aria-label="yourwebpage.online Inicio">
         <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
           <rect width="48" height="48" rx="12" fill="#0B1120"/>
-          <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#1E293B" stroke-width="1.5"/>
-          <circle cx="9" cy="9" r="1.5" fill="#334155"/>
-          <circle cx="14" cy="9" r="1.5" fill="#334155"/>
-          <circle cx="19" cy="9" r="1.5" fill="#334155"/>
-          <line x1="7" y1="15.5" x2="29" y2="15.5" stroke="#1E293B" stroke-width="1.5"/>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="9" cy="9" r="1.5" fill="#475569"/>
+          <circle cx="14" cy="9" r="1.5" fill="#475569"/>
+          <circle cx="19" cy="9" r="1.5" fill="#475569"/>
+          <line x1="7" y1="15.5" x2="29" y2="15.5" stroke="#334155" stroke-width="1.5"/>
           <path d="M37 6.5L38.2 9.4L41.2 8.7L39.6 11.2L41.6 12.7L38.4 13.4L38.8 15.6L37 14.3L35.2 15.6L35.6 13.4L32.4 12.7L34.4 11.2L32.8 8.7L35.8 9.4L37 6.5Z" fill="#E11D48"/>
           <path d="M9 20H12.4L14.2 25.4L16 20H19.4L15.8 28.1V34H12.6V28.1L9 20Z" fill="#F8FAFC"/>
           <path d="M20.5 20H23.6L25.4 29.3L27.4 22H29.6L31.6 29.3L33.4 20H36.5L33.3 34H30.3L28.5 26.7L26.7 34H23.7L20.5 20Z" fill="#F8FAFC"/>
@@ -68,10 +70,10 @@
       <nav aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="#top" class="active">Inicio</a></li>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="/es/seguridad.html">Seguridad</a></li>
+          <li><a href="/es/como-funciona.html">Cómo funciona</a></li>
           <li><a href="#portfolio">Portafolio</a></li>
-          <li><a href="#about">Acerca de</a></li>
-          <li><a href="#pricing">Precios</a></li>
-          <li><a href="#book-call">Reservar sitio</a></li>
         </ul>
       </nav>
 
@@ -83,7 +85,7 @@
           <span class="lang-sep" aria-hidden="true">|</span>
           <a href="/es/" class="lang-link active" aria-current="true" aria-label="Español (actual)">ES</a>
         </div>
-        <a href="/es/booking.html" class="btn btn-primary">Reserva tu sitio web</a>
+        <a href="/es/booking.html" class="btn btn-primary">Iniciar proyecto</a>
         <button class="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -95,27 +97,28 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Menú móvil -->
   <div class="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
     <a href="#top" class="mobile-nav-item">Inicio</a>
+    <a href="#services" class="mobile-nav-item">Servicios</a>
+    <a href="/es/seguridad.html" class="mobile-nav-item">Seguridad</a>
+    <a href="/es/como-funciona.html" class="mobile-nav-item">Cómo funciona</a>
     <a href="#portfolio" class="mobile-nav-item">Portafolio</a>
-    <a href="#about" class="mobile-nav-item">Acerca de</a>
     <a href="#pricing" class="mobile-nav-item">Precios</a>
-    <a href="#book-call" class="mobile-nav-item">Reservar sitio</a>
     <div class="mobile-lang-switcher" role="navigation" aria-label="Selector de idioma">
       <a href="/" class="lang-link" aria-label="English">EN</a>
       <a href="/fr/" class="lang-link" aria-label="Français canadien">FR</a>
       <a href="/es/" class="lang-link active" aria-current="true" aria-label="Español (actual)">ES</a>
     </div>
-    <a href="/es/booking.html" class="btn btn-primary btn-lg">Reserva tu sitio web</a>
+    <a href="/es/booking.html" class="btn btn-primary btn-lg">Iniciar proyecto</a>
   </div>
 
   <main id="main-content" tabindex="-1">
-    <!-- 1. Animated Hero Header -->
-    <section class="hero">
-      <div class="hero-bg-grid" aria-hidden="true"></div>
-      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+    <!-- 1. Hero de ancho completo -->
+    <section class="hero felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-content">
@@ -124,14 +127,14 @@
             Toronto, Ontario • Atendiendo negocios en todo Canadá
           </div>
           <h1>
-            Sitios web que <span class="text-accent">atraen más clientes</span><br>Pagas $0 hasta verlo listo
+            Sitios web que <span class="serif-italic">atraen más clientes</span><br>Pagas $0 hasta verlo listo
           </h1>
           <p class="hero-subtitle">
-            Hechos a mano en Toronto para negocios canadienses que buscan proyectar confianza desde el primer segundo—carga rápida, SEO en Google incluido y propiedad total de tu código y dominio propio.
+            Hechos a mano en Toronto para negocios en Canadá que buscan velocidad móvil instantánea, accesibilidad AODA/WCAG, seguridad Cloudflare en el borde, SEO en Google y propiedad total de su código y dominio.
           </p>
           <div class="hero-ctas">
-            <a href="/es/booking.html" class="btn btn-primary btn-lg">Inicia tu proyecto ($0 inicial)</a>
-            <a href="#portfolio" class="btn btn-outline-light btn-lg">Explorar 4 demos en vivo</a>
+            <a href="/es/booking.html" class="btn btn-primary btn-lg">Iniciar proyecto ($0 inicial)</a>
+            <a href="/es/como-funciona.html" class="btn btn-outline-light btn-lg">Explorar nuestro proceso →</a>
           </div>
 
           <div class="hero-metrics">
@@ -141,137 +144,371 @@
             </div>
             <div>
               <div class="metric-value">100 % tuyo</div>
-              <div class="metric-label">Código y dominio personalizado</div>
+              <div class="metric-label">Código fuente y dominio personalizado</div>
             </div>
             <div>
               <div class="metric-value">$30 / mes</div>
-              <div class="metric-label">Alojamiento, seguridad y 5 cambios</div>
+              <div class="metric-label">Alojamiento edge, SSL y 5 cambios</div>
             </div>
           </div>
         </div>
 
         <div class="hero-visual">
-          <div class="hero-mockup">
-            <div class="mockup-bar">
-              <div class="mockup-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="mockup-url">yourwebpage.online</div>
+          <div class="hero-showcase-media">
+            <img src="/assets/images/designer-workspace.jpg" alt="Espacio de diseño y desarrollo web a medida en Toronto" width="1400" height="927" decoding="async">
+            <div class="hero-showcase-scrim" aria-hidden="true"></div>
+            <div class="hero-showcase-pills">
+              <span class="glass-pill">HTML5 / CSS3 / JS puro</span>
+              <span class="glass-pill">Listo EN / FR / ES</span>
+              <span class="glass-pill">SSL Cloudflare</span>
             </div>
-            <div class="mockup-img-wrap">
-              <img src="/assets/images/designer-workspace.jpg" alt="Espacio de diseño y desarrollo web en Toronto" width="1400" height="927" decoding="async">
-            </div>
-            <div class="mockup-floating-tag">
+            <div class="hero-showcase-caption">
               <div>
-                <strong>Código e interfaz hechos a mano</strong>
-                <div style="color:#94a3b8; font-size:0.78rem;">Adaptable • Listo para SEO • Rápido</div>
+                <strong>Cero plantillas lentas ni plugins vulnerables</strong>
+                <span>Diseñado a medida para tu marca, servicios y clientes locales</span>
               </div>
-              <span>4 demos en vivo ↓</span>
+              <a href="#portfolio" class="glass-pill">4 demos en vivo ↓</a>
+            </div>
+          </div>
+
+          <div class="hero-quickstart glass-panel">
+            <div class="hero-quickstart-head">
+              <h2>Inicio rápido por correo</h2>
+              <span class="hero-quickstart-badge">Garantía cero riesgo</span>
+            </div>
+            <p>Lleva todo tu proyecto fácilmente por correo — adjunta PDFs, Word o enlaces de referencia — o solicita una llamada opcional (lun., mié.–vie., 6:00–8:00 PM EST).</p>
+            <div class="email-copy-row">
+              <code>vicente.roblesagguirre@gmail.com</code>
+              <button type="button" class="copy-btn" data-copy-email>Copiar correo</button>
+            </div>
+            <div class="hero-quickstart-actions">
+              <a href="/es/booking.html" class="btn btn-primary">Agendar o enviar correo →</a>
+              <a href="/es/email-guide.html" class="btn btn-outline-light">Qué enviar</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Portfolio Showcase -->
-    <section id="portfolio" class="section">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="section-eyebrow">Ejemplos en vivo</span>
-          <h2 class="section-title">Explora 4 sitios web de muestra por industria</h2>
-          <p class="section-desc">
-            <strong>Estos son solo sitios de ejemplo</strong> — el tuyo puede ser completamente distinto en diseño, colores y funciones, personalizado al 100 % a tu gusto. Haz clic en cualquiera para explorar la demo.
+    <!-- 2. Incluido en cada sitio web (Cuadrícula vidrio azul fieltro) -->
+    <section id="services" class="section felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+
+      <div class="container included-wrap">
+        <div class="included-intro reveal">
+          <span class="section-eyebrow">Estándar en cada entrega</span>
+          <h2 class="section-title">Incluido en cada sitio web construido</h2>
+          <p class="section-desc" style="margin-bottom:28px;">
+            Nada de constructores reciclados ni cobros sorpresa por funciones básicas. Cada sitio incluye código limpio, cumplimiento en Ontario, blindaje de seguridad y preparación SEO/IA desde el primer día.
           </p>
+          <div class="cta-row">
+            <a href="/es/booking.html" class="btn btn-primary btn-lg">Comenzar proyecto ($0 inicial)</a>
+            <a href="/es/como-funciona.html" class="btn btn-outline-light btn-lg">Dominios y proceso</a>
+          </div>
         </div>
 
-        <div class="portfolio-grid">
-          <a href="/es/templates/template-1.html" class="portfolio-card reveal">
-            <div class="portfolio-thumb">
-              <img src="/assets/images/restaurant-hero.jpg" alt="Vista previa de sitio web para restaurante de alta cocina y café" loading="lazy" width="1400" height="2099" decoding="async">
-              <span class="portfolio-pill">Alta cocina y café</span>
-            </div>
-            <div class="portfolio-body">
-              <h3>Maison Laurent — Alta cocina y café</h3>
-              <p>Estética editorial oscura de lujo con acentos dorados, pestañas interactivas de menú y vista previa de reservas.</p>
-              <div class="portfolio-footer">
-                <span>Ver plantilla en vivo</span>
-                <span class="arrow">→</span>
-              </div>
-            </div>
-          </a>
+        <div class="included-grid">
+          <article class="included-card glass-panel reveal">
+            <span class="included-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <h3>HTML/CSS/JS codificado a mano</h3>
+            <p>Código semántico limpio hecho desde cero — sin constructores pesados ni megabytes de scripts que frenen a tus visitantes móviles.</p>
+          </article>
 
-          <a href="/es/templates/template-2.html" class="portfolio-card reveal">
-            <div class="portfolio-thumb">
-              <img src="/assets/images/arch-hero.jpg" alt="Vista previa de sitio web para estudio de arquitectura e interiores" loading="lazy" width="1400" height="933" decoding="async">
-              <span class="portfolio-pill">Arquitectura e interiores</span>
-            </div>
-            <div class="portfolio-body">
-              <h3>Kensington &amp; Co. — Estudio de arquitectura</h3>
-              <p>Retícula suiza minimalista en monocromo y piedra cálida, con galería filtrable de proyectos residenciales y comerciales.</p>
-              <div class="portfolio-footer">
-                <span>Ver plantilla en vivo</span>
-                <span class="arrow">→</span>
-              </div>
-            </div>
-          </a>
+          <article class="included-card glass-panel reveal">
+            <span class="included-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <h3>Arquitectura trilingüe (EN, FR y ES)</h3>
+            <p>Estructura limpia para públicos en inglés, francés canadiense y español con selector sincronizado, carpetas dedicadas y hreflang.</p>
+          </article>
 
-          <a href="/es/templates/template-3.html" class="portfolio-card reveal">
-            <div class="portfolio-thumb">
-              <img src="/assets/images/saas-hero.jpg" alt="Vista previa de sitio web para startup SaaS canadiense" loading="lazy" width="1400" height="933" decoding="async">
-              <span class="portfolio-pill">SaaS / Tecnología canadiense</span>
-            </div>
-            <div class="portfolio-body">
-              <h3>NorthGrid Cloud — Startup SaaS canadiense</h3>
-              <p>Diseño moderno con degradados y efecto vidrio, pestañas interactivas de producto y selector de precios mensual/anual.</p>
-              <div class="portfolio-footer">
-                <span>Ver plantilla en vivo</span>
-                <span class="arrow">→</span>
-              </div>
-            </div>
-          </a>
+          <article class="included-card glass-panel reveal">
+            <span class="included-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <h3>Cumplimiento AODA y WCAG 2.1 AA</h3>
+            <p>Pensado para las normas de accesibilidad de Ontario: enlaces de salto, marcas semánticas, botones táctiles de 44px+ y alto contraste.</p>
+          </article>
 
-          <a href="/es/templates/template-4.html" class="portfolio-card reveal">
-            <div class="portfolio-thumb">
-              <img src="/assets/images/fitness-hero.jpg" alt="Vista previa de sitio web para marca de fitness y entrenamiento personal" loading="lazy" width="1400" height="933" decoding="async">
-              <span class="portfolio-pill">Bienestar y fitness</span>
-            </div>
-            <div class="portfolio-body">
-              <h3>Iron &amp; Maple — Rendimiento y fitness</h3>
-              <p>Tipografía enérgica con fotografía de alto impacto, horario semanal filtrable y perfil de entrenador principal.</p>
-              <div class="portfolio-footer">
-                <span>Ver plantilla en vivo</span>
-                <span class="arrow">→</span>
-              </div>
-            </div>
-          </a>
+          <article class="included-card glass-panel reveal">
+            <span class="included-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <h3>Encabezados Cloudflare y Honeypots</h3>
+            <p>Encabezados HTTP estrictos (CSP, HSTS, X-Frame-Options) combinados con trampas antispam invisibles y protección Cloudflare Turnstile.</p>
+          </article>
+
+          <article class="included-card glass-panel reveal">
+            <span class="included-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <h3>SEO técnico, Sitemap y /llms.txt</h3>
+            <p>Títulos únicos, descripciones móviles, datos Schema.org JSON-LD, indexación en Google Search Console y resumen para asistentes de IA.</p>
+          </article>
+
+          <article class="included-card glass-panel reveal">
+            <span class="included-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <h3>Propiedad total de dominio y código</h3>
+            <p>Tu dominio disponible queda registrado a tu nombre y, al pago final, recibes el 100 % del código fuente y los archivos sin ataduras.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. About & Consultation Process -->
-    <section id="about" class="section section-alt">
+    <!-- 3. Seguridad y rendimiento destacado -->
+    <section id="security" class="section">
+      <div class="container">
+        <div class="security-spotlight-grid">
+          <div class="reveal">
+            <span class="section-eyebrow">Seguridad y rendimiento en el borde</span>
+            <h2 class="section-title">Por qué las webs estáticas a medida resisten hackeos comunes</h2>
+            <p class="section-desc" style="margin-bottom:24px;">
+              La mayoría de sitios de pequeños negocios dependen de plugins frágiles y bases de datos expuestas que los bots escanean a diario. Nuestra arquitectura estática elimina esos puntos de ataque antes de que lleguen a tu página.
+            </p>
+
+            <div class="security-tabs" role="tablist" aria-label="Capas de seguridad">
+              <button type="button" class="sec-tab-btn active" role="tab" aria-selected="true" data-sec-tab="headers">CSP y encabezados Edge</button>
+              <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" data-sec-tab="plugins">Cero plugins / BD</button>
+              <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" data-sec-tab="spam">Honeypot + Turnstile</button>
+              <button type="button" class="sec-tab-btn" role="tab" aria-selected="false" data-sec-tab="dns">Dominio y PIPEDA</button>
+            </div>
+
+            <div class="security-tab-panel active" role="tabpanel" data-sec-panel="headers">
+              <h3>Encabezados HTTP Cloudflare aplicados por el navegador</h3>
+              <p>Cada respuesta desde el borde de Cloudflare incluye reglas estrictas contra secuestro de clics, MIME-sniffing y scripts no autorizados.</p>
+              <ul class="security-bullets">
+                <li>Política <code>Content-Security-Policy</code> que bloquea scripts ajenos al sitio</li>
+                <li><code>Strict-Transport-Security</code> exigiendo HTTPS cifrado en todo momento</li>
+                <li><code>X-Frame-Options: DENY</code> evitando iframes ocultos maliciosos</li>
+              </ul>
+            </div>
+
+            <div class="security-tab-panel" role="tabpanel" data-sec-panel="plugins">
+              <h3>Cero plugins vulnerables, bases de datos o paneles admin</h3>
+              <p>WordPress y los constructores con extensiones se ven comprometidos cuando falta actualizar un plugin. Un sitio estático no tiene backend PHP ni BD que explotar.</p>
+              <ul class="security-bullets">
+                <li>Cero riesgos de inyección SQL o ataques de fuerza bruta en `/wp-admin`</li>
+                <li>Entrega global instantánea por CDN sin consultas lentas a base de datos</li>
+                <li>Fuentes <code>.woff2</code> propias sin rastreo de servidores externos</li>
+              </ul>
+            </div>
+
+            <div class="security-tab-panel" role="tabpanel" data-sec-panel="spam">
+              <h3>Trampas Honeypot + Cloudflare Turnstile</h3>
+              <p>Mantén el correo spam fuera de tu bandeja sin obligar a tus clientes reales a resolver acertijos visuales molestos.</p>
+              <ul class="security-bullets">
+                <li>Campos honeypot ocultos sin autocompletado bloquean bots en silencio</li>
+                <li>Cloudflare Turnstile valida visitantes legítimos con respaldo automático</li>
+                <li>Validación de extensiones y peso máximo en archivos adjuntos</li>
+              </ul>
+            </div>
+
+            <div class="security-tab-panel" role="tabpanel" data-sec-panel="dns">
+              <h3>Control de dominio y privacidad PIPEDA en Canadá</h3>
+              <p>Tu dominio disponible, certificados SSL, autenticación de correo y formularios cumplen las mejores prácticas canadienses desde el lanzamiento.</p>
+              <ul class="security-bullets">
+                <li>DNSSEC, 2FA y registros <code>SPF</code>/<code>DMARC</code> para tu correo empresarial</li>
+                <li>Sin píxeles invasivos ni avisos molestos de cookies publicitarias</li>
+                <li>Política de privacidad conforme a PIPEDA y CASL incluida</li>
+              </ul>
+            </div>
+
+            <div class="cta-row" style="margin-top:24px;">
+              <a href="/es/seguridad.html" class="btn btn-dark btn-lg">Explorar detalles de seguridad →</a>
+              <a href="/es/booking.html" class="btn btn-outline btn-lg">Agendar consulta gratuita</a>
+            </div>
+          </div>
+
+          <div class="security-visual-panel felt-surface glass-panel reveal">
+            <div class="felt-grain" aria-hidden="true"></div>
+            <div style="position:relative; z-index:2; display:grid; gap:18px;">
+              <div class="hero-quickstart-head">
+                <strong style="font-family:var(--font-display); font-size:1.1rem; color:#fff;">Resumen de arquitectura Edge</strong>
+                <span class="hero-quickstart-badge">Blindaje A+</span>
+              </div>
+
+              <div class="security-score-row">
+                <div class="security-stat-box">
+                  <div class="security-stat-val">0</div>
+                  <div class="security-stat-lbl">Plugins CMS vulnerables</div>
+                </div>
+                <div class="security-stat-box">
+                  <div class="security-stat-val">100 %</div>
+                  <div class="security-stat-lbl">HTTPS / HSTS activo en borde</div>
+                </div>
+                <div class="security-stat-box">
+                  <div class="security-stat-val">&lt; 1 s</div>
+                  <div class="security-stat-lbl">Carga estática global por CDN</div>
+                </div>
+                <div class="security-stat-box">
+                  <div class="security-stat-val">WCAG AA</div>
+                  <div class="security-stat-lbl">Accesibilidad AODA Ontario</div>
+                </div>
+              </div>
+
+              <div class="security-header-preview" aria-label="Ejemplo de encabezados HTTP Cloudflare">
+                <div><span class="hdr-key">X-Frame-Options:</span> <span class="hdr-val">DENY</span></div>
+                <div><span class="hdr-key">X-Content-Type-Options:</span> <span class="hdr-val">nosniff</span></div>
+                <div><span class="hdr-key">Strict-Transport-Security:</span> <span class="hdr-val">max-age=31536000; preload</span></div>
+                <div><span class="hdr-key">Content-Security-Policy:</span> <span class="hdr-val">default-src 'self'; font-src 'self'</span></div>
+                <div><span class="hdr-key">Referrer-Policy:</span> <span class="hdr-val">strict-origin-when-cross-origin</span></div>
+              </div>
+
+              <details class="glass-accordion">
+                <summary>
+                  ¿Debo pagar cada mes solo para mantener mi sitio seguro?
+                  <span class="accordion-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="accordion-body">
+                  No. Al no tener plugins ni bases de datos que se rompan, sus encabezados de seguridad quedan integrados en el código desplegado. Nuestro plan opcional de $30/mes cubre alojamiento gestionado, monitoreo SSL y hasta 5 ajustes menores al mes.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Portafolio y trabajos destacados -->
+    <section id="portfolio" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-eyebrow">Trabajos y demos en vivo</span>
+          <h2 class="section-title">Explora 4 sitios web de muestra hechos a medida</h2>
+          <p class="section-desc">
+            <strong>Son ejemplos interactivos iniciales</strong> — tu sitio puede ser totalmente distinto en diseño, colores y funciones, adaptado al 100 % a tu gusto. Abre una demo o despliega sus detalles abajo.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card reveal">
+            <div class="portfolio-thumb">
+              <img src="/assets/images/restaurant-hero.jpg" alt="Vista previa del sitio gastronómico Maison Laurent" loading="lazy" width="1400" height="2099" decoding="async">
+              <div class="portfolio-pills">
+                <span class="glass-pill">Diseño Web</span>
+                <span class="glass-pill">Trilingüe</span>
+                <span class="glass-pill">Menú interactivo</span>
+              </div>
+            </div>
+            <div class="portfolio-body">
+              <h3>Maison Laurent — Alta cocina y café</h3>
+              <p>Estética editorial oscura con acentos dorados, pestañas de menú degustación, historia del chef y vista previa de reserva.</p>
+              <div class="portfolio-actions">
+                <a href="/es/templates/template-1.html" class="btn btn-dark">Ver demo en vivo →</a>
+              </div>
+              <details class="portfolio-details">
+                <summary>Ver detalles</summary>
+                <div class="portfolio-details-panel">
+                  <strong>Detalles de arquitectura:</strong> Pestañas de menú sin saltos de pantalla, validación de reserva con honeypot y fuentes locales Playfair Display y Plus Jakarta Sans <code>.woff2</code>.
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal">
+            <div class="portfolio-thumb">
+              <img src="/assets/images/arch-hero.jpg" alt="Vista previa del estudio de arquitectura Kensington & Co." loading="lazy" width="1400" height="933" decoding="async">
+              <div class="portfolio-pills">
+                <span class="glass-pill">Diseño Web</span>
+                <span class="glass-pill">Retícula suiza</span>
+                <span class="glass-pill">AODA AA</span>
+              </div>
+            </div>
+            <div class="portfolio-body">
+              <h3>Kensington &amp; Co. — Estudio de arquitectura</h3>
+              <p>Retícula suiza minimalista en monocromo y piedra cálida, con galería filtrable de proyectos residenciales y comerciales.</p>
+              <div class="portfolio-actions">
+                <a href="/es/templates/template-2.html" class="btn btn-dark">Ver demo en vivo →</a>
+              </div>
+              <details class="portfolio-details">
+                <summary>Ver detalles</summary>
+                <div class="portfolio-details-panel">
+                  <strong>Detalles de arquitectura:</strong> Filtrado instantáneo por categoría en navegador, carga diferida de imágenes bajo el pliegue, foco accesible por teclado y carga estática inmediata.
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal">
+            <div class="portfolio-thumb">
+              <img src="/assets/images/saas-hero.jpg" alt="Vista previa de la plataforma SaaS canadiense NorthGrid Cloud" loading="lazy" width="1400" height="933" decoding="async">
+              <div class="portfolio-pills">
+                <span class="glass-pill">Diseño Web</span>
+                <span class="glass-pill">Glassmorphism</span>
+                <span class="glass-pill">Seguridad</span>
+              </div>
+            </div>
+            <div class="portfolio-body">
+              <h3>NorthGrid Cloud — Startup SaaS canadiense</h3>
+              <p>Diseño moderno en degradado y paneles de vidrio con pestañas de funciones, interruptor mensual/anual y presentación del equipo.</p>
+              <div class="portfolio-actions">
+                <a href="/es/templates/template-3.html" class="btn btn-dark">Ver demo en vivo →</a>
+              </div>
+              <details class="portfolio-details">
+                <summary>Ver detalles</summary>
+                <div class="portfolio-details-panel">
+                  <strong>Detalles de arquitectura:</strong> Interruptor de facturación y pestañas en JavaScript puro compatible con CSP, jerarquía lista para Schema.org y retículas de 320px a 1440px.
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal">
+            <div class="portfolio-thumb">
+              <img src="/assets/images/fitness-hero.jpg" alt="Vista previa del gimnasio y entrenamiento Iron & Maple" loading="lazy" width="1400" height="933" decoding="async">
+              <div class="portfolio-pills">
+                <span class="glass-pill">Diseño Web</span>
+                <span class="glass-pill">Horario filtrable</span>
+                <span class="glass-pill">Trilingüe</span>
+              </div>
+            </div>
+            <div class="portfolio-body">
+              <h3>Iron &amp; Maple — Rendimiento y fitness</h3>
+              <p>Tipografía potente combinada con fotografía de entrenamiento, filtro interactivo de clases semanales y perfil del entrenador.</p>
+              <div class="portfolio-actions">
+                <a href="/es/templates/template-4.html" class="btn btn-dark">Ver demo en vivo →</a>
+              </div>
+              <details class="portfolio-details">
+                <summary>Ver detalles</summary>
+                <div class="portfolio-details-panel">
+                  <strong>Detalles de arquitectura:</strong> Filtros de horario sin demora, tarjetas de alto contraste sobre fotografía, jerarquía Space Grotesk y navegación accesible por teclado.
+                </div>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Acerca de y proceso -->
+    <section id="about" class="section">
       <div class="container about-container">
         <div class="about-grid">
           <div class="about-image-card reveal">
-            <img src="/assets/images/saas-hero.jpg" alt="Computadoras mostrando código de programación y un diseño web en proceso" loading="lazy" width="1400" height="933" decoding="async">
+            <img src="/assets/images/saas-team.jpg" alt="Colaboración directa para diseño y programación web en Toronto y Canadá" loading="lazy" width="1400" height="933" decoding="async">
             <div class="about-location-badge">
               <div>
                 <strong>yourwebpage.online</strong>
-                <div style="font-size:0.8rem; color:#cbd5e1;">Estudio de diseño web a medida en Toronto</div>
+                <div style="font-size:0.8rem; color:#cbd5e1;">Ingeniería Web a Medida • Trato Directo</div>
               </div>
-              <span>Toronto, ON • Canadá</span>
+              <span>Toronto y Canadá</span>
             </div>
           </div>
 
           <div class="about-intro reveal">
             <span class="section-eyebrow">Acerca de y proceso</span>
-            <h2 class="section-title">Atención personal, trato directo y cero burocracia de agencia</h2>
+            <h2 class="section-title">Trato personal, comunicación directa y cero rellenos de agencia</h2>
             <p class="section-desc">
-              En yourwebpage.online diseñamos sitios web a medida en Toronto para negocios locales, estudios y marcas de todo Canadá—optimizados para velocidad, Google y convertir visitas en clientes.
+              En yourwebpage.online creamos sitios web a medida en Toronto para pymes, estudios y marcas en todo Canadá — hechos para cargar rápido, posicionarse en Google y convertir visitas en clientes.
             </p>
             <div class="cta-row">
-              <a href="/es/booking.html" class="btn btn-primary btn-lg">Planifica tu proyecto</a>
-              <a href="/es/como-funciona.html" class="btn btn-outline btn-lg">Descubre cómo funcionan el proceso, dominios y precios</a>
+              <a href="/es/booking.html" class="btn btn-primary btn-lg">Agendar consulta gratuita</a>
+              <a href="/es/como-funciona.html" class="btn btn-outline btn-lg">Ver dominios y precios</a>
             </div>
           </div>
         </div>
@@ -280,78 +517,78 @@
           <div class="process-step">
             <div class="step-num">01</div>
             <div>
-              <h3>Envía tus requisitos por correo</h3>
-              <p>Comparte tu idea, objetivos y referencias directamente a <strong>vicente.roblesagguirre@gmail.com</strong> o mediante nuestra página de reservas.</p>
+              <h3>Envía los requisitos de tu sitio por correo</h3>
+              <p>Manda tu idea, PDFs, Word, imágenes y sitios de ejemplo a <strong>vicente.roblesagguirre@gmail.com</strong> o desde nuestra página de reservas.</p>
             </div>
           </div>
           <div class="process-step">
             <div class="step-num">02</div>
             <div>
-              <h3>Planifica por correo — o solicita una llamada opcional</h3>
-              <p>Puedes completar todo tu sitio web 100 % por correo sin necesidad de llamadas. ¿Prefieres hablar? Solicita una llamada opcional los <strong>lunes, miércoles, jueves y viernes (6:00 PM – 8:00 PM EST)</strong> — cerrado los martes.</p>
+              <h3>Planifica por correo — o pide llamada opcional</h3>
+              <p>Completa todo tu proyecto por escrito sin llamadas obligatorias. ¿Prefieres conversar? Pide una llamada los <strong>lun., mié., jue. y vie. (6:00 PM – 8:00 PM EST)</strong> — cerrado martes.</p>
             </div>
           </div>
           <div class="process-step">
             <div class="step-num">03</div>
             <div>
-              <h3>SEO y visibilidad en buscadores</h3>
-              <p>Nos encargamos de tu SEO técnico—metadatos optimizados, sitemaps XML, datos estructurados y registro en Google Search Console—para que tu sitio web aparezca correctamente en Google y otros buscadores.</p>
+              <h3>Configuración SEO y visibilidad en buscadores</h3>
+              <p>Nos encargamos del SEO técnico — metadatos limpios, sitemap XML, Schema.org, <code>/llms.txt</code> y Google Search Console — para que tus clientes te encuentren.</p>
             </div>
           </div>
           <div class="process-step">
             <div class="step-num">04</div>
             <div>
-              <h3>Entrega al cliente, lanzamiento y 100 % de propiedad</h3>
-              <p>Tras el pago final, recibes el <strong>100 % de propiedad</strong> del código fuente, archivos y cuentas de alojamiento/dominio, junto con un paquete de entrega limpio y guía de uso. El cuidado continuo es totalmente opcional.</p>
+              <h3>Entrega final y propiedad 100 % tuya</h3>
+              <p>Con el pago final recibes el <strong>100 % de la propiedad</strong> del código fuente, archivos y cuentas de dominio/alojamiento. El mantenimiento continuo es totalmente opcional.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Pricing & Care Plans -->
-    <section id="pricing" class="section">
+    <!-- 6. Precios y preguntas rápidas -->
+    <section id="pricing" class="section section-alt">
       <div class="container">
         <div class="section-header centered reveal">
-          <span class="section-eyebrow">La oferta • Precios transparentes en CAD</span>
-          <h2 class="section-title">Precios claros sin cargos sorpresa</h2>
+          <span class="section-eyebrow">Precios transparentes en CAD</span>
+          <h2 class="section-title">Precios claros sin cargos ocultos</h2>
           <p class="section-desc">
-            Una inversión clara para crear tu sitio web a medida, más planes opcionales de alojamiento y mantenimiento para que no tengas que preocuparte por lo técnico.
+            Una inversión clara para crear tu sitio a medida, más planes opcionales de alojamiento en el borde y mantenimiento mensual.
           </p>
         </div>
 
         <div class="guarantee-banner reveal">
           <span>✓</span>
-          <span><strong>Garantía sin riesgo:</strong> No pagas hasta que el sitio web esté terminado y estés 100 % satisfecho.</span>
+          <span><strong>Garantía cero riesgo:</strong> No pagas nada hasta que tu sitio web esté creado y estés 100 % satisfecho.</span>
         </div>
 
         <div class="pricing-grid">
           <div class="pricing-card reveal">
-            <div class="pricing-tier">Construcción única</div>
+            <div class="pricing-tier">Creación única</div>
             <div class="pricing-price">$2,000 – $2,500 <span>CAD</span></div>
-            <p class="pricing-sub">Según la complejidad del sitio, páginas personalizadas y funciones interactivas.</p>
+            <p class="pricing-sub">Ajustado a la complejidad del sitio, páginas personalizadas y funciones interactivas.</p>
             <ul class="pricing-list">
-              <li>Diseño UI/UX personalizado desde cero</li>
-              <li>Adaptado a móviles y computadoras</li>
-              <li>HTML, CSS y JS limpios y rápidos</li>
-              <li>Configuración SEO e indexación en buscadores (Google y sitemap)</li>
-              <li>Formularios, mapas, seguridad y antispam</li>
-              <li>$0 por adelantado — pagas al quedar satisfecho</li>
-              <li>Lanzamiento y configuración de dominio</li>
+              <li>Diseño UI/UX hecho desde cero</li>
+              <li>Diseño adaptable de 320px a 1600px</li>
+              <li>HTML5, CSS3 y JavaScript puro veloz</li>
+              <li>SEO, Schema.org, sitemap y Search Console</li>
+              <li>Encabezados de seguridad, honeypots y Turnstile</li>
+              <li>$0 inicial — pagas al verlo listo y aprobarlo</li>
+              <li>Lanzamiento en dominio disponible y SSL</li>
             </ul>
-            <a href="/es/booking.html" class="btn btn-dark">Inicia tu sitio</a>
+            <a href="/es/booking.html" class="btn btn-dark">Comenzar proyecto</a>
           </div>
 
           <div class="pricing-card reveal">
-            <div class="pricing-tier">Plan de cuidado continuo</div>
+            <div class="pricing-tier">Cuidado mensual</div>
             <div class="pricing-price">$30 <span>/ mes</span></div>
-            <p class="pricing-sub">Totalmente opcional y sin contratos largos — incluye hasta <strong>5 cambios menores al mes</strong>.</p>
+            <p class="pricing-sub">Opcional sin permanencia — incluye hasta <strong>5 cambios menores al mes</strong>.</p>
             <ul class="pricing-list">
-              <li>Monitoreo de alojamiento y SSL</li>
-              <li>Mantenimiento de seguridad y Turnstile antispam</li>
-              <li>Cambios rutinarios de texto, enlaces e imágenes</li>
-              <li>Editar un menú o número de teléfono</li>
-              <li>Funciones grandes o páginas nuevas se cotizan aparte</li>
+              <li>Alojamiento Cloudflare y monitoreo SSL</li>
+              <li>Mantenimiento de seguridad y Turnstile</li>
+              <li>Cambios mensuales de textos, enlaces y fotos</li>
+              <li>Editar menús, precios o biografías</li>
+              <li>Funciones grandes cotizadas aparte antes</li>
             </ul>
             <a href="/es/booking.html" class="btn btn-outline">Elegir mensual</a>
           </div>
@@ -360,12 +597,12 @@
             <span class="pricing-badge">Mejor valor • Ahorra $60/año</span>
             <div class="pricing-tier">Alojamiento y cuidado anual</div>
             <div class="pricing-price">$300 <span>/ año</span></div>
-            <p class="pricing-sub">Igual que la suscripción mensual de $30/mes — <strong>te ahorra $60 cada año</strong>.</p>
+            <p class="pricing-sub">Lo mismo que el plan mensual de $30/mes — <strong>te ahorra $60 cada año</strong>.</p>
             <ul class="pricing-list">
-              <li>Mismo alojamiento, SSL y protección antispam</li>
-              <li>Hasta 5 actualizaciones menores por mes</li>
+              <li>Mismo alojamiento edge, SSL y seguridad activa</li>
+              <li>Hasta 5 actualizaciones menores cada mes</li>
               <li>Enlaces, imágenes, menús y textos</li>
-              <li>Ahorra $60 al año frente al plan mensual</li>
+              <li>Ahorro de $60 CAD anuales frente al mensual</li>
             </ul>
             <a href="/es/booking.html" class="btn btn-primary">Elegir plan anual</a>
           </div>
@@ -373,32 +610,68 @@
           <div class="pricing-card reveal">
             <div class="pricing-tier">Cambios mayores</div>
             <div class="pricing-price">$50 <span>/ hora</span></div>
-            <p class="pricing-sub">Tarifa fija por hora para cambios grandes o solicitudes adicionales.</p>
+            <p class="pricing-sub">Tarifa fija por hora para mejoras grandes o solicitudes adicionales.</p>
             <ul class="pricing-list">
-              <li>Solicitudes por encima de 5 cambios menores/mes</li>
-              <li>Rediseños estructurales o de diseño</li>
-              <li>Agregar páginas o secciones nuevas</li>
-              <li>Nuevas funciones interactivas o galerías</li>
-              <li>El tiempo necesario puede estimarse por correo o llamada</li>
+              <li>Solicitudes por encima de 5 cambios/mes</li>
+              <li>Rediseños estructurales o nuevas secciones</li>
+              <li>Páginas nuevas o calculadoras a medida</li>
+              <li>Galerías personalizadas o nuevos idiomas</li>
+              <li>Estimación enviada por escrito antes de iniciar</li>
             </ul>
           </div>
         </div>
 
-        <div class="pricing-note reveal" style="margin-top:28px; text-align:center; padding:14px 20px;">
-          <strong>Términos de suscripción:</strong> Puedes cancelar tu plan de alojamiento y cuidado en cualquier momento sin reembolso (no reembolsable), <strong>y te quedas con tu sitio</strong>.
+        <div class="pricing-note reveal" style="margin-top:28px; text-align:center;">
+          <strong>Términos de suscripción:</strong> Cancela tu plan opcional en cualquier momento sin penalización (períodos transcurridos no reembolsables), <strong>y te quedas con el 100 % de tu sitio</strong>.
+        </div>
+
+        <div style="margin-top:44px; max-width:980px; margin-left:auto; margin-right:auto;" class="reveal">
+          <h3 class="section-title" style="font-size:1.55rem; text-align:center; margin-bottom:20px;">Respuestas rápidas antes de empezar</h3>
+          <div class="accordion-list">
+            <details class="glass-accordion">
+              <summary>
+                ¿Qué pasa si el dominio .ca o .com que prefiero ya está ocupado?
+                <span class="accordion-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="accordion-body">
+                Revisamos juntos disponibilidad en tiempo real entre <code>.com</code>, <code>.ca</code> (sujeto a requisitos de presencia canadiense de CIRA), <code>.online</code>, <code>.org</code> o variantes limpias, y registramos tu dominio dentro de <em>tu</em> propia cuenta de registrador.
+              </div>
+            </details>
+
+            <details class="glass-accordion">
+              <summary>
+                ¿Realmente no pago nada hasta que el sitio web esté terminado?
+                <span class="accordion-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="accordion-body">
+                Así es. Al acordar el alcance por escrito, diseño y programo tu sitio en un enlace privado de vista previa. Lo pruebas en móvil y computadora, pides ajustes y solo pagas cuando apruebas el resultado final.
+              </div>
+            </details>
+
+            <details class="glass-accordion">
+              <summary>
+                ¿Puedo hacer todo el proyecto por correo sin llamadas telefónicas?
+                <span class="accordion-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="accordion-body">
+                100 %. La mayoría de clientes prefiere enviar su resumen, logo, PDFs y referencias desde la <a href="/es/booking.html" style="color:var(--accent); text-decoration:underline; font-weight:600;">página de reservas</a> y la <a href="/es/email-guide.html" style="color:var(--accent); text-decoration:underline; font-weight:600;">guía de preparación</a> sin necesidad de agendar llamada.
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Dedicated Booking Callout -->
-    <section id="book-call" class="section section-alt">
+    <!-- 7. Llamado final -->
+    <section id="book-call" class="section">
       <div class="container">
-        <div class="callout-box reveal">
-          <div>
-            <span class="section-eyebrow" style="color:#fb7185;">¿Listo para lanzar?</span>
-            <h2>Planifiquemos tu nuevo sitio web hoy</h2>
+        <div class="callout-box felt-surface glass-panel reveal">
+          <div class="felt-grain" aria-hidden="true"></div>
+          <div style="position:relative; z-index:2;">
+            <span class="section-eyebrow">¿Listo para lanzar?</span>
+            <h2>Construyamos un sitio rápido que realmente sea tuyo</h2>
             <p>
-              Envíame un correo para llevar todo el proyecto por escrito, o solicita una llamada opcional los <strong>lunes, miércoles, jueves y viernes de 6:00 PM a 8:00 PM EST</strong> (cerrado los martes). Respondo personalmente a cada mensaje.
+              Lleva todo por correo con carga de archivos por arrastrar y soltar, o pide una llamada opcional los <strong>lun., mié., jue. y vie. (6:00 PM – 8:00 PM EST)</strong>. Cerrado los martes.
             </p>
           </div>
           <div class="callout-actions">
@@ -406,19 +679,20 @@
               <code>vicente.roblesagguirre@gmail.com</code>
               <button type="button" class="copy-btn" data-copy-email>Copiar correo</button>
             </div>
-            <a href="/es/booking.html" class="btn btn-primary btn-lg" style="width:100%;">Reserva tu sitio web →</a>
+            <a href="/es/booking.html" class="btn btn-primary btn-lg" style="width:100%;">Iniciar tu proyecto →</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 6. Footer -->
-  <footer class="site-footer">
+  <!-- 8. Pie de página multi-columna -->
+  <footer class="site-footer felt-surface">
+    <div class="felt-grain" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/es/" class="brand-link" style="color:#ffffff;">
+          <a href="#top" class="brand-link" style="color:#ffffff;">
             <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="12" fill="#0B1120"/>
               <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
@@ -436,36 +710,46 @@
               <span>Diseño Web a Medida</span>
             </div>
           </a>
-          <p>Sitios web diseñados y construidos desde cero en Toronto, Ontario, para negocios en todo Canadá.</p>
+          <p>Sitios web hechos a mano para velocidad, seguridad, accesibilidad AODA y propiedad total en Toronto y todo Canadá.</p>
+          <a href="/es/booking.html" class="btn btn-primary">Iniciar proyecto ($0 inicial) →</a>
         </div>
 
         <div class="footer-col">
-          <h2>Enlaces rápidos</h2>
+          <h2>Explorar</h2>
           <ul class="footer-links">
-            <li><a href="#portfolio">Ejemplos de portafolio</a></li>
-            <li><a href="#about">Acerca de y proceso</a></li>
-            <li><a href="#pricing">Precios y cuidado</a></li>
-            <li><a href="/es/booking.html">Reservar un sitio</a></li>
-            <li><a href="/es/como-funciona.html">Cómo funcionan nuestros sitios y dominios</a></li>
+            <li><a href="#services">Servicios y entregables</a></li>
+            <li><a href="/es/seguridad.html">Seguridad y arquitectura</a></li>
+            <li><a href="/es/como-funciona.html">Cómo funciona y dominios</a></li>
+            <li><a href="#portfolio">Demos de portafolio</a></li>
+            <li><a href="#pricing">Precios en CAD</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Recursos y legal</h2>
+          <ul class="footer-links">
+            <li><a href="/es/booking.html">Reservar sitio o llamada</a></li>
             <li><a href="/es/email-guide.html">Guía de preparación</a></li>
-            <li><a href="/es/privacy.html">Política de privacidad</a></li>
+            <li><a href="/es/privacy.html">Política de privacidad (PIPEDA)</a></li>
             <li><a href="/es/terms.html">Términos de servicio</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h2>Contacto y horarios</h2>
+          <h2>Idiomas y horarios</h2>
           <ul class="footer-links">
+            <li><a href="/">English (Canada)</a></li>
+            <li><a href="/fr/">Français canadien</a></li>
+            <li><a href="/es/">Español</a></li>
             <li><a href="mailto:vicente.roblesagguirre@gmail.com">vicente.roblesagguirre@gmail.com</a></li>
-            <li>Llamadas opcionales: lun., mié.–vie., 6:00 PM – 8:00 PM EST (Cerrado los martes)</li>
-            <li>Toronto, ON • Atendiendo en todo Canadá</li>
+            <li>Llamadas: lun., mié.–vie., 6:00–8:00 PM EST (Cerrado martes)</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 yourwebpage.online. Todos los derechos reservados.</span>
-        <span>Construido con HTML5, CSS3 y JavaScript puro.</span>
+        <span>Construido con HTML5, CSS3 y JavaScript puro • Toronto, ON y Canadá.</span>
       </div>
     </div>
   </footer>

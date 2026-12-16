@@ -90,15 +90,21 @@
   };
   const T = I18N[PAGE_LANG] || I18N.en;
 
-  // 1. Sticky Header Scroll Shadow
+  // 1. Sticky Frosted Header & Auto-Hiding Scrollbar Detector
   const header = document.querySelector('.site-header');
-  if (header) {
-    const onScroll = () => {
+  let scrollHideTimer = null;
+  const onScroll = () => {
+    if (header) {
       header.classList.toggle('scrolled', window.scrollY > 12);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+    }
+    document.documentElement.classList.add('is-scrolling');
+    clearTimeout(scrollHideTimer);
+    scrollHideTimer = setTimeout(() => {
+      document.documentElement.classList.remove('is-scrolling');
+    }, 900);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // 2. Mobile Hamburger Drawer (with focus & Escape key management)
   const hamburger = document.querySelector('[data-menu-toggle]');
@@ -128,9 +134,27 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && mobileMenu.classList.contains('open')) {
+      if (window.innerWidth > 1120 && mobileMenu.classList.contains('open')) {
         toggleMenu(false);
       }
+    });
+  }
+
+  // 2b. Security Spotlight Interactive Layer Tabs
+  const secTabs = document.querySelectorAll('[data-sec-tab]');
+  if (secTabs.length > 0) {
+    secTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-sec-tab');
+        secTabs.forEach((b) => {
+          const isMatch = b === btn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', String(isMatch));
+        });
+        document.querySelectorAll('[data-sec-panel]').forEach((panel) => {
+          panel.classList.toggle('active', panel.getAttribute('data-sec-panel') === key);
+        });
+      });
     });
   }
 

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguridad Web y Arquitectura Edge | yourwebpage.online</title>
+  <meta name="description" content="Mira cómo las webs estáticas, encabezados CSP de Cloudflare, trampas antispam y privacidad PIPEDA protegen tu negocio. Ver FAQ.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yourwebpage.online/es/seguridad.html">
+  <link rel="alternate" hreflang="en" href="https://yourwebpage.online/security.html">
+  <link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/securite.html">
+  <link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/seguridad.html">
+  <link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/security.html">
+  <meta property="og:title" content="Seguridad Web y Arquitectura Edge | yourwebpage.online">
+  <meta property="og:description" content="Mira cómo las webs estáticas, encabezados CSP de Cloudflare, trampas antispam y privacidad PIPEDA protegen tu negocio. Ver FAQ.">
+  <meta property="og:url" content="https://yourwebpage.online/es/seguridad.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://yourwebpage.online/#business",
+        "name": "yourwebpage.online",
+        "url": "https://yourwebpage.online/es/",
+        "email": "vicente.roblesagguirre@gmail.com",
+        "telephone": "+1-647-855-6007",
+        "priceRange": "$2,000 - $2,500 CAD",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Toronto",
+          "addressRegion": "ON",
+          "addressCountry": "CA"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Canada"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://yourwebpage.online/es/seguridad.html#webpage",
+        "url": "https://yourwebpage.online/es/seguridad.html",
+        "name": "Seguridad Web y Arquitectura Edge | yourwebpage.online",
+        "description": "Mira cómo las webs estáticas, encabezados CSP de Cloudflare, trampas antispam y privacidad PIPEDA protegen tu negocio. Ver FAQ.",
+        "inLanguage": "es-ES",
+        "isPartOf": { "@id": "https://yourwebpage.online/#business" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://yourwebpage.online/es/seguridad.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Por qué las webs estáticas a medida son más difíciles de hackear que WordPress o Wix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Una web estática hecha a mano no tiene plugins de terceros, ni motor PHP, ni base de datos SQL ni paneles de acceso público como /wp-admin. Los escáneres automáticos no pueden inyectar SQL ni explotar extensiones desactualizadas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo protegen a mis visitantes los encabezados HTTP de seguridad de Cloudflare?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Encabezados como Content-Security-Policy (CSP), Strict-Transport-Security (HSTS), X-Frame-Options: DENY y X-Content-Type-Options: nosniff indican al navegador bloquear iframes fraudulentos, scripts ajenos y tráfico sin cifrado HTTPS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo detienen el spam los campos honeypot y Cloudflare Turnstile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Los formularios integran campos honeypot ocultos sin autocompletado que atrapan bots en silencio sin afectar a personas reales, junto con verificación Cloudflare Turnstile y control seguro de archivos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Mi sitio cumple con las leyes canadienses PIPEDA y CASL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Los sitios se entregan sin píxeles publicitarios invasivos, con fuentes alojadas en tu propio dominio y una política de privacidad clara conforme a PIPEDA y CASL para Canadá."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/es/" class="brand-link" aria-label="yourwebpage.online Inicio">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#0B1120"/>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="9" cy="9" r="1.5" fill="#475569"/>
+          <circle cx="14" cy="9" r="1.5" fill="#475569"/>
+          <circle cx="19" cy="9" r="1.5" fill="#475569"/>
+          <line x1="7" y1="15.5" x2="29" y2="15.5" stroke="#334155" stroke-width="1.5"/>
+          <path d="M37 6.5L38.2 9.4L41.2 8.7L39.6 11.2L41.6 12.7L38.4 13.4L38.8 15.6L37 14.3L35.2 15.6L35.6 13.4L32.4 12.7L34.4 11.2L32.8 8.7L35.8 9.4L37 6.5Z" fill="#E11D48"/>
+          <path d="M9 20H12.4L14.2 25.4L16 20H19.4L15.8 28.1V34H12.6V28.1L9 20Z" fill="#F8FAFC"/>
+          <path d="M20.5 20H23.6L25.4 29.3L27.4 22H29.6L31.6 29.3L33.4 20H36.5L33.3 34H30.3L28.5 26.7L26.7 34H23.7L20.5 20Z" fill="#F8FAFC"/>
+          <circle cx="39" cy="32" r="2.2" fill="#E11D48"/>
+        </svg>
+        <div class="brand-wordmark">
+          <strong>yourwebpage.online</strong>
+          <span>Diseño Web a Medida</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="/es/#top">Inicio</a></li>
+          <li><a href="/es/#services">Servicios</a></li>
+          <li><a href="/es/seguridad.html" class="active">Seguridad</a></li>
+          <li><a href="/es/como-funciona.html">Cómo funciona</a></li>
+          <li><a href="/es/#portfolio">Portafolio</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="navigation" aria-label="Selector de idioma">
+          <a href="/security.html" class="lang-link" aria-label="English">EN</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="/fr/securite.html" class="lang-link" aria-label="Français canadien">FR</a>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <a href="/es/seguridad.html" class="lang-link active" aria-current="true" aria-label="Español (actual)">ES</a>
+        </div>
+        <a href="/es/booking.html" class="btn btn-primary">Iniciar proyecto</a>
+        <button class="hamburger" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
+    <a href="/es/#top" class="mobile-nav-item">Inicio</a>
+    <a href="/es/#services" class="mobile-nav-item">Servicios</a>
+    <a href="/es/seguridad.html" class="mobile-nav-item">Seguridad</a>
+    <a href="/es/como-funciona.html" class="mobile-nav-item">Cómo funciona</a>
+    <a href="/es/#portfolio" class="mobile-nav-item">Portafolio</a>
+    <div class="mobile-lang-switcher" role="navigation" aria-label="Selector de idioma">
+      <a href="/security.html" class="lang-link" aria-label="English">EN</a>
+      <a href="/fr/securite.html" class="lang-link" aria-label="Français canadien">FR</a>
+      <a href="/es/seguridad.html" class="lang-link active" aria-current="true" aria-label="Español (actual)">ES</a>
+    </div>
+    <a href="/es/booking.html" class="btn btn-primary btn-lg">Iniciar proyecto</a>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="booking-hero felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
+      <div class="container">
+        <span class="section-eyebrow">Seguridad y arquitectura Edge</span>
+        <h1>Cómo tu sitio web se mantiene rápido, blindado y resistente a hackeos</h1>
+        <p>
+          Explicación clara de cómo la entrega estática en el borde, los encabezados HTTP estrictos de Cloudflare, las trampas antispam honeypot, el blindaje DNS/2FA y la privacidad canadiense PIPEDA protegen tu negocio sin plugins vulnerables.
+        </p>
+        <div class="cta-row" style="margin-top:22px;">
+          <a href="/es/booking.html" class="btn btn-primary btn-lg">Iniciar proyecto ($0 inicial)</a>
+          <a href="/es/como-funciona.html" class="btn btn-outline-light btn-lg">Ver dominios y precios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container hiw-block">
+        <nav class="hiw-toc" aria-label="Temas de seguridad">
+          <strong>En esta página:</strong>
+          <div class="hiw-toc-links">
+            <a href="#zero-plugins">1. Cero plugins vulnerables</a>
+            <a href="#http-headers">2. Encabezados HTTP</a>
+            <a href="#spam-shield">3. Honeypot y Turnstile</a>
+            <a href="#dns-ssl">4. SSL, DNS y 2FA</a>
+            <a href="#pipeda">5. Privacidad PIPEDA y FAQ</a>
+          </div>
+        </nav>
+
+        <article id="zero-plugins" class="hiw-block" style="padding-top:12px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Capa 1 • Superficie de ataque mínima</span>
+            <h2>Cero plugins vulnerables, bases de datos o paneles de acceso</h2>
+            <p>
+              La mayoría de incidentes en pymes ocurre por plugins de WordPress sin actualizar, contraseñas robadas o inyecciones SQL. Al desplegar HTML5, CSS3 y JavaScript puro en la red global de Cloudflare, esos vectores ni siquiera existen.
+            </p>
+          </div>
+
+          <div class="hiw-card-grid">
+            <div class="hiw-info-card">
+              <h3>Sin objetivo `/wp-admin` que atacar</h3>
+              <p>No existe ningún acceso administrativo público que bots automatizados puedan intentar forzar cada noche.</p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Cero plugins de terceros</h3>
+              <p>Cada animación, filtro, pestaña y caja de archivos funciona con código propio limpio — nunca 25 extensiones desconocidas.</p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Fuentes y archivos propios</h3>
+              <p>La tipografía (<code>.woff2</code>) e imágenes se cargan directo desde tu propio dominio sin rastreadores externos.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="http-headers" class="hiw-block" style="padding-top:20px;">
+          <div class="hiw-block-head">
+            <span class="section-eyebrow">Capa 2 • Políticas del navegador</span>
+            <h2>Encabezados de seguridad HTTP Cloudflare activos desde el día uno</h2>
+            <p>
+              Antes de mostrar el primer píxel, el borde de Cloudflare envía directivas verificadas que indican al navegador cómo proteger al visitante.
+            </p>
+          </div>
+
+          <div class="hiw-card-grid hiw-card-grid-2">
+            <div class="hiw-info-card">
+              <h3>Content-Security-Policy (CSP)</h3>
+              <p>Restringe la ejecución de scripts solo a orígenes confiables (<code>default-src 'self'; script-src 'self' https://challenges.cloudflare.com</code>), bloqueando inyecciones XSS.</p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>X-Frame-Options: DENY y frame-ancestors 'none'</h3>
+              <p>Evita que terceros incrusten tu sitio web dentro de marcos ocultos para engañar a clientes (clickjacking).</p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>Strict-Transport-Security (HSTS)</h3>
+              <p>Obliga a los navegadores modernos a usar siempre HTTPS cifrado con certificado SSL durante 12 meses.</p>
+            </div>
+            <div class="hiw-info-card">
+              <h3>nosniff, Referrer y Permissions Policy</h3>
+              <p><code>X-Content-Type-Options: nosniff</code> evita falsificación MIME y <code>Permissions-Policy</code> desactiva cámara, micrófono y geolocalización innecesarios.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="spam-shield" class="section felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+
+      <div class="container hiw-block" style="position:relative; z-index:2;">
+        <div class="hiw-block-head">
+          <span class="section-eyebrow">Capas 3 y 4 • Formularios, SSL y dominio</span>
+          <h2>Protección antispam y control total de tus accesos</h2>
+          <p>
+            Mantener el spam fuera de tu correo no debería hacer perder el tiempo a tus clientes reales.
+          </p>
+        </div>
+
+        <div class="hiw-card-grid">
+          <article class="hiw-info-card">
+            <h3>Trampas Honeypot sin autocompletado</h3>
+            <p>Los campos ocultos ignoran lectores de pantalla y gestores de contraseñas mientras atrapan en silencio a bots automatizados.</p>
+          </article>
+          <article class="hiw-info-card">
+            <h3>Cloudflare Turnstile con respaldo</h3>
+            <p>Turnstile verifica visitantes reales sin acertijos frustrantes y cae suavemente a validación local si un firewall bloquea scripts externos.</p>
+          </article>
+          <article class="hiw-info-card" id="dns-ssl">
+            <h3>DNSSEC, 2FA y autenticación de correo</h3>
+            <p>En el lanzamiento configuramos verificación 2FA en tu registrador, SSL automático gratuito y registros DNS (<code>MX</code>, <code>SPF</code>, <code>DMARC</code>).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeda" class="section">
+      <div class="container hiw-block">
+        <div class="hiw-block-head">
+          <span class="section-eyebrow">Capa 5 • Privacidad canadiense y FAQ</span>
+          <h2>Cumplimiento PIPEDA / CASL y preguntas frecuentes de seguridad</h2>
+          <p>
+            Cada sitio se diseña pensando en la privacidad en Canadá — recolección mínima, cero rastreadores publicitarios y políticas claras.
+          </p>
+        </div>
+
+        <div class="accordion-list">
+          <details class="glass-accordion">
+            <summary>
+              ¿Por qué las webs estáticas a medida son más difíciles de hackear que WordPress o Wix?
+              <span class="accordion-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="accordion-body">
+              Una web estática hecha a mano no tiene plugins de terceros, ni motor PHP, ni base de datos SQL ni paneles de acceso público como <code>/wp-admin</code>. Los escáneres automáticos no pueden inyectar SQL ni explotar extensiones desactualizadas.
+            </div>
+          </details>
+
+          <details class="glass-accordion">
+            <summary>
+              ¿Cómo protegen a mis visitantes los encabezados HTTP de seguridad de Cloudflare?
+              <span class="accordion-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="accordion-body">
+              Encabezados como <code>Content-Security-Policy</code> (CSP), <code>Strict-Transport-Security</code> (HSTS), <code>X-Frame-Options: DENY</code> y <code>X-Content-Type-Options: nosniff</code> indican al navegador bloquear iframes fraudulentos, scripts ajenos y tráfico sin cifrado HTTPS.
+            </div>
+          </details>
+
+          <details class="glass-accordion">
+            <summary>
+              ¿Cómo detienen el spam los campos honeypot y Cloudflare Turnstile?
+              <span class="accordion-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="accordion-body">
+              Los formularios integran campos honeypot ocultos sin autocompletado que atrapan bots en silencio sin afectar a personas reales, junto con verificación Cloudflare Turnstile y control seguro de archivos adjuntos (máximo 10 MB).
+            </div>
+          </details>
+
+          <details class="glass-accordion">
+            <summary>
+              ¿Mi sitio cumple con las leyes canadienses PIPEDA y CASL?
+              <span class="accordion-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="accordion-body">
+              Sí. Los sitios se entregan sin píxeles publicitarios invasivos, con fuentes alojadas en tu propio dominio y una <a href="/es/privacy.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">política de privacidad conforme a PIPEDA y CASL</a> para Canadá.
+            </div>
+          </details>
+        </div>
+
+        <div class="callout-box felt-surface glass-panel">
+          <div class="felt-grain" aria-hidden="true"></div>
+          <div style="position:relative; z-index:2;">
+            <span class="section-eyebrow">Cero riesgo • $0 inicial</span>
+            <h2>¿Listo para un sitio web rápido y seguro 100 % tuyo?</h2>
+            <p>
+              Revisa nuestro proceso o envía tu solicitud por correo — no pagas nada hasta aprobar el sitio terminado.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="/es/booking.html" class="btn btn-primary btn-lg" style="width:100%;">Iniciar proyecto ($0 inicial) →</a>
+            <a href="/es/como-funciona.html" class="btn btn-outline-light btn-lg" style="width:100%;">Ver dominios y precios</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer felt-surface">
+    <div class="felt-grain" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/es/" class="brand-link" style="color:#ffffff;">
+            <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="12" fill="#0B1120"/>
+              <rect x="1.5" y="1.5" width="45" height="45" rx="10.5" stroke="#334155" stroke-width="1.5"/>
+              <circle cx="9" cy="9" r="1.5" fill="#475569"/>
+              <circle cx="14" cy="9" r="1.5" fill="#475569"/>
+              <circle cx="19" cy="9" r="1.5" fill="#475569"/>
+              <line x1="7" y1="15.5" x2="29" y2="15.5" stroke="#334155" stroke-width="1.5"/>
+              <path d="M37 6.5L38.2 9.4L41.2 8.7L39.6 11.2L41.6 12.7L38.4 13.4L38.8 15.6L37 14.3L35.2 15.6L35.6 13.4L32.4 12.7L34.4 11.2L32.8 8.7L35.8 9.4L37 6.5Z" fill="#E11D48"/>
+              <path d="M9 20H12.4L14.2 25.4L16 20H19.4L15.8 28.1V34H12.6V28.1L9 20Z" fill="#F8FAFC"/>
+              <path d="M20.5 20H23.6L25.4 29.3L27.4 22H29.6L31.6 29.3L33.4 20H36.5L33.3 34H30.3L28.5 26.7L26.7 34H23.7L20.5 20Z" fill="#F8FAFC"/>
+              <circle cx="39" cy="32" r="2.2" fill="#E11D48"/>
+            </svg>
+            <div class="brand-wordmark">
+              <strong>yourwebpage.online</strong>
+              <span>Diseño Web a Medida</span>
+            </div>
+          </a>
+          <p>Sitios web hechos a mano para velocidad, seguridad, accesibilidad AODA y propiedad total en Toronto y todo Canadá.</p>
+          <a href="/es/booking.html" class="btn btn-primary">Iniciar proyecto ($0 inicial) →</a>
+        </div>
+
+        <div class="footer-col">
+          <h2>Explorar</h2>
+          <ul class="footer-links">
+            <li><a href="/es/#services">Servicios y entregables</a></li>
+            <li><a href="/es/seguridad.html">Seguridad y arquitectura</a></li>
+            <li><a href="/es/como-funciona.html">Cómo funciona y dominios</a></li>
+            <li><a href="/es/#portfolio">Demos de portafolio</a></li>
+            <li><a href="/es/#pricing">Precios en CAD</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Recursos y legal</h2>
+          <ul class="footer-links">
+            <li><a href="/es/booking.html">Reservar sitio o llamada</a></li>
+            <li><a href="/es/email-guide.html">Guía de preparación</a></li>
+            <li><a href="/es/privacy.html">Política de privacidad (PIPEDA)</a></li>
+            <li><a href="/es/terms.html">Términos de servicio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Idiomas y horarios</h2>
+          <ul class="footer-links">
+            <li><a href="/security.html">English (Canada)</a></li>
+            <li><a href="/fr/securite.html">Français canadien</a></li>
+            <li><a href="/es/seguridad.html">Español</a></li>
+            <li><a href="mailto:vicente.roblesagguirre@gmail.com">vicente.roblesagguirre@gmail.com</a></li>
+            <li>Llamadas: lun., mié.–vie., 6:00–8:00 PM EST (Cerrado martes)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 yourwebpage.online. Todos los derechos reservados.</span>
+        <span>Construido con HTML5, CSS3 y JavaScript puro • Toronto, ON y Canadá.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

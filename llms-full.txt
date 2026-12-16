@@ -77,6 +77,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ### English (`/`)
 - `https://yourwebpage.online/` — Homepage
+- `https://yourwebpage.online/security.html` — Security & Edge Architecture (CSP, HSTS, Zero Plugins, Honeypots, PIPEDA)
 - `https://yourwebpage.online/how-it-works.html` — How Custom Websites & Domains Work (Process, Value & FAQ)
 - `https://yourwebpage.online/booking.html` — Book Your Website (Email + Drag-and-Drop Files + Optional Call Calendar)
 - `https://yourwebpage.online/email-guide.html` — Website Prep Checklist & Starter Email Template
@@ -85,6 +86,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ### Canadian French (`/fr/`)
 - `https://yourwebpage.online/fr/` — Page d’accueil
+- `https://yourwebpage.online/fr/securite.html` — Sécurité Web et architecture edge
 - `https://yourwebpage.online/fr/comment-ca-marche.html` — Sites Web sur mesure et domaines disponibles
 - `https://yourwebpage.online/fr/booking.html` — Réserver votre site Web
 - `https://yourwebpage.online/fr/email-guide.html` — Liste de préparation et modèle de courriel
@@ -93,6 +95,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ### Spanish (`/es/`)
 - `https://yourwebpage.online/es/` — Página de inicio
+- `https://yourwebpage.online/es/seguridad.html` — Seguridad Web y Arquitectura Edge
 - `https://yourwebpage.online/es/como-funciona.html` — Cómo funciona el diseño web a medida y dominios disponibles
 - `https://yourwebpage.online/es/booking.html` — Reserva tu sitio web
 - `https://yourwebpage.online/es/email-guide.html` — Guía de preparación y plantilla de correo

@@ -143,10 +143,10 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="index.html#top">Home</a></li>
-          <li><a href="index.html#portfolio">Portfolio</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#pricing">Pricing</a></li>
-          <li><a href="booking.html">Book a Website</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="how-it-works.html" class="active">How It Works</a></li>
+          <li><a href="index.html#portfolio">Our Work</a></li>
         </ul>
       </nav>
 
@@ -158,7 +158,7 @@
           <span class="lang-sep" aria-hidden="true">|</span>
           <a href="/es/como-funciona.html" class="lang-link" aria-label="Español">ES</a>
         </div>
-        <a href="booking.html" class="btn btn-primary">Book Your Website</a>
+        <a href="booking.html" class="btn btn-primary">Start a Project</a>
         <button class="hamburger" type="button" aria-label="Toggle Menu" aria-expanded="false" data-menu-toggle>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -173,27 +173,34 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-menu" data-mobile-menu aria-label="Mobile Navigation">
     <a href="index.html#top" class="mobile-nav-item">Home</a>
-    <a href="index.html#portfolio" class="mobile-nav-item">Portfolio</a>
-    <a href="index.html#about" class="mobile-nav-item">About</a>
-    <a href="index.html#pricing" class="mobile-nav-item">Pricing</a>
-    <a href="booking.html" class="mobile-nav-item">Book a Website</a>
+    <a href="index.html#services" class="mobile-nav-item">Services</a>
+    <a href="security.html" class="mobile-nav-item">Security</a>
+    <a href="how-it-works.html" class="mobile-nav-item">How It Works</a>
+    <a href="index.html#portfolio" class="mobile-nav-item">Our Work</a>
     <div class="mobile-lang-switcher" role="navigation" aria-label="Language switcher">
       <a href="/how-it-works.html" class="lang-link active" aria-current="true" aria-label="English (current)">EN</a>
       <a href="/fr/comment-ca-marche.html" class="lang-link" aria-label="Français canadien">FR</a>
       <a href="/es/como-funciona.html" class="lang-link" aria-label="Español">ES</a>
     </div>
-    <a href="booking.html" class="btn btn-primary btn-lg">Book Your Website</a>
+    <a href="booking.html" class="btn btn-primary btn-lg">Start a Project</a>
   </div>
 
   <main id="main-content" tabindex="-1">
     <!-- Hero -->
-    <section class="booking-hero">
+    <section class="booking-hero felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
       <div class="container">
-        <span class="section-eyebrow" style="color:#fb7185;">Process, Domains &amp; Engineering</span>
+        <span class="section-eyebrow">Process, Domains &amp; Engineering</span>
         <h1>How Custom Websites Work &amp; Why Custom Code Beats Templates</h1>
         <p>
           A clear, jargon-free look at how we help you choose and register an available custom web address in your own name, what goes into hand-coding an accessible, secure website in Toronto, and why lean edge architecture delivers higher value than bloated agency templates.
         </p>
+        <div class="cta-row" style="margin-top:22px;">
+          <a href="booking.html" class="btn btn-primary btn-lg">Start a Project ($0 Upfront)</a>
+          <a href="security.html" class="btn btn-outline-light btn-lg">Explore Security Details →</a>
+        </div>
       </div>
     </section>
 
@@ -312,10 +319,19 @@
               </p>
             </div>
           </div>
+          <div class="cta-row">
+            <a href="security.html" class="btn btn-dark">Explore Security &amp; Architecture Details →</a>
+            <a href="booking.html" class="btn btn-outline">Start Your Build ($0 Upfront)</a>
+          </div>
         </article>
+      </div>
+    </section>
 
-        <!-- C) Why Our Deals Deliver High Value -->
-        <article id="value" class="hiw-block" style="padding-top:24px;">
+        <!-- C) Why Our Deals Deliver High Value (Dark Felt-Blue Glass Showcase) -->
+    <section id="value" class="section felt-surface">
+      <div class="felt-grain" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+      <div class="container hiw-block" style="position:relative; z-index:2;">
           <div class="hiw-block-head">
             <span class="section-eyebrow">Part 3 • Lean Architecture &amp; Fair CAD Pricing</span>
             <h2>Why Our Deals Deliver High Value Without Agency Bloat</h2>
@@ -350,7 +366,11 @@
               </p>
             </div>
           </div>
-        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container hiw-block">
 
         <!-- D) Step-by-Step Client Journey -->
         <article id="journey" class="hiw-block" style="padding-top:24px;">
@@ -411,46 +431,47 @@
             </p>
           </div>
 
-          <div class="hiw-faq-list">
-            <div class="hiw-faq-item">
-              <h3>Do I own my custom domain name and source code 100%?</h3>
-              <p>Yes. Your chosen available domain (.com, .ca, .online, .org, or another extension) is registered directly in your own registrar account so you control renewals, DNS, and transfers. Upon final payment, you also receive 100% ownership of all website source code and assets with zero lock-in.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>What if my preferred .ca or .com domain name is already taken?</h3>
-              <p>Because popular names are often registered already, we check live domain availability together and pick a clean, memorable option that fits your business—whether .com, .ca (subject to CIRA Canadian Presence Requirements), .online, .org, or a clean variation.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>Why is hand-coded HTML, CSS, and JavaScript better than WordPress or drag-and-drop templates?</h3>
-              <p>Drag-and-drop builders and plugin-heavy CMS sites load megabytes of unused scripts, slow down mobile visitors, and create frequent security patches. Clean hand-coded HTML, CSS, and JavaScript loads nearly instantaneously, has zero vulnerable plugins, and gives you complete design control.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>What does AODA and WCAG accessibility compliance mean for my Toronto business?</h3>
-              <p>Ontario’s Accessibility for Ontarians with Disabilities Act (AODA) aligns with WCAG accessibility guidelines. Every site is built with semantic landmarks, keyboard navigation, skip links, accessible labels, and readable contrast ratios so all customers can use your website comfortably.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>How do you keep my contact forms and website secure without plugins?</h3>
-              <p>Static edge architecture has no database or login panel for bots to attack. Forms are protected with non-autofill honeypot spam traps and Cloudflare Turnstile, while Cloudflare edge security headers enforce HTTPS (HSTS), Content Security Policy (CSP), and clickjacking protection.</p>
-            </div>
-            <div class="hiw-faq-item">
-              <h3>What if I want a bilingual or trilingual website (English, French, Spanish)?</h3>
-              <p>Multilingual sites are built with clean language folders, hreflang tags, localized metadata, and matching XML sitemaps so Google and AI search engines serve the right language to every customer in Toronto, Quebec, and across Canada.</p>
-            </div>
+          <div class="accordion-list">
+            <details class="glass-accordion">
+              <summary>Do I own my custom domain name and source code 100%? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Yes. Your chosen available domain (.com, .ca, .online, .org, or another extension) is registered directly in your own registrar account so you control renewals, DNS, and transfers. Upon final payment, you also receive 100% ownership of all website source code and assets with zero lock-in.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>What if my preferred .ca or .com domain name is already taken? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Because popular names are often registered already, we check live domain availability together and pick a clean, memorable option that fits your business—whether .com, .ca (subject to CIRA Canadian Presence Requirements), .online, .org, or a clean variation.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>Why is hand-coded HTML, CSS, and JavaScript better than WordPress or drag-and-drop templates? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Drag-and-drop builders and plugin-heavy CMS sites load megabytes of unused scripts, slow down mobile visitors, and create frequent security patches. Clean hand-coded HTML, CSS, and JavaScript loads nearly instantaneously, has zero vulnerable plugins, and gives you complete design control.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>What does AODA and WCAG accessibility compliance mean for my Toronto business? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Ontario’s Accessibility for Ontarians with Disabilities Act (AODA) aligns with WCAG accessibility guidelines. Every site is built with semantic landmarks, keyboard navigation, skip links, accessible labels, and readable contrast ratios so all customers can use your website comfortably.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>How do you keep my contact forms and website secure without plugins? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Static edge architecture has no database or login panel for bots to attack. Forms are protected with non-autofill honeypot spam traps and Cloudflare Turnstile, while Cloudflare edge security headers enforce HTTPS (HSTS), Content Security Policy (CSP), and clickjacking protection. See our <a href="security.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">Security &amp; Architecture page</a>.</div>
+            </details>
+            <details class="glass-accordion">
+              <summary>What if I want a bilingual or trilingual website (English, French, Spanish)? <span class="accordion-chevron" aria-hidden="true">▾</span></summary>
+              <div class="accordion-body">Multilingual sites are built with clean language folders, hreflang tags, localized metadata, and matching XML sitemaps so Google and AI search engines serve the right language to every customer in Toronto, Quebec, and across Canada.</div>
+            </details>
           </div>
         </article>
 
         <!-- Bottom CTA -->
-        <div class="callout-box">
-          <div>
-            <span class="section-eyebrow" style="color:#fb7185;">Zero Risk • $0 Upfront</span>
+        <div class="callout-box felt-surface glass-panel">
+          <div class="felt-grain" aria-hidden="true"></div>
+          <div style="position:relative; z-index:2;">
+            <span class="section-eyebrow">Zero Risk • $0 Upfront</span>
             <h2>Ready to Build a Fast, Custom Website You Actually Own?</h2>
             <p>
               Send your project idea, PDFs, or inspiration links by email—or request an optional evening call (Mon, Wed–Fri, 6:00–8:00 PM EST).
             </p>
           </div>
           <div class="callout-actions">
-            <a href="booking.html" class="btn btn-primary btn-lg">Start Your Custom Website Project</a>
-            <a href="email-guide.html" class="btn btn-outline-light btn-lg">View Website Prep Checklist</a>
+            <a href="booking.html" class="btn btn-primary btn-lg" style="width:100%;">Start Your Custom Website Project →</a>
+            <a href="email-guide.html" class="btn btn-outline-light btn-lg" style="width:100%;">View Website Prep Checklist</a>
           </div>
         </div>
       </div>
@@ -458,7 +479,8 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer felt-surface">
+    <div class="felt-grain" aria-hidden="true"></div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -480,40 +502,50 @@
               <span>Custom Web Design</span>
             </div>
           </a>
-          <p>Custom websites designed and built from scratch in Toronto, Ontario for businesses across Canada.</p>
+          <p>Handcrafted websites engineered for speed, security, AODA accessibility, and full client ownership in Toronto and across Canada.</p>
+          <a href="booking.html" class="btn btn-primary">Start a Project ($0 Upfront) →</a>
         </div>
 
         <div class="footer-col">
-          <h2>Quick Links</h2>
+          <h2>Explore</h2>
           <ul class="footer-links">
-            <li><a href="index.html#portfolio">Portfolio Samples</a></li>
-            <li><a href="index.html#about">About &amp; Process</a></li>
-            <li><a href="index.html#pricing">Pricing &amp; Care Plans</a></li>
-            <li><a href="how-it-works.html">How Custom Websites &amp; Domains Work</a></li>
-            <li><a href="booking.html">Book a Website</a></li>
+            <li><a href="index.html#services">Services &amp; Deliverables</a></li>
+            <li><a href="security.html">Security &amp; Architecture</a></li>
+            <li><a href="how-it-works.html">How It Works &amp; Domains</a></li>
+            <li><a href="index.html#portfolio">Portfolio Live Demos</a></li>
+            <li><a href="index.html#pricing">Transparent CAD Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Resources &amp; Legal</h2>
+          <ul class="footer-links">
+            <li><a href="booking.html">Book a Website or Call</a></li>
             <li><a href="email-guide.html">Website Prep Checklist</a></li>
-            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="privacy.html">Privacy Policy (PIPEDA &amp; CASL)</a></li>
             <li><a href="terms.html">Terms of Service</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h2>Contact &amp; Hours</h2>
+          <h2>Languages &amp; Hours</h2>
           <ul class="footer-links">
+            <li><a href="/how-it-works.html">English (Canada)</a></li>
+            <li><a href="/fr/comment-ca-marche.html">Français canadien</a></li>
+            <li><a href="/es/como-funciona.html">Español</a></li>
             <li><a href="mailto:vicente.roblesagguirre@gmail.com">vicente.roblesagguirre@gmail.com</a></li>
-            <li>Optional Calls: Mon, Wed–Fri, 6:00 PM – 8:00 PM EST (Closed on Tuesdays)</li>
-            <li>Toronto, ON • Serving Clients Across Canada</li>
+            <li>Optional Calls: Mon, Wed–Fri, 6:00–8:00 PM EST (Closed Tuesdays)</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 yourwebpage.online. All rights reserved.</span>
-        <span>Built with clean HTML5, CSS3 &amp; Vanilla JavaScript.</span>
+        <span>Hand-coded HTML5, CSS3 &amp; Vanilla JavaScript • Toronto, ON &amp; Canada.</span>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=20261214"></script>
+  <script src="script.js"></script>
 </body>
 </html>

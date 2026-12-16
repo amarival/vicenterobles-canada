@@ -165,11 +165,40 @@
   </url>
   <url>
     <loc>https://yourwebpage.online/es/como-funciona.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/how-it-works.html" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/comment-ca-marche.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/como-funciona.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/how-it-works.html" />
+  </url>
+
+  <!-- Website Security & Edge Architecture -->
+  <url>
+    <loc>https://yourwebpage.online/security.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/security.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/securite.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/seguridad.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/security.html" />
+  </url>
+  <url>
+    <loc>https://yourwebpage.online/fr/securite.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/security.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/securite.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/seguridad.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/security.html" />
+  </url>
+  <url>
+    <loc>https://yourwebpage.online/es/seguridad.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/security.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/securite.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/seguridad.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/security.html" />
   </url>
 </urlset>
