@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Custom web design, security &amp; maintenance in Toronto, Ontario, Canada. Pay nothing until your website is built. Explore live demos.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261216c">
+  <link rel="stylesheet" href="styles.css?v=20261216d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -138,7 +138,9 @@
     <!-- 1. Full-Width Split Hero with Toronto Night Skyline & Looping Motion Video -->
     <section class="hero felt-surface">
       <div class="hero-bg-media" aria-hidden="true">
-        <img src="assets/images/toronto-night-skyline.jpg" alt="" class="hero-skyline-img" width="1920" height="1280" decoding="async">
+        <video class="hero-bg-video" data-bg-video autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-circuit-poster.jpg">
+          <source src="assets/videos/hero-circuit.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero-skyline-scrim" aria-hidden="true"></div>
       <div class="felt-grain" aria-hidden="true"></div>
@@ -180,9 +182,7 @@
 
         <div class="hero-visual">
           <div class="hero-showcase-media">
-            <video data-bg-video autoplay muted loop playsinline preload="metadata" poster="assets/images/designer-workspace.jpg" aria-label="Looping showcase of custom front-end code compilation">
-              <source src="assets/videos/hero-loop.mp4" type="video/mp4">
-            </video>
+            <img src="assets/images/toronto-night-skyline.jpg" alt="Illuminated Toronto skyline and CN Tower reflecting over Lake Ontario at night" width="1920" height="1280" decoding="async">
             <div class="hero-showcase-scrim" aria-hidden="true"></div>
             <div class="hero-showcase-pills">
               <span class="glass-pill">Custom HTML5 / CSS3 / JS</span>
@@ -599,9 +599,8 @@
       </div>
     </section>
 
-    <!-- 6. Pricing & Care Plans + Quick FAQ Accordion -->
-    <section id="pricing" class="section section-alt">
-      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+    <!-- 6. Pricing & Care Plans + Quick FAQ Accordion (Clean White High-Contrast Surface) -->
+    <section id="pricing" class="section section-light">
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow">Transparent CAD Pricing</span>
@@ -709,7 +708,7 @@
                 <span class="accordion-chevron" aria-hidden="true">▾</span>
               </summary>
               <div class="accordion-body">
-                100%. Most clients prefer sharing their business summary, logo, PDFs, or sample websites directly via the <a href="booking.html" style="color:#fda4af; text-decoration:underline; font-weight:600;">booking page</a> or <a href="email-guide.html" style="color:#fda4af; text-decoration:underline; font-weight:600;">prep checklist</a> without scheduling a single call.
+                100%. Most clients prefer sharing their business summary, logo, PDFs, or sample websites directly via the <a href="booking.html" style="text-decoration:underline; font-weight:600;">booking page</a> or <a href="email-guide.html" style="text-decoration:underline; font-weight:600;">prep checklist</a> without scheduling a single call.
               </div>
             </details>
           </div>

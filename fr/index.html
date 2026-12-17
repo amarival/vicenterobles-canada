@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Conception Web sur mesure à Toronto, Ontario, Canada, avec sécurité et entretien. Ne payez rien avant que votre site soit créé. Exemples.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261216c">
+  <link rel="stylesheet" href="/styles.css?v=20261216d">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -137,7 +137,9 @@
     <!-- 1. Hero pleine largeur avec vue nocturne de Toronto et vidéo animée -->
     <section class="hero felt-surface">
       <div class="hero-bg-media" aria-hidden="true">
-        <img src="/assets/images/toronto-night-skyline.jpg" alt="" class="hero-skyline-img" width="1920" height="1280" decoding="async">
+        <video class="hero-bg-video" data-bg-video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-circuit-poster.jpg">
+          <source src="/assets/videos/hero-circuit.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero-skyline-scrim" aria-hidden="true"></div>
       <div class="felt-grain" aria-hidden="true"></div>
@@ -179,9 +181,7 @@
 
         <div class="hero-visual">
           <div class="hero-showcase-media">
-            <video data-bg-video autoplay muted loop playsinline preload="metadata" poster="/assets/images/designer-workspace.jpg" aria-label="Vidéo d’aperçu d’un environnement de programmation Web sur mesure">
-              <source src="/assets/videos/hero-loop.mp4" type="video/mp4">
-            </video>
+            <img src="/assets/images/toronto-night-skyline.jpg" alt="Horizon nocturne illuminé de Toronto et tour CN au bord du lac Ontario" width="1920" height="1280" decoding="async">
             <div class="hero-showcase-scrim" aria-hidden="true"></div>
             <div class="hero-showcase-pills">
               <span class="glass-pill">HTML5 / CSS3 / JS pur</span>
@@ -597,9 +597,8 @@
       </div>
     </section>
 
-    <!-- 6. Tarifs et FAQ rapide -->
-    <section id="pricing" class="section section-alt">
-      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+    <!-- 6. Tarifs et FAQ rapide (Surface blanche claire très contrastée) -->
+    <section id="pricing" class="section section-light">
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow">Tarifs transparents en CAD</span>
@@ -706,7 +705,7 @@
                 <span class="accordion-chevron" aria-hidden="true">▾</span>
               </summary>
               <div class="accordion-body">
-                Tout à fait. La majorité des clients envoient leur résumé, logo, PDF et exemples via la <a href="/fr/booking.html" style="color:#fda4af; text-decoration:underline; font-weight:600;">page de réservation</a> et notre <a href="/fr/email-guide.html" style="color:#fda4af; text-decoration:underline; font-weight:600;">liste de préparation</a> sans aucun appel requis.
+                Tout à fait. La majorité des clients envoient leur résumé, logo, PDF et exemples via la <a href="/fr/booking.html" style="text-decoration:underline; font-weight:600;">page de réservation</a> et notre <a href="/fr/email-guide.html" style="text-decoration:underline; font-weight:600;">liste de préparation</a> sans aucun appel requis.
               </div>
             </details>
           </div>
