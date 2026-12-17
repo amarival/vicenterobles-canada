@@ -672,29 +672,41 @@ code {
 
 /* Dark Rounded-Square Icon Badge sitting cleanly above card titles */
 .bento-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(251, 113, 133, 0.35);
-  color: #fda4af;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(225, 29, 72, 0.24);
+  border: 1px solid rgba(251, 113, 133, 0.58);
+  color: #fecdd3;
+  box-shadow: 0 6px 18px -6px rgba(225, 29, 72, 0.45);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
 }
 
 .bento-icon--cyan {
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.22);
+  border-color: rgba(56, 189, 248, 0.58);
+  color: #bae6fd;
+  box-shadow: 0 6px 18px -6px rgba(14, 165, 233, 0.45);
 }
 
 .bento-icon--amber {
-  border-color: rgba(251, 191, 36, 0.35);
-  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.58);
+  color: #fde68a;
+  box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.45);
+}
+
+.bento-icon--emerald {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.58);
+  color: #a7f3d0;
+  box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.45);
 }
 
 /* ==========================================================================
@@ -1021,6 +1033,82 @@ code {
   top: calc(var(--header-h) + 28px);
 }
 
+.included-right {
+  display: grid;
+  gap: 20px;
+}
+
+/* Bold Interactive Pill-Tab Bar */
+.feature-pill-shell {
+  position: relative;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  background:
+    radial-gradient(ellipse 85% 95% at 10% 0%, rgba(209, 21, 62, 0.28), transparent 60%),
+    radial-gradient(ellipse 80% 90% at 92% 100%, rgba(245, 158, 11, 0.20), transparent 60%),
+    rgba(11, 22, 44, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 40px -16px rgba(2, 6, 23, 0.8);
+  display: grid;
+  gap: 12px;
+}
+
+.feature-pill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.feature-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.feature-pill-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(255, 255, 255, 0.45);
+}
+
+.feature-pill-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.feature-pill-preview strong {
+  color: #ffffff;
+}
+
 .included-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1028,33 +1116,63 @@ code {
 }
 
 .included-card {
+  position: relative;
   padding: 26px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px -16px rgba(2, 6, 23, 0.85);
   transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
-}
-
-.included-card:hover {
-  transform: translateY(-4px);
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-lg);
 }
 
 .included-card h3 {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.3;
 }
 
 .included-card p {
-  font-size: 0.93rem;
-  color: var(--text-muted);
+  font-size: 0.94rem;
+  color: #e2e8f0;
   line-height: 1.62;
+}
+
+/* Accented Top-Edge Highlights & Hover / Pill-Spotlight Glows */
+.card-accent--rose:hover,
+.card-accent--rose.is-highlighted {
+  transform: translateY(-4px);
+  background: rgba(22, 28, 52, 0.92);
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow: inset 0 2px 0 rgba(251, 113, 133, 0.85), 0 24px 52px -16px rgba(225, 29, 72, 0.35);
+}
+
+.card-accent--cyan:hover,
+.card-accent--cyan.is-highlighted {
+  transform: translateY(-4px);
+  background: rgba(18, 30, 56, 0.92);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: inset 0 2px 0 rgba(56, 189, 248, 0.85), 0 24px 52px -16px rgba(14, 165, 233, 0.34);
+}
+
+.card-accent--amber:hover,
+.card-accent--amber.is-highlighted {
+  transform: translateY(-4px);
+  background: rgba(22, 30, 54, 0.92);
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow: inset 0 2px 0 rgba(251, 191, 36, 0.85), 0 24px 52px -16px rgba(245, 158, 11, 0.30);
+}
+
+.card-accent--emerald:hover,
+.card-accent--emerald.is-highlighted {
+  transform: translateY(-4px);
+  background: rgba(16, 32, 52, 0.92);
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow: inset 0 2px 0 rgba(52, 211, 153, 0.85), 0 24px 52px -16px rgba(16, 185, 129, 0.32);
 }
 
 /* ==========================================================================
@@ -1569,33 +1687,27 @@ code {
   gap: 12px;
   padding: 26px;
   border-radius: var(--radius-lg);
-  background: var(--bg-card);
+  background: rgba(15, 23, 42, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  box-shadow: var(--glass-shadow);
-  transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
-}
-
-.process-step:hover {
-  transform: translateY(-4px);
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px -16px rgba(2, 6, 23, 0.85);
+  transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .process-step h3,
 .process-step h4 {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 4px;
 }
 
 .process-step p {
-  font-size: 0.94rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.62;
 }
 
 /* ==========================================================================

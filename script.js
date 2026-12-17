@@ -158,6 +158,41 @@
     });
   }
 
+  // 2c. Included Capabilities Interactive Pill Bar
+  const featurePills = document.querySelectorAll('[data-feature-pill]');
+  const featureCards = document.querySelectorAll('[data-feature-card]');
+  const featurePreview = document.querySelector('[data-feature-preview]');
+  if (featurePills.length > 0 && featureCards.length > 0) {
+    const activateFeature = (pillBtn) => {
+      const targetKey = pillBtn.getAttribute('data-feature-pill');
+      const previewText = pillBtn.getAttribute('data-preview-text');
+      featurePills.forEach((btn) => {
+        const isMatch = btn === pillBtn;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', String(isMatch));
+        btn.setAttribute('aria-pressed', String(isMatch));
+      });
+      featureCards.forEach((card) => {
+        card.classList.toggle('is-highlighted', card.getAttribute('data-feature-card') === targetKey);
+      });
+      if (featurePreview && previewText) {
+        featurePreview.textContent = previewText;
+      }
+    };
+
+    featurePills.forEach((btn) => {
+      btn.addEventListener('click', () => activateFeature(btn));
+    });
+
+    featureCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.getAttribute('data-feature-card');
+        const matchingPill = document.querySelector(`[data-feature-pill="${key}"]`);
+        if (matchingPill) activateFeature(matchingPill);
+      });
+    });
+  }
+
   // 3. Scroll Reveal Animations & Reduced-Motion Background Video Control
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   function syncBackgroundVideos() {

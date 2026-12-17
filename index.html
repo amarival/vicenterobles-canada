@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Custom web design, security &amp; maintenance in Toronto, Ontario, Canada. Pay nothing until your website is built. Explore live demos.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261216e">
+  <link rel="stylesheet" href="styles.css?v=20261216f">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -219,7 +219,8 @@
 
     <!-- 2. Included in Every Website Build (Dark Frosted Bento Grid) -->
     <section id="services" class="section section-alt">
-      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
 
       <div class="container included-wrap">
         <div class="included-intro reveal">
@@ -234,54 +235,68 @@
           </div>
         </div>
 
-        <div class="included-grid">
-          <article class="included-card glass-panel reveal">
-            <span class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            </span>
-            <h3>Custom Hand-Coded HTML/CSS/JS</h3>
-            <p>Clean semantic markup written from scratch—zero bloated drag-and-drop themes or megabytes of unused scripts slowing down mobile visitors.</p>
-          </article>
+        <div class="included-right">
+          <div class="feature-pill-shell reveal" role="region" aria-label="Included capabilities selector">
+            <div class="feature-pill-bar" role="tablist" aria-label="Website build capabilities">
+              <button type="button" class="feature-pill-btn active" role="tab" aria-selected="true" aria-pressed="true" data-feature-pill="custom" data-preview-text="Hand-coded HTML/CSS/JS — zero bloated templates or heavy page builders.">Custom Code</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="trilingual" data-preview-text="Built natively for English, Canadian French, and Spanish visitors across Canada.">Trilingual (EN/FR/ES)</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="aoda" data-preview-text="Skip links, 44px+ touch targets, keyboard focus rings, and WCAG 2.1 AA contrast.">AODA Accessibility</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="security" data-preview-text="Cloudflare edge security headers (CSP, HSTS, X-Frame-Options) + anti-spam honeypots.">Cloudflare Security</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="seo" data-preview-text="Unique titles, Schema.org JSON-LD, XML sitemaps, and AI-ready /llms.txt files.">SEO &amp; /llms.txt</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="ownership" data-preview-text="You own 100% of your available domain, source code, and brand assets with zero lock-in.">100% Ownership</button>
+            </div>
+            <p class="feature-pill-preview" data-feature-preview aria-live="polite">Hand-coded HTML/CSS/JS — zero bloated templates or heavy page builders.</p>
+          </div>
 
-          <article class="included-card glass-panel reveal">
-            <span class="bento-icon bento-icon--cyan" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-            </span>
-            <h3>Trilingual Architecture (EN, FR &amp; ES)</h3>
-            <p>Built cleanly for English, Canadian French, and Spanish audiences with synchronized switchers, localized URLs, and proper hreflang SEO.</p>
-          </article>
+          <div class="included-grid">
+            <article class="included-card card-accent--rose is-highlighted glass-panel reveal" data-feature-card="custom">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              <h3>Custom Hand-Coded HTML/CSS/JS</h3>
+              <p>Clean semantic markup written from scratch—zero bloated drag-and-drop themes or megabytes of unused scripts slowing down mobile visitors.</p>
+            </article>
 
-          <article class="included-card glass-panel reveal">
-            <span class="bento-icon bento-icon--amber" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </span>
-            <h3>AODA &amp; WCAG 2.1 AA Compliance</h3>
-            <p>Engineered for Ontario accessibility expectations: skip-to-content navigation, semantic landmarks, 44px+ touch targets, and WCAG AA contrast.</p>
-          </article>
+            <article class="included-card card-accent--cyan glass-panel reveal" data-feature-card="trilingual">
+              <span class="bento-icon bento-icon--cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
+              <h3>Trilingual Architecture (EN, FR &amp; ES)</h3>
+              <p>Built cleanly for English, Canadian French, and Spanish audiences with synchronized switchers, localized URLs, and proper hreflang SEO.</p>
+            </article>
 
-          <article class="included-card glass-panel reveal">
-            <span class="bento-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </span>
-            <h3>Edge Security Headers &amp; Honeypots</h3>
-            <p>Strict Cloudflare HTTP headers (CSP, HSTS, X-Frame-Options) paired with non-autofill anti-spam honeypots and Cloudflare Turnstile verification.</p>
-          </article>
+            <article class="included-card card-accent--amber glass-panel reveal" data-feature-card="aoda">
+              <span class="bento-icon bento-icon--amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </span>
+              <h3>AODA &amp; WCAG 2.1 AA Compliance</h3>
+              <p>Engineered for Ontario accessibility expectations: skip-to-content navigation, semantic landmarks, 44px+ touch targets, and WCAG AA contrast.</p>
+            </article>
 
-          <article class="included-card glass-panel reveal">
-            <span class="bento-icon bento-icon--cyan" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </span>
-            <h3>Technical SEO, Sitemap &amp; /llms.txt</h3>
-            <p>Unique search-tuned titles, mobile meta descriptions, Schema.org JSON-LD, XML sitemaps, Google Search Console indexing, and AI discovery files.</p>
-          </article>
+            <article class="included-card card-accent--rose glass-panel reveal" data-feature-card="security">
+              <span class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </span>
+              <h3>Edge Security Headers &amp; Honeypots</h3>
+              <p>Strict Cloudflare HTTP headers (CSP, HSTS, X-Frame-Options) paired with non-autofill anti-spam honeypots and Cloudflare Turnstile verification.</p>
+            </article>
 
-          <article class="included-card glass-panel reveal">
-            <span class="bento-icon bento-icon--amber" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
-            </span>
-            <h3>Full Ownership of Domain &amp; Code</h3>
-            <p>Your available custom domain lives in your own registrar account, and upon completion you own 100% of your source code and brand assets.</p>
-          </article>
+            <article class="included-card card-accent--cyan glass-panel reveal" data-feature-card="seo">
+              <span class="bento-icon bento-icon--cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <h3>Technical SEO, Sitemap &amp; /llms.txt</h3>
+              <p>Unique search-tuned titles, mobile meta descriptions, Schema.org JSON-LD, XML sitemaps, Google Search Console indexing, and AI discovery files.</p>
+            </article>
+
+            <article class="included-card card-accent--emerald glass-panel reveal" data-feature-card="ownership">
+              <span class="bento-icon bento-icon--emerald" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+              </span>
+              <h3>Full Ownership of Domain &amp; Code</h3>
+              <p>Your available custom domain lives in your own registrar account, and upon completion you own 100% of your source code and brand assets.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -515,6 +530,8 @@
 
     <!-- 5. About & Solo Developer Process Section -->
     <section id="about" class="section">
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
       <div class="container about-container">
         <div class="about-grid">
           <!-- Bespoke Animated Dark-Glass Solo Developer Card -->
@@ -567,29 +584,29 @@
         </div>
 
         <div class="process-steps process-steps-2x2 reveal">
-          <div class="process-step">
+          <div class="process-step card-accent--rose">
             <span class="bento-icon" aria-hidden="true">01</span>
             <div>
               <h3>Email Your Website Requirements</h3>
               <p>Send your vision, PDFs, Word docs, images, and reference sites directly to <strong>vicente.roblesagguirre@gmail.com</strong> or via the booking page.</p>
             </div>
           </div>
-          <div class="process-step">
+          <div class="process-step card-accent--cyan">
             <span class="bento-icon bento-icon--cyan" aria-hidden="true">02</span>
             <div>
               <h3>Plan by Email — Or Request an Optional Call</h3>
               <p>Complete your entire website 100% through email with zero calls required. Prefer to talk? Request a call on <strong>Mon, Wed, Thu &amp; Fri (6:00 PM – 8:00 PM EST)</strong> — closed Tuesdays.</p>
             </div>
           </div>
-          <div class="process-step">
+          <div class="process-step card-accent--amber">
             <span class="bento-icon bento-icon--amber" aria-hidden="true">03</span>
             <div>
               <h3>SEO Setup &amp; Search Engine Visibility</h3>
               <p>I handle your technical SEO—clean metadata, XML sitemaps, structured Schema.org data, <code>/llms.txt</code>, and Google Search Console indexing—so customers actually find you.</p>
             </div>
           </div>
-          <div class="process-step">
-            <span class="bento-icon" aria-hidden="true">04</span>
+          <div class="process-step card-accent--emerald">
+            <span class="bento-icon bento-icon--emerald" aria-hidden="true">04</span>
             <div>
               <h3>Client Handoff, Launch &amp; 100% Ownership</h3>
               <p>Upon final payment, you receive <strong>100% ownership</strong> of all website source code, assets, and domain/hosting accounts—plus a clean handoff guide. Ongoing care is optional.</p>
@@ -808,6 +825,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261216c"></script>
+  <script src="script.js?v=20261216f"></script>
 </body>
 </html>
