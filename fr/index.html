@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Conception Web sur mesure en Ontario et au Canada, avec sécurité et entretien. Ne payez rien avant que votre site soit créé. Exemples.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261216i">
+  <link rel="stylesheet" href="/styles.css?v=20261216j">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -334,41 +334,61 @@
             <div class="security-tab-panel active" role="tabpanel" data-sec-panel="headers">
               <h3>En-têtes HTTP Cloudflare appliqués par le navigateur</h3>
               <p>Chaque réponse envoyée depuis le réseau Cloudflare inclut des règles strictes contre le détournement de clic, le reniflage MIME et les scripts non autorisés.</p>
+              <details class="mobile-collapse" data-desktop-open open>
+                <summary class="mobile-collapse-trigger">Garanties techniques (3) <span class="mobile-collapse-chevron" aria-hidden="true">▾</span></summary>
+                <div class="mobile-collapse-body">
               <ul class="security-bullets">
                 <li>Politique <code>Content-Security-Policy</code> avec <code>object-src 'none'</code> bloquant tout script ou objet externe</li>
                 <li><code>Strict-Transport-Security</code> imposant le chiffrement HTTPS intégral</li>
                 <li><code>X-Frame-Options: DENY</code> et isolation <code>Cross-Origin-Opener-Policy</code></li>
               </ul>
+                </div>
+              </details>
             </div>
 
             <div class="security-tab-panel" role="tabpanel" data-sec-panel="plugins">
               <h3>Aucune extension vulnérable, base de données ou console admin</h3>
               <p>Les sites WordPress se font pirater lorsqu’une seule extension tarde à être mise à jour. Un site statique codé à la main n’offre aucune console à forcer.</p>
+              <details class="mobile-collapse" data-desktop-open open>
+                <summary class="mobile-collapse-trigger">Garanties techniques (3) <span class="mobile-collapse-chevron" aria-hidden="true">▾</span></summary>
+                <div class="mobile-collapse-body">
               <ul class="security-bullets">
                 <li>Zéro risque d’injection SQL ou d’attaque sur `/wp-admin`</li>
                 <li>Distribution CDN instantanée sans requêtes lentes en base de données</li>
                 <li>Polices <code>.woff2</code> et vidéos MP4 locales sans pistage externe</li>
               </ul>
+                </div>
+              </details>
             </div>
 
             <div class="security-tab-panel" role="tabpanel" data-sec-panel="spam">
               <h3>Pièges antipourriel + Cloudflare Turnstile</h3>
               <p>Bloquez les robots de pourriel sans imposer de casse-tête d’images agaçants à vos véritables clients canadiens.</p>
+              <details class="mobile-collapse" data-desktop-open open>
+                <summary class="mobile-collapse-trigger">Garanties techniques (3) <span class="mobile-collapse-chevron" aria-hidden="true">▾</span></summary>
+                <div class="mobile-collapse-body">
               <ul class="security-bullets">
                 <li>Champs pots de miel cachés et contrôle de délai minimum bloquant les scripts automatisés</li>
                 <li>Vérification Cloudflare Turnstile fluide avec repli automatique fiable</li>
                 <li>Validation sécurisée des types et tailles de fichiers joints (max 10 Mo)</li>
               </ul>
+                </div>
+              </details>
             </div>
 
             <div class="security-tab-panel" role="tabpanel" data-sec-panel="dns">
               <h3>Contrôle du registraire et conformité LPRPDE (PIPEDA)</h3>
               <p>Votre nom de domaine, vos certificats SSL, l’authentification courriel et les données respectent les normes canadiennes dès le lancement.</p>
+              <details class="mobile-collapse" data-desktop-open open>
+                <summary class="mobile-collapse-trigger">Garanties techniques (3) <span class="mobile-collapse-chevron" aria-hidden="true">▾</span></summary>
+                <div class="mobile-collapse-body">
               <ul class="security-bullets">
                 <li>Fichier <code>/.well-known/security.txt</code> (RFC 9116), DNSSEC et <code>SPF</code>/<code>DMARC</code></li>
                 <li>Aucun traceur publicitaire intrusif ni bannière de témoins superflue</li>
                 <li>Politique de confidentialité conforme LPRPDE et LCAP incluse</li>
               </ul>
+                </div>
+              </details>
             </div>
 
             <div class="cta-row" style="margin-top:24px;">
@@ -404,6 +424,9 @@
                 </div>
               </div>
 
+              <details class="mobile-collapse" data-desktop-open open>
+                <summary class="mobile-collapse-trigger">Voir les en-têtes HTTP en direct <span class="mobile-collapse-chevron" aria-hidden="true">▾</span></summary>
+                <div class="mobile-collapse-body">
               <div class="security-header-preview" aria-label="En-têtes HTTP Cloudflare actifs">
                 <div><span class="hdr-key">X-Frame-Options:</span> <span class="hdr-val">DENY</span></div>
                 <div><span class="hdr-key">X-Content-Type-Options:</span> <span class="hdr-val">nosniff</span></div>
@@ -411,6 +434,8 @@
                 <div><span class="hdr-key">Content-Security-Policy:</span> <span class="hdr-val">default-src 'self'; media-src 'self'; object-src 'none'</span></div>
                 <div><span class="hdr-key">Referrer-Policy:</span> <span class="hdr-val">strict-origin-when-cross-origin</span></div>
               </div>
+                </div>
+              </details>
 
               <details class="glass-accordion">
                 <summary>
@@ -857,6 +882,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261216g"></script>
+  <script src="/script.js?v=20261216h"></script>
 </body>
 </html>

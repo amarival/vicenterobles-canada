@@ -259,6 +259,22 @@
     });
   }
 
+  // 2d. Mobile-Only Secondary Detail Accordions (< 768px collapsed; >= 768px always open)
+  const mobileCollapseEls = document.querySelectorAll('details[data-desktop-open]');
+  if (mobileCollapseEls.length > 0) {
+    const mobileMq = window.matchMedia('(max-width: 767px)');
+    const syncMobileCollapse = () => {
+      const isMobile = mobileMq.matches;
+      mobileCollapseEls.forEach((detailsEl) => {
+        detailsEl.open = !isMobile;
+      });
+    };
+    syncMobileCollapse();
+    if (typeof mobileMq.addEventListener === 'function') {
+      mobileMq.addEventListener('change', syncMobileCollapse);
+    }
+  }
+
   // 3. Scroll Reveal Animations & Reduced-Motion Background Video Control
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   function syncBackgroundVideos() {
