@@ -761,7 +761,7 @@ section.felt-surface:not(.hero):not(.booking-hero) {
 }
 
 /* ==========================================================================
-   Full-Bleed Split Hero Section with Toronto Skyline & Motion Video
+   Full-Bleed Split Hero Section with Abstract Motion Video
    ========================================================================== */
 .hero {
   position: relative;
@@ -777,7 +777,7 @@ section.felt-surface:not(.hero):not(.booking-hero) {
   z-index: 0;
 }
 
-.hero-skyline-img,
+.hero-backdrop-img,
 .hero-bg-video {
   width: 100%;
   height: 100%;
@@ -788,12 +788,12 @@ section.felt-surface:not(.hero):not(.booking-hero) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-skyline-img {
+  .hero-backdrop-img {
     animation: slowZoom 26s ease-in-out infinite alternate;
   }
 }
 
-.hero-skyline-scrim {
+.hero-backdrop-scrim {
   position: absolute;
   inset: 0;
   background:
@@ -3435,9 +3435,19 @@ section.felt-surface:not(.hero):not(.booking-hero) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .hero-skyline-img {
+  .hero-backdrop-img {
     animation: none !important;
     transform: none !important;
+  }
+  .hero .hero-bg-media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('assets/images/hero-ambient-poster.jpg') center/cover no-repeat;
+    opacity: 0.46;
+  }
+  .hero-bg-video {
+    display: none;
   }
   .reveal {
     opacity: 1;

@@ -1,8 +1,8 @@
 # yourwebpage.online
 
-> Custom handcrafted websites built from scratch in Toronto, Ontario for businesses across Canada—with $0 upfront (pay nothing until your website is built and you are satisfied), 100% client ownership of code and domains, AODA/WCAG accessibility, Cloudflare edge security, and technical SEO/AIO.
+> Custom handcrafted websites built from scratch in Ontario for businesses across Canada—with $0 upfront (pay nothing until your website is built and you are satisfied), 100% client ownership of code and domains, AODA/WCAG accessibility, Cloudflare edge security, and technical SEO/AIO.
 
-- Location: Toronto, Ontario, Canada (serving clients across Canada)
+- Location: Ontario, Canada (serving clients across Canada)
 - Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es/`)
 - Direct Email: `vicente.roblesagguirre@gmail.com`
 - Optional Consultation Calls: +1-647-855-6007 (Mon, Wed, Thu & Fri, 6:00 PM – 8:00 PM EST; closed on Tuesdays)

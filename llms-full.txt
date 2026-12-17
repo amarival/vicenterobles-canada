@@ -1,10 +1,10 @@
 # yourwebpage.online — Full Knowledge Base (`llms-full.txt`)
 
 Canonical Base URL: `https://yourwebpage.online`
-Studio: yourwebpage.online (Toronto, Ontario, Canada)
+Studio: yourwebpage.online (Ontario, Canada)
 Email: `vicente.roblesagguirre@gmail.com`
 Phone (Optional Scheduled Calls): `+1-647-855-6007` (Mon, Wed, Thu & Fri, 6:00 PM – 8:00 PM EST; closed Tuesdays and weekends)
-Service Area: Toronto, Ontario and businesses across Canada
+Service Area: Ontario and businesses across Canada
 Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es/`)
 
 ---
@@ -64,7 +64,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
   We check live domain availability together and pick a clean, memorable option that fits your business—whether `.com`, `.ca` (subject to CIRA Canadian Presence Requirements), `.online`, `.org`, or a clean variation.
 - **Why is hand-coded HTML, CSS, and JavaScript better than WordPress or drag-and-drop templates?**
   It eliminates megabytes of unused builder scripts, loads faster on mobile connections, avoids constant plugin patching, and gives complete visual and technical control.
-- **What does AODA and WCAG accessibility compliance mean for my Toronto business?**
+- **What does AODA and WCAG accessibility compliance mean for my Ontario business?**
   Sites are engineered with semantic landmarks, keyboard navigation, skip links, accessible form labels, and readable contrast ratios aligned with Ontario's AODA and WCAG guidelines.
 - **How do you keep my contact forms and website secure without plugins?**
   Static edge hosting removes database/login attack surfaces; forms use non-autofill honeypot traps and Cloudflare Turnstile, paired with edge HSTS, CSP, and clickjacking headers.
