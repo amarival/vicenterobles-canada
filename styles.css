@@ -84,9 +84,9 @@
 }
 
 :root {
-  --bg: #060b16;
-  --bg-alt: #091326;
-  --bg-dark: #050914;
+  --bg: #020617;
+  --bg-alt: #020617;
+  --bg-dark: #020617;
   --bg-felt: #0b162c;
   --bg-card: rgba(15, 23, 42, 0.72);
   --bg-card-hover: rgba(20, 31, 56, 0.86);
@@ -541,12 +541,14 @@ code {
   position: relative;
   padding: clamp(64px, 6.5vw, 98px) 0;
   background:
-    radial-gradient(ellipse 68% 58% at 94% 10%, rgba(29, 78, 216, 0.38), transparent 60%),
-    radial-gradient(ellipse 72% 55% at 10% 88%, rgba(14, 165, 233, 0.11), transparent 58%),
-    radial-gradient(ellipse 52% 42% at 50% 0%, rgba(209, 21, 62, 0.08), transparent 55%),
-    linear-gradient(155deg, #020617 0%, #07122b 52%, #0b1f4d 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  overflow: hidden;
+    linear-gradient(180deg, #020617 0%, rgba(2, 6, 23, 0.56) 7%, rgba(2, 6, 23, 0) 20%, rgba(2, 6, 23, 0) 80%, rgba(2, 6, 23, 0.56) 93%, #020617 100%),
+    radial-gradient(ellipse 68% 58% at 94% 24%, rgba(29, 78, 216, 0.36), transparent 60%),
+    radial-gradient(ellipse 72% 55% at 10% 78%, rgba(14, 165, 233, 0.11), transparent 58%),
+    radial-gradient(ellipse 52% 42% at 50% 45%, rgba(209, 21, 62, 0.08), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #07122b 32%, #0a1b42 52%, #07122b 76%, #020617 100%);
+  border-top: none;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .section:not(.section-light)::before {
@@ -556,28 +558,77 @@ code {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 0L32 16L16 32L0 16Z' fill='none' stroke='%23ffffff' stroke-opacity='0.32' stroke-width='0.6'/%3E%3Ccircle cx='16' cy='16' r='1' fill='%2393c5fd' fill-opacity='0.5'/%3E%3Ccircle cx='0' cy='0' r='0.8' fill='%23ffffff' fill-opacity='0.35'/%3E%3C/svg%3E");
   background-size: 32px 32px;
   opacity: 0.095;
-  mask-image: radial-gradient(ellipse 92% 85% at 50% 45%, black 35%, transparent 96%);
-  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 45%, black 35%, transparent 96%);
+  mask-image: radial-gradient(ellipse 90% 44% at 50% 50%, black 28%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 44% at 50% 50%, black 28%, transparent 96%);
   pointer-events: none;
   z-index: 0;
 }
 
+/* Sleek centered 1px gradient hairline separating adjacent dark sections & footer */
+.section:not(.section-light) + .section:not(.section-light)::after,
+.booking-hero + .section:not(.section-light)::after,
+main + .site-footer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(86%, 1240px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.32), rgba(244, 63, 94, 0.25), transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+#about {
+  overflow: hidden;
+  padding-bottom: clamp(84px, 7.5vw, 120px);
+}
+
+#about .ambient-orb--cyan {
+  bottom: 64px;
+  width: 340px;
+  height: 340px;
+  filter: blur(72px);
+  opacity: 0.24;
+}
+
 .section-alt {
   background:
-    radial-gradient(ellipse 68% 56% at 6% 14%, rgba(29, 78, 216, 0.38), transparent 60%),
-    radial-gradient(ellipse 64% 52% at 90% 85%, rgba(209, 21, 62, 0.12), transparent 58%),
-    linear-gradient(160deg, #020617 0%, #09183a 50%, #0b1f4d 100%);
+    linear-gradient(180deg, #020617 0%, rgba(2, 6, 23, 0.56) 7%, rgba(2, 6, 23, 0) 20%, rgba(2, 6, 23, 0) 80%, rgba(2, 6, 23, 0.56) 93%, #020617 100%),
+    radial-gradient(ellipse 68% 56% at 6% 24%, rgba(29, 78, 216, 0.36), transparent 60%),
+    radial-gradient(ellipse 64% 52% at 90% 78%, rgba(209, 21, 62, 0.12), transparent 58%),
+    linear-gradient(180deg, #020617 0%, #09183a 34%, #0b1f4d 52%, #081533 76%, #020617 100%);
 }
 
 .felt-surface {
   position: relative;
   background:
-    radial-gradient(ellipse 70% 58% at 92% 12%, rgba(29, 78, 216, 0.38), transparent 58%),
-    radial-gradient(ellipse 72% 55% at 12% 14%, rgba(14, 165, 233, 0.14), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 84% 88%, rgba(209, 21, 62, 0.16), transparent 55%),
-    linear-gradient(155deg, #020617 0%, #081533 48%, #0b1f4d 100%);
+    radial-gradient(ellipse 70% 58% at 92% 18%, rgba(29, 78, 216, 0.38), transparent 58%),
+    radial-gradient(ellipse 72% 55% at 12% 20%, rgba(14, 165, 233, 0.14), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 84% 82%, rgba(209, 21, 62, 0.16), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #081533 34%, #0b1f4d 58%, #07122b 84%, #020617 100%);
   color: var(--text-light);
   overflow: hidden;
+}
+
+section.felt-surface:not(.hero):not(.booking-hero) {
+  background:
+    linear-gradient(180deg, #020617 0%, rgba(2, 6, 23, 0.56) 7%, rgba(2, 6, 23, 0) 20%, rgba(2, 6, 23, 0) 80%, rgba(2, 6, 23, 0.56) 93%, #020617 100%),
+    radial-gradient(ellipse 70% 58% at 92% 22%, rgba(29, 78, 216, 0.36), transparent 58%),
+    radial-gradient(ellipse 72% 55% at 12% 26%, rgba(14, 165, 233, 0.13), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 84% 78%, rgba(209, 21, 62, 0.15), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #081533 34%, #0b1f4d 54%, #07122b 78%, #020617 100%);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.booking-hero.felt-surface {
+  background:
+    linear-gradient(180deg, rgba(2, 6, 23, 0) 64%, rgba(2, 6, 23, 0.72) 88%, #020617 100%),
+    radial-gradient(ellipse 70% 58% at 92% 18%, rgba(29, 78, 216, 0.36), transparent 58%),
+    radial-gradient(ellipse 72% 55% at 12% 22%, rgba(14, 165, 233, 0.14), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #081533 45%, #0b1f4d 72%, #020617 100%);
 }
 
 .felt-grain {
@@ -587,8 +638,8 @@ code {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 0L28 14L14 28L0 14Z' fill='none' stroke='%23ffffff' stroke-opacity='0.34' stroke-width='0.55'/%3E%3Ccircle cx='14' cy='14' r='0.95' fill='%2393c5fd' fill-opacity='0.55'/%3E%3C/svg%3E");
   background-size: 28px 28px;
   opacity: 0.10;
-  mask-image: radial-gradient(ellipse 90% 82% at 50% 45%, black 38%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 45%, black 38%, transparent 95%);
+  mask-image: radial-gradient(ellipse 88% 44% at 50% 48%, black 30%, transparent 96%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 44% at 50% 48%, black 30%, transparent 96%);
   pointer-events: none;
   z-index: 1;
 }
@@ -609,18 +660,18 @@ code {
 }
 
 .ambient-orb--rose {
-  width: 460px;
-  height: 460px;
+  width: 440px;
+  height: 440px;
   background: #e11d48;
-  top: -120px;
+  top: 24px;
   right: -90px;
 }
 
 .ambient-orb--cyan {
-  width: 420px;
-  height: 420px;
+  width: 400px;
+  height: 400px;
   background: #0284c7;
-  bottom: -140px;
+  bottom: 24px;
   left: -80px;
   animation-delay: -5s;
 }
@@ -745,12 +796,14 @@ code {
 .hero-skyline-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    118deg,
-    rgba(6, 11, 22, 0.94) 0%,
-    rgba(8, 16, 36, 0.80) 48%,
-    rgba(6, 11, 22, 0.88) 100%
-  );
+  background:
+    linear-gradient(180deg, rgba(2, 6, 23, 0) 56%, rgba(2, 6, 23, 0.78) 86%, #020617 100%),
+    linear-gradient(
+      118deg,
+      rgba(2, 6, 23, 0.94) 0%,
+      rgba(8, 16, 36, 0.80) 48%,
+      rgba(2, 6, 23, 0.88) 100%
+    );
   z-index: 0;
 }
 
@@ -1844,12 +1897,38 @@ code {
   backdrop-filter: blur(10px);
 }
 
-/* Crisp White Surface Override (Pricing Section) */
+/* Crisp White Surface Override (Pricing Section) with Zero-Gap SVG Arcs */
 .section.section-light {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 18%, #f8fafc 82%, #ffffff 100%);
   color: #0f172a;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  border-top: none;
+  border-bottom: none;
+  padding: clamp(92px, 8.5vw, 136px) 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.pricing-arc {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: clamp(34px, 4.4vw, 68px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pricing-arc--top {
+  top: -2px;
+}
+
+.pricing-arc--bottom {
+  bottom: -2px;
+}
+
+.pricing-arc svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .section-light .section-eyebrow {
@@ -2970,7 +3049,15 @@ code {
    ========================================================================== */
 .site-footer {
   padding: 68px 0 34px;
-  border-top: 1px solid var(--border-dark);
+  border-top: none;
+}
+
+.site-footer.felt-surface {
+  background:
+    linear-gradient(180deg, #020617 0%, rgba(2, 6, 23, 0.56) 14%, rgba(2, 6, 23, 0) 34%),
+    radial-gradient(ellipse 70% 58% at 92% 24%, rgba(29, 78, 216, 0.34), transparent 58%),
+    radial-gradient(ellipse 68% 55% at 12% 32%, rgba(14, 165, 233, 0.12), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #081533 38%, #0b1f4d 80%, #061129 100%);
 }
 
 .site-footer .container {
