@@ -16,6 +16,12 @@
   <meta property="og:url" content="https://yourwebpage.online/security.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="yourwebpage.online">
+  <meta property="og:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Security &amp; Edge Architecture | yourwebpage.online">
+  <meta name="twitter:description" content="See how static builds, Cloudflare CSP headers, honeypot spam protection, and PIPEDA privacy keep Toronto sites safe. Read FAQ.">
+  <meta name="twitter:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -162,6 +168,8 @@
 
   <main id="main-content" tabindex="-1">
     <section class="booking-hero felt-surface">
+      <div class="hero-bg-media" aria-hidden="true"><img src="assets/images/toronto-night-skyline.jpg" alt="" class="hero-skyline-img" width="1920" height="1280" decoding="async"></div>
+      <div class="hero-skyline-scrim" aria-hidden="true"></div>
       <div class="felt-grain" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
@@ -202,14 +210,17 @@
 
           <div class="hiw-card-grid">
             <div class="hiw-info-card">
+              <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
               <h3>No `/wp-admin` Brute-Force Target</h3>
               <p>There is no public backend login form or server-side dashboard for automated credential-stuffing bots to hammer every night.</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--cyan" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
               <h3>Zero Third-Party Plugin Drift</h3>
               <p>Every layout animation, filter, menu tab, and drag-and-drop uploader runs on lean, audited first-party code—never 25 mystery plugins.</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
               <h3>Self-Hosted Local Fonts &amp; Assets</h3>
               <p>Typography (<code>.woff2</code>) and imagery load directly from your own domain without external CDN script dependencies or Google Font tracking pings.</p>
             </div>
@@ -227,18 +238,22 @@
 
           <div class="hiw-card-grid hiw-card-grid-2">
             <div class="hiw-info-card">
+              <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
               <h3>Content-Security-Policy (CSP)</h3>
-              <p>Restricts script execution strictly to trusted origins (<code>default-src 'self'; script-src 'self' https://challenges.cloudflare.com</code>), shutting down unauthorized cross-site script injection (XSS).</p>
+              <p>Restricts script execution strictly to trusted origins (<code>default-src 'self'; script-src 'self' https://challenges.cloudflare.com; media-src 'self'; object-src 'none'</code>), shutting down unauthorized cross-site script injection (XSS).</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--cyan" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
               <h3>X-Frame-Options: DENY &amp; frame-ancestors 'none'</h3>
               <p>Prevents scammers from silently embedding your business website inside hidden overlays to trick visitors into clicking spoofed buttons (clickjacking).</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
               <h3>Strict-Transport-Security (HSTS)</h3>
               <p>Tells modern browsers to always communicate over encrypted HTTPS with your SSL certificate for 12 months (<code>max-age=31536000; includeSubDomains; preload</code>).</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
               <h3>nosniff, Referrer &amp; Permissions Policy</h3>
               <p><code>X-Content-Type-Options: nosniff</code> stops MIME-type spoofing, while <code>Permissions-Policy</code> blocks unused browser APIs like <code>camera=()</code>, <code>microphone=()</code>, and <code>geolocation=()</code>.</p>
             </div>
@@ -263,14 +278,17 @@
 
         <div class="hiw-card-grid">
           <article class="hiw-info-card">
+            <span class="bento-icon bento-icon--cyan" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
             <h3>Non-Autofill Honeypot Traps</h3>
             <p>Hidden honeypot fields use off-screen positioning and explicit <code>tabindex="-1"</code> / non-autofill attributes so screen readers and browser password managers ignore them while automated spambots walk straight into the trap.</p>
           </article>
           <article class="hiw-info-card">
+            <span class="bento-icon bento-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
             <h3>Cloudflare Turnstile + Graceful Fallback</h3>
             <p>Turnstile verifies real visitors invisibly or with a quick check without frustrating visual puzzles—and if a strict corporate firewall blocks external Turnstile scripts, the form degrades cleanly using local validation and honeypots.</p>
           </article>
           <article class="hiw-info-card" id="dns-ssl">
+            <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
             <h3>DNSSEC, 2FA &amp; Email Authentication</h3>
             <p>At launch, we guide your registrar two-factor authentication (2FA) setup and configure clean DNS, free SSL certificates, and business email records (<code>MX</code>, <code>SPF</code>, <code>DMARC</code>) so your inbox stays trusted.</p>
           </article>
@@ -325,7 +343,7 @@
               <span class="accordion-chevron" aria-hidden="true">▾</span>
             </summary>
             <div class="accordion-body">
-              Yes. Sites ship without invasive advertising pixels or tracking bloat, load self-hosted fonts locally from your own domain, and include a clear <a href="privacy.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">PIPEDA and CASL Privacy Policy</a> tailored to your business.
+              Yes. Sites ship without invasive advertising pixels or tracking bloat, load self-hosted fonts locally from your own domain, and include a clear <a href="privacy.html" style="color:#fda4af; font-weight:600; text-decoration:underline;">PIPEDA and CASL Privacy Policy</a> tailored to your business.
             </div>
           </details>
         </div>

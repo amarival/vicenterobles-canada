@@ -158,7 +158,24 @@
     });
   }
 
-  // 3. Scroll Reveal Animations
+  // 3. Scroll Reveal Animations & Reduced-Motion Background Video Control
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncBackgroundVideos() {
+    const isReduced = reducedMotionQuery.matches;
+    document.querySelectorAll('video[data-bg-video]').forEach((video) => {
+      if (isReduced) {
+        video.pause();
+        video.removeAttribute('autoplay');
+      } else if (video.paused) {
+        video.play().catch(() => {});
+      }
+    });
+  }
+  syncBackgroundVideos();
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', syncBackgroundVideos);
+  }
+
   const revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length > 0 && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -170,7 +187,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
@@ -229,7 +246,8 @@
     });
   });
 
-  // Honeypot helpers (without persistent 24h localStorage lockout)
+  // Honeypot & Bot Timing Guard (without persistent 24h localStorage lockout)
+  const PAGE_LOAD_MS = Date.now();
   try {
     localStorage.removeItem('vr_spam_block_until');
   } catch {
@@ -237,10 +255,12 @@
   }
 
   function isHoneypotFilled(selectors) {
-    return selectors.some((sel) => {
+    const hpTripped = selectors.some((sel) => {
       const el = document.querySelector(sel);
       return Boolean(el && el.value.trim() !== '');
     });
+    const tooFast = (Date.now() - PAGE_LOAD_MS) < 1200;
+    return hpTripped || tooFast;
   }
 
   // 5. Box 1: Email Inquiry Form Handler (with resilient Cloudflare Turnstile check)

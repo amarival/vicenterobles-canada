@@ -12,34 +12,54 @@
   <link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/">
   <link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/">
   <link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/">
+  <meta property="og:site_name" content="yourwebpage.online">
   <meta property="og:title" content="Custom Web Design Toronto &amp; Canada | yourwebpage.online">
   <meta property="og:description" content="Custom web design, security &amp; maintenance in Toronto, Ontario, Canada. Pay nothing until your website is built. Explore live demos.">
   <meta property="og:url" content="https://yourwebpage.online/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Custom Web Design Toronto &amp; Canada | yourwebpage.online">
+  <meta name="twitter:description" content="Custom web design, security &amp; maintenance in Toronto, Ontario, Canada. Pay nothing until your website is built. Explore live demos.">
+  <meta name="twitter:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "yourwebpage.online",
-    "url": "https://yourwebpage.online/",
-    "description": "Custom web design, security updates, and maintenance in Toronto, Ontario and across Canada. Pay nothing until your website is built.",
-    "areaServed": {
-      "@type": "Country",
-      "name": "Canada"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Toronto",
-      "addressRegion": "ON",
-      "addressCountry": "CA"
-    },
-    "email": "vicente.roblesagguirre@gmail.com",
-    "telephone": "+1-647-855-6007",
-    "priceRange": "$2,000 - $2,500 CAD",
-    "openingHours": "Mo,We,Th,Fr 18:00-20:00"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://yourwebpage.online/#website",
+        "url": "https://yourwebpage.online/",
+        "name": "yourwebpage.online",
+        "inLanguage": ["en-CA", "fr-CA", "es-ES"]
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://yourwebpage.online/#business",
+        "name": "yourwebpage.online",
+        "url": "https://yourwebpage.online/",
+        "image": "https://yourwebpage.online/assets/images/toronto-night-skyline.jpg",
+        "description": "Solo Toronto web developer crafting custom HTML/CSS/JS websites, edge security hardening, AODA accessibility, and maintenance across Canada. Pay nothing until your website is built.",
+        "knowsLanguage": ["en", "fr", "es"],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Canada"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Toronto",
+          "addressRegion": "ON",
+          "addressCountry": "CA"
+        },
+        "email": "vicente.roblesagguirre@gmail.com",
+        "telephone": "+1-647-855-6007",
+        "priceRange": "$2,000 - $2,500 CAD",
+        "openingHours": "Mo,We,Th,Fr 18:00-20:00"
+      }
+    ]
   }
   </script>
 </head>
@@ -115,8 +135,12 @@
   </div>
 
   <main id="main-content" tabindex="-1">
-    <!-- 1. Full-Width Split Hero (Above the Fold) -->
+    <!-- 1. Full-Width Split Hero with Toronto Night Skyline & Looping Motion Video -->
     <section class="hero felt-surface">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="assets/images/toronto-night-skyline.jpg" alt="" class="hero-skyline-img" width="1920" height="1280" decoding="async">
+      </div>
+      <div class="hero-skyline-scrim" aria-hidden="true"></div>
       <div class="felt-grain" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
@@ -125,13 +149,13 @@
         <div class="hero-content">
           <div class="hero-badge">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            Toronto, Ontario • Serving Canadian Businesses
+            Toronto, Ontario • Solo Web Developer Serving Canada
           </div>
           <h1>
             Custom Websites That <span class="serif-italic">Win You Clients</span><br>Pay $0 Until It’s Built
           </h1>
           <p class="hero-subtitle">
-            Engineered from scratch in Toronto for businesses across Canada that want instant mobile speed, AODA accessibility, hardened Cloudflare edge security, Google SEO, and 100% ownership of their code and custom domain.
+            Handcrafted from scratch in Toronto for businesses across Canada—delivering sub-second mobile speed, AODA accessibility, hardened Cloudflare edge security, Google SEO, and 100% ownership of your code and available custom domain.
           </p>
           <div class="hero-ctas">
             <a href="booking.html" class="btn btn-primary btn-lg">Start a Project ($0 Upfront)</a>
@@ -156,7 +180,9 @@
 
         <div class="hero-visual">
           <div class="hero-showcase-media">
-            <img src="assets/images/designer-workspace.jpg" alt="Custom hand-coded web engineering workspace for Toronto and Canadian businesses" width="1400" height="927" decoding="async">
+            <video data-bg-video autoplay muted loop playsinline preload="metadata" poster="assets/images/designer-workspace.jpg" aria-label="Looping showcase of custom front-end code compilation">
+              <source src="assets/videos/hero-loop.mp4" type="video/mp4">
+            </video>
             <div class="hero-showcase-scrim" aria-hidden="true"></div>
             <div class="hero-showcase-pills">
               <span class="glass-pill">Custom HTML5 / CSS3 / JS</span>
@@ -166,7 +192,7 @@
             <div class="hero-showcase-caption">
               <div>
                 <strong>Zero Bloated Templates or Slow Plugins</strong>
-                <span>Built specifically around your brand, services &amp; local customers</span>
+                <span>Coded cleanly line by line for your brand and local customers</span>
               </div>
               <a href="#portfolio" class="glass-pill">4 Live Demos ↓</a>
             </div>
@@ -177,7 +203,7 @@
               <h2>Quick-Start Project Brief</h2>
               <span class="hero-quickstart-badge">$0 Risk Guarantee</span>
             </div>
-            <p>Handle your entire build smoothly by email—upload PDFs, Word docs, or inspiration links—or request an optional evening call (Mon, Wed–Fri, 6–8 PM EST).</p>
+            <p>Handle your entire build directly with me by email—upload PDFs, Word docs, or inspiration links—or request an optional evening call (Mon, Wed–Fri, 6–8 PM EST).</p>
             <div class="email-copy-row">
               <code>vicente.roblesagguirre@gmail.com</code>
               <button type="button" class="copy-btn" data-copy-email>Copy Email</button>
@@ -191,9 +217,8 @@
       </div>
     </section>
 
-    <!-- 2. Included in Every Website Build (Dark Felt-Blue Glass Grid) -->
-    <section id="services" class="section felt-surface">
-      <div class="felt-grain" aria-hidden="true"></div>
+    <!-- 2. Included in Every Website Build (Dark Frosted Bento Grid) -->
+    <section id="services" class="section section-alt">
       <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
 
       <div class="container included-wrap">
@@ -201,7 +226,7 @@
           <span class="section-eyebrow">What Every Build Delivers</span>
           <h2 class="section-title">Included in Every Website Build</h2>
           <p class="section-desc" style="margin-bottom:28px;">
-            You don’t get a recycled page builder with surprise add-on invoices. Every single website includes clean architecture, legal compliance, security hardening, and full search/AI readiness out of the box.
+            You never get a recycled page builder with surprise add-on invoices. Every single website ships with clean code, Ontario accessibility, edge security hardening, and technical SEO readiness out of the box.
           </p>
           <div class="cta-row">
             <a href="booking.html" class="btn btn-primary btn-lg">Start Your Build ($0 Upfront)</a>
@@ -211,48 +236,48 @@
 
         <div class="included-grid">
           <article class="included-card glass-panel reveal">
-            <span class="included-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
             </span>
             <h3>Custom Hand-Coded HTML/CSS/JS</h3>
-            <p>Clean semantic code built from scratch—zero bloated drag-and-drop themes or megabytes of unused scripts slowing down mobile visitors.</p>
+            <p>Clean semantic markup written from scratch—zero bloated drag-and-drop themes or megabytes of unused scripts slowing down mobile visitors.</p>
           </article>
 
           <article class="included-card glass-panel reveal">
-            <span class="included-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="bento-icon bento-icon--cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
             </span>
             <h3>Trilingual Architecture (EN, FR &amp; ES)</h3>
             <p>Built cleanly for English, Canadian French, and Spanish audiences with synchronized switchers, localized URLs, and proper hreflang SEO.</p>
           </article>
 
           <article class="included-card glass-panel reveal">
-            <span class="included-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="bento-icon bento-icon--amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             </span>
             <h3>AODA &amp; WCAG 2.1 AA Compliance</h3>
-            <p>Engineered for Ontario accessibility standards: skip-to-content navigation, semantic landmarks, 44px+ touch targets, and WCAG AA contrast.</p>
+            <p>Engineered for Ontario accessibility expectations: skip-to-content navigation, semantic landmarks, 44px+ touch targets, and WCAG AA contrast.</p>
           </article>
 
           <article class="included-card glass-panel reveal">
-            <span class="included-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="bento-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
             </span>
             <h3>Edge Security Headers &amp; Honeypots</h3>
-            <p>Strict Cloudflare HTTP headers (CSP, HSTS, X-Frame-Options) paired with invisible anti-spam honeypots and Cloudflare Turnstile form protection.</p>
+            <p>Strict Cloudflare HTTP headers (CSP, HSTS, X-Frame-Options) paired with non-autofill anti-spam honeypots and Cloudflare Turnstile verification.</p>
           </article>
 
           <article class="included-card glass-panel reveal">
-            <span class="included-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="bento-icon bento-icon--cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </span>
             <h3>Technical SEO, Sitemap &amp; /llms.txt</h3>
             <p>Unique search-tuned titles, mobile meta descriptions, Schema.org JSON-LD, XML sitemaps, Google Search Console indexing, and AI discovery files.</p>
           </article>
 
           <article class="included-card glass-panel reveal">
-            <span class="included-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="bento-icon bento-icon--amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
             </span>
             <h3>Full Ownership of Domain &amp; Code</h3>
             <p>Your available custom domain lives in your own registrar account, and upon completion you own 100% of your source code and brand assets.</p>
@@ -263,13 +288,14 @@
 
     <!-- 3. Dedicated Security & Performance Spotlight Section -->
     <section id="security" class="section">
+      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
       <div class="container">
         <div class="security-spotlight-grid">
           <div class="reveal">
             <span class="section-eyebrow">Security &amp; Edge Performance</span>
             <h2 class="section-title">Why Static Custom Builds Resist Common Website Hacks</h2>
             <p class="section-desc" style="margin-bottom:24px;">
-              Most small-business websites run fragile third-party CMS plugins and exposed admin databases that bots scan daily. Our static edge architecture removes those attack surfaces before traffic even touches your page.
+              Most small-business websites run fragile third-party CMS plugins and exposed admin databases that bots scan daily. Static edge architecture removes those attack surfaces before traffic even reaches your page.
             </p>
 
             <div class="security-tabs" role="tablist" aria-label="Security architecture layers">
@@ -281,11 +307,11 @@
 
             <div class="security-tab-panel active" role="tabpanel" data-sec-panel="headers">
               <h3>Browser-Enforced Cloudflare HTTP Security Headers</h3>
-              <p>Every response from Cloudflare’s global edge ships with strict security rules that block clickjacking, MIME-sniffing, and unauthorized script injection.</p>
+              <p>Every response from Cloudflare’s global edge ships with strict security directives that block clickjacking, MIME-sniffing, and unauthorized script injection.</p>
               <ul class="security-bullets">
-                <li>Strict Content-Security-Policy (<code>script-src 'self'</code>) blocking rogue scripts</li>
+                <li>Strict Content-Security-Policy (<code>script-src 'self'</code> + <code>object-src 'none'</code>)</li>
                 <li><code>Strict-Transport-Security</code> enforcing encrypted HTTPS everywhere</li>
-                <li><code>X-Frame-Options: DENY</code> preventing invisible iframe clickjacking</li>
+                <li><code>X-Frame-Options: DENY</code> &amp; <code>Cross-Origin-Opener-Policy</code> isolation</li>
               </ul>
             </div>
 
@@ -295,32 +321,32 @@
               <ul class="security-bullets">
                 <li>Zero SQL injection or `/wp-admin` brute-force password risks</li>
                 <li>Instant global CDN edge delivery without slow server database queries</li>
-                <li>Self-hosted local `.woff2` fonts—no third-party font tracking requests</li>
+                <li>Self-hosted local `.woff2` fonts &amp; MP4 video—no third-party tracking requests</li>
               </ul>
             </div>
 
             <div class="security-tab-panel" role="tabpanel" data-sec-panel="spam">
               <h3>Honeypot Traps + Resilient Cloudflare Turnstile</h3>
-              <p>Keep automated inquiry spam out of your inbox without forcing real Toronto customers to click blurry traffic lights or fire hydrants.</p>
+              <p>Keep automated inquiry spam out of your inbox without forcing real Toronto customers to solve blurry CAPTCHA grids.</p>
               <ul class="security-bullets">
-                <li>Non-autofill invisible honeypot fields trap scripted form bots silently</li>
+                <li>Non-autofill invisible honeypot fields &amp; bot timing check trap automated scripts</li>
                 <li>Cloudflare Turnstile verifies genuine visitors cleanly with automatic fallback</li>
-                <li>Safe file validation &amp; size limits on drag-and-drop project briefs</li>
+                <li>Safe file-extension &amp; 10 MB size checks on drag-and-drop project briefs</li>
               </ul>
             </div>
 
             <div class="security-tab-panel" role="tabpanel" data-sec-panel="dns">
               <h3>Registrar Lock-Free Ownership &amp; PIPEDA Readiness</h3>
-              <p>Your available custom domain, SSL certificates, email authentication records, and visitor data follow Canadian privacy best practices from launch day.</p>
+              <p>Your available custom domain, SSL certificates, email authentication records, and visitor data follow Canadian privacy standards from launch day.</p>
               <ul class="security-bullets">
-                <li>DNSSEC, 2FA guidance &amp; <code>SPF</code>/<code>DMARC</code> protection for business email</li>
-                <li>No creepy ad-retargeting pixels or intrusive cookie-consent popups needed</li>
-                <li>Clear PIPEDA &amp; CASL compliant Canadian Privacy Policy included</li>
+                <li><code>/.well-known/security.txt</code> (RFC 9116), DNSSEC &amp; <code>SPF</code>/<code>DMARC</code> guidance</li>
+                <li>Zero ad-retargeting pixels or intrusive cookie banners required</li>
+                <li>Plain-English PIPEDA &amp; CASL compliant Privacy Policy included</li>
               </ul>
             </div>
 
             <div class="cta-row" style="margin-top:24px;">
-              <a href="security.html" class="btn btn-dark btn-lg">Explore Security Details →</a>
+              <a href="security.html" class="btn btn-primary btn-lg">Explore Security Details →</a>
               <a href="booking.html" class="btn btn-outline btn-lg">Book a Free Consultation</a>
             </div>
           </div>
@@ -352,11 +378,11 @@
                 </div>
               </div>
 
-              <div class="security-header-preview" aria-label="Sample Cloudflare HTTP security headers">
+              <div class="security-header-preview" aria-label="Active Cloudflare HTTP security headers">
                 <div><span class="hdr-key">X-Frame-Options:</span> <span class="hdr-val">DENY</span></div>
                 <div><span class="hdr-key">X-Content-Type-Options:</span> <span class="hdr-val">nosniff</span></div>
                 <div><span class="hdr-key">Strict-Transport-Security:</span> <span class="hdr-val">max-age=31536000; preload</span></div>
-                <div><span class="hdr-key">Content-Security-Policy:</span> <span class="hdr-val">default-src 'self'; font-src 'self'</span></div>
+                <div><span class="hdr-key">Content-Security-Policy:</span> <span class="hdr-val">default-src 'self'; media-src 'self'; object-src 'none'</span></div>
                 <div><span class="hdr-key">Referrer-Policy:</span> <span class="hdr-val">strict-origin-when-cross-origin</span></div>
               </div>
 
@@ -366,7 +392,7 @@
                   <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </summary>
                 <div class="accordion-body">
-                  No. Because your site has zero plugins or databases to break, its core security headers live right in the deployed codebase. Our optional $30/mo plan is purely for managed hosting, SSL checks, Turnstile upkeep, and up to 5 minor edits per month.
+                  No. Because your site has zero plugins or databases to break, its core security headers live right in the deployed codebase. The optional $30/mo plan covers managed hosting, SSL checks, Turnstile upkeep, and up to 5 minor edits per month.
                 </div>
               </details>
             </div>
@@ -377,6 +403,7 @@
 
     <!-- 4. Portfolio / Selected Work Showcase Grid -->
     <section id="portfolio" class="section section-alt">
+      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow">Selected Work &amp; Live Demos</span>
@@ -387,7 +414,6 @@
         </div>
 
         <div class="portfolio-grid">
-          <!-- Sample 1 -->
           <article class="portfolio-card reveal">
             <div class="portfolio-thumb">
               <img src="assets/images/restaurant-hero.jpg" alt="Maison Laurent Fine Dining Restaurant and Café custom website demo" loading="lazy" width="1400" height="2099" decoding="async">
@@ -401,7 +427,7 @@
               <h3>Maison Laurent — Fine Dining &amp; Café</h3>
               <p>Dark luxury editorial aesthetic with warm gold accents, interactive tasting menu tabs, chef’s story, and an instant table reservation preview.</p>
               <div class="portfolio-actions">
-                <a href="templates/template-1.html" class="btn btn-dark">View Live Demo →</a>
+                <a href="templates/template-1.html" class="btn btn-primary">View Live Demo →</a>
               </div>
               <details class="portfolio-details">
                 <summary>Read Details</summary>
@@ -412,7 +438,6 @@
             </div>
           </article>
 
-          <!-- Sample 2 -->
           <article class="portfolio-card reveal">
             <div class="portfolio-thumb">
               <img src="assets/images/arch-hero.jpg" alt="Kensington and Co. Architecture and Interior Design Studio website preview" loading="lazy" width="1400" height="933" decoding="async">
@@ -426,7 +451,7 @@
               <h3>Kensington &amp; Co. — Architecture Studio</h3>
               <p>Minimalist Swiss grid aesthetic in high-contrast monochrome and warm stone, featuring a filterable residential &amp; commercial project gallery.</p>
               <div class="portfolio-actions">
-                <a href="templates/template-2.html" class="btn btn-dark">View Live Demo →</a>
+                <a href="templates/template-2.html" class="btn btn-primary">View Live Demo →</a>
               </div>
               <details class="portfolio-details">
                 <summary>Read Details</summary>
@@ -437,7 +462,6 @@
             </div>
           </article>
 
-          <!-- Sample 3 -->
           <article class="portfolio-card reveal">
             <div class="portfolio-thumb">
               <img src="assets/images/saas-hero.jpg" alt="NorthGrid Cloud Canadian SaaS and Tech Startup website preview" loading="lazy" width="1400" height="933" decoding="async">
@@ -449,20 +473,19 @@
             </div>
             <div class="portfolio-body">
               <h3>NorthGrid Cloud — Canadian SaaS Startup</h3>
-              <p>Modern felt-navy gradient and glassmorphism showcase with interactive product feature tabs, live monthly/annual pricing toggle, and team spotlight.</p>
+              <p>Modern felt-navy gradient and glassmorphism showcase with interactive product feature tabs, live monthly/annual pricing toggle, and engineering highlights.</p>
               <div class="portfolio-actions">
-                <a href="templates/template-3.html" class="btn btn-dark">View Live Demo →</a>
+                <a href="templates/template-3.html" class="btn btn-primary">View Live Demo →</a>
               </div>
               <details class="portfolio-details">
                 <summary>Read Details</summary>
                 <div class="portfolio-details-panel">
-                  <strong>Architecture Highlights:</strong> Interactive billing-cycle toggle and feature tabs written in CSP-compliant Vanilla JS, Schema-ready hierarchy, and responsive 320px–1440px multi-column grids.
+                  <strong>Architecture Highlights:</strong> Interactive billing-cycle toggle and feature tabs written in CSP-compliant Vanilla JS, Schema-ready hierarchy, and responsive 320px–1600px multi-column grids.
                 </div>
               </details>
             </div>
           </article>
 
-          <!-- Sample 4 -->
           <article class="portfolio-card reveal">
             <div class="portfolio-thumb">
               <img src="assets/images/fitness-hero.jpg" alt="Iron and Maple Performance Fitness and Personal Training website preview" loading="lazy" width="1400" height="933" decoding="async">
@@ -476,7 +499,7 @@
               <h3>Iron &amp; Maple — Performance &amp; Fitness</h3>
               <p>Energetic bold typography paired with high-impact training photography, an interactive weekly class schedule filter, and head coach profile.</p>
               <div class="portfolio-actions">
-                <a href="templates/template-4.html" class="btn btn-dark">View Live Demo →</a>
+                <a href="templates/template-4.html" class="btn btn-primary">View Live Demo →</a>
               </div>
               <details class="portfolio-details">
                 <summary>Read Details</summary>
@@ -490,18 +513,43 @@
       </div>
     </section>
 
-    <!-- 5. About & Process Section -->
+    <!-- 5. About & Solo Developer Process Section -->
     <section id="about" class="section">
       <div class="container about-container">
         <div class="about-grid">
-          <div class="about-image-card reveal">
-            <img src="assets/images/saas-team.jpg" alt="Collaborative custom website design and development studio serving Toronto and Canada" loading="lazy" width="1400" height="933" decoding="async">
-            <div class="about-location-badge">
-              <div>
-                <strong>yourwebpage.online</strong>
-                <div style="font-size:0.8rem; color:#cbd5e1;">Custom Web Engineering • Direct Collaboration</div>
+          <!-- Bespoke Animated Dark-Glass Solo Developer Card -->
+          <div class="solo-dev-card reveal">
+            <div class="solo-dev-bg" aria-hidden="true">
+              <img src="assets/images/saas-hero.jpg" alt="" loading="lazy" width="1400" height="933" decoding="async">
+              <div class="solo-dev-scrim"></div>
+            </div>
+
+            <div class="solo-dev-top">
+              <span class="glass-pill">Solo Developer</span>
+              <span class="hero-quickstart-badge">Toronto, ON • Canada</span>
+            </div>
+
+            <div class="solo-dev-body">
+              <span class="section-eyebrow">1-on-1 Craftsmanship</span>
+              <h3>Solo Developer • Direct Collaboration • Zero Agency Middlemen</h3>
+              <p>
+                Every line of HTML, CSS, JavaScript, SEO metadata, and security configuration is engineered personally by me—never passed down to junior freelancers or outsourced call centres.
+              </p>
+            </div>
+
+            <div class="solo-dev-highlights">
+              <div class="solo-mini-box">
+                <strong>Direct Inbox</strong>
+                <span>Talk straight to your builder</span>
               </div>
-              <span>Toronto &amp; Canada</span>
+              <div class="solo-mini-box">
+                <strong>100% Custom</strong>
+                <span>Zero bloated themes</span>
+              </div>
+              <div class="solo-mini-box">
+                <strong>$0 Risk</strong>
+                <span>Pay once built &amp; approved</span>
+              </div>
             </div>
           </div>
 
@@ -509,7 +557,7 @@
             <span class="section-eyebrow">About &amp; Process</span>
             <h2 class="section-title">Personal Service, Direct Communication, Zero Agency Bloat</h2>
             <p class="section-desc">
-              At yourwebpage.online, we craft custom websites in Toronto for small businesses, studios, and growing brands across Canada—built to load fast, rank on Google, and turn visitors into paying customers.
+              At yourwebpage.online, I build custom websites in Toronto for small businesses, studios, and growing brands across Canada—engineered to load fast, rank on Google, and turn visitors into paying customers.
             </p>
             <div class="cta-row">
               <a href="booking.html" class="btn btn-primary btn-lg">Book a Free Consultation</a>
@@ -520,28 +568,28 @@
 
         <div class="process-steps process-steps-2x2 reveal">
           <div class="process-step">
-            <div class="step-num">01</div>
+            <span class="bento-icon" aria-hidden="true">01</span>
             <div>
               <h3>Email Your Website Requirements</h3>
-              <p>Send your vision, PDFs, Word docs, images, and reference sites directly to <strong>vicente.roblesagguirre@gmail.com</strong> or use our booking page.</p>
+              <p>Send your vision, PDFs, Word docs, images, and reference sites directly to <strong>vicente.roblesagguirre@gmail.com</strong> or via the booking page.</p>
             </div>
           </div>
           <div class="process-step">
-            <div class="step-num">02</div>
+            <span class="bento-icon bento-icon--cyan" aria-hidden="true">02</span>
             <div>
               <h3>Plan by Email — Or Request an Optional Call</h3>
               <p>Complete your entire website 100% through email with zero calls required. Prefer to talk? Request a call on <strong>Mon, Wed, Thu &amp; Fri (6:00 PM – 8:00 PM EST)</strong> — closed Tuesdays.</p>
             </div>
           </div>
           <div class="process-step">
-            <div class="step-num">03</div>
+            <span class="bento-icon bento-icon--amber" aria-hidden="true">03</span>
             <div>
               <h3>SEO Setup &amp; Search Engine Visibility</h3>
-              <p>We handle technical SEO—clean metadata, XML sitemaps, structured Schema.org data, <code>/llms.txt</code>, and Google Search Console indexing—so customers actually find you.</p>
+              <p>I handle your technical SEO—clean metadata, XML sitemaps, structured Schema.org data, <code>/llms.txt</code>, and Google Search Console indexing—so customers actually find you.</p>
             </div>
           </div>
           <div class="process-step">
-            <div class="step-num">04</div>
+            <span class="bento-icon" aria-hidden="true">04</span>
             <div>
               <h3>Client Handoff, Launch &amp; 100% Ownership</h3>
               <p>Upon final payment, you receive <strong>100% ownership</strong> of all website source code, assets, and domain/hosting accounts—plus a clean handoff guide. Ongoing care is optional.</p>
@@ -553,6 +601,7 @@
 
     <!-- 6. Pricing & Care Plans + Quick FAQ Accordion -->
     <section id="pricing" class="section section-alt">
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow">Transparent CAD Pricing</span>
@@ -660,7 +709,7 @@
                 <span class="accordion-chevron" aria-hidden="true">▾</span>
               </summary>
               <div class="accordion-body">
-                100%. Most clients prefer sharing their business summary, logo, PDFs, or sample websites directly via our <a href="booking.html" style="color:var(--accent); text-decoration:underline; font-weight:600;">booking page</a> or <a href="email-guide.html" style="color:var(--accent); text-decoration:underline; font-weight:600;">prep checklist</a> without scheduling a single call.
+                100%. Most clients prefer sharing their business summary, logo, PDFs, or sample websites directly via the <a href="booking.html" style="color:#fda4af; text-decoration:underline; font-weight:600;">booking page</a> or <a href="email-guide.html" style="color:#fda4af; text-decoration:underline; font-weight:600;">prep checklist</a> without scheduling a single call.
               </div>
             </details>
           </div>

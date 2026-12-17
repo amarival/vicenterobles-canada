@@ -16,6 +16,12 @@
   <meta property="og:url" content="https://yourwebpage.online/fr/securite.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_CA">
+  <meta property="og:site_name" content="yourwebpage.online">
+  <meta property="og:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sécurité Web et architecture edge | yourwebpage.online">
+  <meta name="twitter:description" content="Découvrez comment nos sites statiques, en-têtes CSP Cloudflare, pièges antipourriel et conformité LPRPDE protègent votre site. FAQ.">
+  <meta name="twitter:image" content="https://yourwebpage.online/assets/images/toronto-night-skyline.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
@@ -162,6 +168,8 @@
 
   <main id="main-content" tabindex="-1">
     <section class="booking-hero felt-surface">
+      <div class="hero-bg-media" aria-hidden="true"><img src="/assets/images/toronto-night-skyline.jpg" alt="" class="hero-skyline-img" width="1920" height="1280" decoding="async"></div>
+      <div class="hero-skyline-scrim" aria-hidden="true"></div>
       <div class="felt-grain" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
@@ -202,14 +210,17 @@
 
           <div class="hiw-card-grid">
             <div class="hiw-info-card">
+              <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
               <h3>Aucune cible `/wp-admin` à forcer</h3>
               <p>Il n’y a aucune interface d’administration publique que les robots automatisés puissent attaquer par force brute jour et nuit.</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--cyan" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
               <h3>Zéro dérive d’extensions tierces</h3>
               <p>Chaque animation, filtre de galerie, onglet et zone de dépôt fonctionne avec du code propriétaire léger et audité.</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
               <h3>Polices et ressources locales</h3>
               <p>Les polices (<code>.woff2</code>) et images proviennent directement de votre propre domaine sans requêtes tierces ni pistage externe.</p>
             </div>
@@ -227,18 +238,22 @@
 
           <div class="hiw-card-grid hiw-card-grid-2">
             <div class="hiw-info-card">
+              <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
               <h3>Content-Security-Policy (CSP)</h3>
-              <p>Limite l’exécution des scripts aux sources approuvées (<code>default-src 'self'; script-src 'self' https://challenges.cloudflare.com</code>) afin de bloquer l’injection XSS.</p>
+              <p>Limite l’exécution des scripts aux sources approuvées (<code>default-src 'self'; script-src 'self' https://challenges.cloudflare.com; media-src 'self'; object-src 'none'</code>) afin de bloquer l’injection XSS.</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--cyan" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
               <h3>X-Frame-Options: DENY et frame-ancestors 'none'</h3>
               <p>Empêche d’autres sites d’intégrer vos pages dans des cadres invisibles pour piéger vos clients (détournement de clic).</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon bento-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
               <h3>Strict-Transport-Security (HSTS)</h3>
               <p>Force les navigateurs modernes à toujours employer le chiffrement HTTPS avec certificat SSL valide pendant 12 mois.</p>
             </div>
             <div class="hiw-info-card">
+              <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
               <h3>nosniff, Referrer et Permissions Policy</h3>
               <p><code>X-Content-Type-Options: nosniff</code> bloque l’usurpation MIME et <code>Permissions-Policy</code> désactive caméra, micro et géolocalisation inutilisés.</p>
             </div>
@@ -262,14 +277,17 @@
 
         <div class="hiw-card-grid">
           <article class="hiw-info-card">
+            <span class="bento-icon bento-icon--cyan" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span>
             <h3>Pots de miel sans remplissage automatique</h3>
             <p>Les champs cachés ignorent les lecteurs d’écran et gestionnaires de mots de passe tout en capturant discrètement les robots de soumission automatique.</p>
           </article>
           <article class="hiw-info-card">
+            <span class="bento-icon bento-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
             <h3>Cloudflare Turnstile avec repli fiable</h3>
             <p>Turnstile vérifie discrètement les visiteurs sans casse-tête d’images, tout en basculant proprement sur les filtres locaux si un pare-feu bloque les scripts externes.</p>
           </article>
           <article class="hiw-info-card" id="dns-ssl">
+            <span class="bento-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
             <h3>DNSSEC, 2FA et authentification courriel</h3>
             <p>Au lancement, nous configurons la double authentification du registraire, les certificats SSL gratuits et vos enregistrements DNS (<code>MX</code>, <code>SPF</code>, <code>DMARC</code>).</p>
           </article>
@@ -324,7 +342,7 @@
               <span class="accordion-chevron" aria-hidden="true">▾</span>
             </summary>
             <div class="accordion-body">
-              Oui. Les sites sont livrés sans pisteurs publicitaires envahissants, avec polices hébergées localement et une <a href="/fr/privacy.html" style="color:var(--accent); font-weight:600; text-decoration:underline;">politique de confidentialité conforme LPRPDE et LCAP</a> adaptée à votre entreprise.
+              Oui. Les sites sont livrés sans pisteurs publicitaires envahissants, avec polices hébergées localement et une <a href="/fr/privacy.html" style="color:#fda4af; font-weight:600; text-decoration:underline;">politique de confidentialité conforme LPRPDE et LCAP</a> adaptée à votre entreprise.
             </div>
           </details>
         </div>
