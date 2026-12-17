@@ -134,9 +134,75 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1120 && mobileMenu.classList.contains('open')) {
+      if (window.innerWidth > 959 && mobileMenu.classList.contains('open')) {
         toggleMenu(false);
       }
+    });
+  }
+
+  // 2a. Accessible Desktop "Learn More" Dropdown Navigation
+  const navDropdowns = document.querySelectorAll('[data-nav-dropdown]');
+  if (navDropdowns.length > 0) {
+    const closeAllDropdowns = (returnFocusTo) => {
+      navDropdowns.forEach((dd) => {
+        dd.classList.remove('open');
+        const trigger = dd.querySelector('[data-nav-dropdown-btn]');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+      if (returnFocusTo) returnFocusTo.focus();
+    };
+
+    navDropdowns.forEach((dd) => {
+      const trigger = dd.querySelector('[data-nav-dropdown-btn]');
+      const menu = dd.querySelector('[data-nav-dropdown-menu]');
+      if (!trigger || !menu) return;
+
+      const setOpen = (openState) => {
+        dd.classList.toggle('open', openState);
+        trigger.setAttribute('aria-expanded', String(openState));
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !dd.classList.contains('open');
+        closeAllDropdowns();
+        setOpen(willOpen);
+      });
+
+      dd.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 960) setOpen(true);
+      });
+      dd.addEventListener('mouseleave', () => {
+        if (window.innerWidth >= 960) setOpen(false);
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setOpen(true);
+          const firstLink = menu.querySelector('a');
+          if (firstLink) firstLink.focus();
+        } else if (e.key === 'Escape') {
+          closeAllDropdowns(trigger);
+        }
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeAllDropdowns(trigger);
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      navDropdowns.forEach((dd) => {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove('open');
+          const trigger = dd.querySelector('[data-nav-dropdown-btn]');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
   }
 

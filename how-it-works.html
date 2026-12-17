@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="See how custom code, domain ownership, AODA accessibility, and edge security beat templates across Canada. Compare value &amp; FAQ.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261216h">
+  <link rel="stylesheet" href="styles.css?v=20261216i">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -148,9 +148,17 @@
         <ul class="nav-links">
           <li><a href="index.html#top">Home</a></li>
           <li><a href="index.html#services">Services</a></li>
-          <li><a href="security.html">Security</a></li>
-          <li><a href="how-it-works.html" class="active">How It Works</a></li>
           <li><a href="index.html#portfolio">Our Work</a></li>
+          <li class="nav-dropdown" data-nav-dropdown>
+            <button type="button" class="nav-dropdown-trigger active" aria-expanded="false" aria-haspopup="true" data-nav-dropdown-btn>
+              Learn More <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu" role="menu" data-nav-dropdown-menu>
+              <li role="none"><a href="how-it-works.html" role="menuitem">How It Works &amp; Process<span>Domains, custom code &amp; client journey</span></a></li>
+              <li role="none"><a href="security.html" role="menuitem">Security &amp; Architecture<span>CSP headers, honeypots &amp; PIPEDA</span></a></li>
+              <li role="none"><a href="email-guide.html" role="menuitem">Email Prep Checklist<span>Everything to include before launch</span></a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
 
@@ -178,9 +186,14 @@
   <div class="mobile-menu" data-mobile-menu aria-label="Mobile Navigation">
     <a href="index.html#top" class="mobile-nav-item">Home</a>
     <a href="index.html#services" class="mobile-nav-item">Services</a>
-    <a href="security.html" class="mobile-nav-item">Security</a>
-    <a href="how-it-works.html" class="mobile-nav-item">How It Works</a>
     <a href="index.html#portfolio" class="mobile-nav-item">Our Work</a>
+    <a href="index.html#pricing" class="mobile-nav-item">Pricing</a>
+    <div class="mobile-nav-group">
+      <span class="mobile-nav-group-label">Learn More</span>
+      <a href="how-it-works.html" class="mobile-nav-sub">How It Works &amp; Process</a>
+      <a href="security.html" class="mobile-nav-sub">Security &amp; Architecture</a>
+      <a href="email-guide.html" class="mobile-nav-sub">Email Prep Checklist</a>
+    </div>
     <div class="mobile-lang-switcher" role="navigation" aria-label="Language switcher">
       <a href="/how-it-works.html" class="lang-link active" aria-current="true" aria-label="English (current)">EN</a>
       <a href="/fr/comment-ca-marche.html" class="lang-link" aria-label="Français canadien">FR</a>
@@ -567,6 +580,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261216f"></script>
+  <script src="script.js?v=20261216g"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Revisa los términos de diseño web y propiedad total en Ontario. No pagas nada hasta que tu sitio web esté creado. Hitos y mantenimiento.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261216h">
+  <link rel="stylesheet" href="/styles.css?v=20261216i">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,9 +89,17 @@
         <ul class="nav-links">
           <li><a href="/es/#top">Inicio</a></li>
           <li><a href="/es/#services">Servicios</a></li>
-          <li><a href="/es/seguridad.html">Seguridad</a></li>
-          <li><a href="/es/como-funciona.html">Cómo funciona</a></li>
           <li><a href="/es/#portfolio">Portafolio</a></li>
+          <li class="nav-dropdown" data-nav-dropdown>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" data-nav-dropdown-btn>
+              Más info <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu" role="menu" data-nav-dropdown-menu>
+              <li role="none"><a href="/es/como-funciona.html" role="menuitem">Cómo funciona<span>Dominios, código limpio y proceso</span></a></li>
+              <li role="none"><a href="/es/seguridad.html" role="menuitem">Seguridad y arquitectura<span>Encabezados CSP, honeypots y PIPEDA</span></a></li>
+              <li role="none"><a href="/es/email-guide.html" role="menuitem">Guía de preparación<span>Qué incluir antes de empezar</span></a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
 
@@ -119,9 +127,14 @@
   <div class="mobile-menu" data-mobile-menu aria-label="Navegación móvil">
     <a href="/es/#top" class="mobile-nav-item">Inicio</a>
     <a href="/es/#services" class="mobile-nav-item">Servicios</a>
-    <a href="/es/seguridad.html" class="mobile-nav-item">Seguridad</a>
-    <a href="/es/como-funciona.html" class="mobile-nav-item">Cómo funciona</a>
     <a href="/es/#portfolio" class="mobile-nav-item">Portafolio</a>
+    <a href="/es/#pricing" class="mobile-nav-item">Precios</a>
+    <div class="mobile-nav-group">
+      <span class="mobile-nav-group-label">Más info</span>
+      <a href="/es/como-funciona.html" class="mobile-nav-sub">Cómo funciona</a>
+      <a href="/es/seguridad.html" class="mobile-nav-sub">Seguridad y arquitectura</a>
+      <a href="/es/email-guide.html" class="mobile-nav-sub">Guía de preparación</a>
+    </div>
     <div class="mobile-lang-switcher" role="navigation" aria-label="Selector de idioma">
       <a href="/terms.html" class="lang-link" aria-label="English">EN</a>
       <a href="/fr/terms.html" class="lang-link" aria-label="Français canadien">FR</a>
@@ -302,6 +315,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261216f"></script>
+  <script src="/script.js?v=20261216g"></script>
 </body>
 </html>

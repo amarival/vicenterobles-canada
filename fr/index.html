@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Conception Web sur mesure en Ontario et au Canada, avec sécurité et entretien. Ne payez rien avant que votre site soit créé. Exemples.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261216h">
+  <link rel="stylesheet" href="/styles.css?v=20261216i">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -90,9 +90,17 @@
         <ul class="nav-links">
           <li><a href="#top" class="active">Accueil</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="/fr/securite.html">Sécurité</a></li>
-          <li><a href="/fr/comment-ca-marche.html">Fonctionnement</a></li>
           <li><a href="#portfolio">Réalisations</a></li>
+          <li class="nav-dropdown" data-nav-dropdown>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" data-nav-dropdown-btn>
+              En savoir plus <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu" role="menu" data-nav-dropdown-menu>
+              <li role="none"><a href="/fr/comment-ca-marche.html" role="menuitem">Comment ça marche<span>Domaines, code pur et étapes clés</span></a></li>
+              <li role="none"><a href="/fr/securite.html" role="menuitem">Sécurité et architecture<span>En-têtes CSP, anti-pourriel et LPRPDE</span></a></li>
+              <li role="none"><a href="/fr/email-guide.html" role="menuitem">Liste de préparation<span>Tout préparer avant le lancement</span></a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
 
@@ -120,10 +128,14 @@
   <div class="mobile-menu" data-mobile-menu aria-label="Navigation mobile">
     <a href="#top" class="mobile-nav-item">Accueil</a>
     <a href="#services" class="mobile-nav-item">Services</a>
-    <a href="/fr/securite.html" class="mobile-nav-item">Sécurité</a>
-    <a href="/fr/comment-ca-marche.html" class="mobile-nav-item">Fonctionnement</a>
     <a href="#portfolio" class="mobile-nav-item">Réalisations</a>
     <a href="#pricing" class="mobile-nav-item">Tarifs</a>
+    <div class="mobile-nav-group">
+      <span class="mobile-nav-group-label">En savoir plus</span>
+      <a href="/fr/comment-ca-marche.html" class="mobile-nav-sub">Comment ça marche</a>
+      <a href="/fr/securite.html" class="mobile-nav-sub">Sécurité et architecture</a>
+      <a href="/fr/email-guide.html" class="mobile-nav-sub">Liste de préparation</a>
+    </div>
     <div class="mobile-lang-switcher" role="navigation" aria-label="Sélecteur de langue">
       <a href="/" class="lang-link" aria-label="English">EN</a>
       <a href="/fr/" class="lang-link active" aria-current="true" aria-label="Français canadien (actuel)">FR</a>
@@ -136,14 +148,15 @@
     <!-- 1. Hero pleine largeur avec ondes lumineuses technologiques et vidéo en boucle -->
     <section class="hero felt-surface">
       <div class="hero-bg-media" aria-hidden="true">
-        <video class="hero-bg-video" data-bg-video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-ambient-poster.jpg">
-          <source src="/assets/videos/hero-ambient-tech.mp4" type="video/mp4">
+        <video class="hero-bg-video" data-bg-video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-circuit-poster.jpg">
+          <source src="/assets/videos/hero-circuit.mp4" type="video/mp4">
         </video>
       </div>
+      <div class="hero-circuit-grid" aria-hidden="true"></div>
       <div class="hero-backdrop-scrim" aria-hidden="true"></div>
       <div class="felt-grain" aria-hidden="true"></div>
-      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
-      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--orange" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-content">
@@ -216,9 +229,9 @@
     </section>
 
     <!-- 2. Inclus dans chaque site Web (Grille en verre givré sombre) -->
-    <section id="services" class="section section-alt">
-      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
-      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
+    <section id="services" class="section section-obsidian-amber">
+      <div class="ambient-orb ambient-orb--orange" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
 
       <div class="container included-wrap">
         <div class="included-intro reveal">
@@ -236,19 +249,19 @@
         <div class="included-right">
           <div class="feature-pill-shell reveal" role="region" aria-label="Sélecteur de fonctionnalités incluses">
             <div class="feature-pill-bar" role="tablist" aria-label="Composants de chaque site web">
-              <button type="button" class="feature-pill-btn active" role="tab" aria-selected="true" aria-pressed="true" data-feature-pill="custom" data-preview-text="Code HTML/CSS/JS écrit à la main — zéro modèle lourd ni constructeur glisser-déposer.">Code sur mesure</button>
-              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="trilingual" data-preview-text="Conçu nativement en français canadien, anglais et espagnol avec hreflang SEO complet.">Trilingue (FR/EN/ES)</button>
-              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="aoda" data-preview-text="Liens d’évitement, zones tactiles de 44 px+, navigation clavier et contraste WCAG 2.1 AA.">Accessibilité LAPHO</button>
-              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="security" data-preview-text="En-têtes Cloudflare (CSP, HSTS, X-Frame-Options) et pièges antipourriel sur chaque formulaire.">Sécurité Cloudflare</button>
-              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="seo" data-preview-text="Titres uniques, Schema.org JSON-LD, plan XML et fichier de découverte IA /llms.txt.">SEO et /llms.txt</button>
-              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="ownership" data-preview-text="Propriété à 100 % de votre domaine disponible, du code source et de vos actifs de marque.">Propriété à 100 %</button>
+              <button type="button" class="feature-pill-btn active" role="tab" aria-selected="true" aria-pressed="true" data-feature-pill="custom" data-preview-text="Code HTML/CSS/JS écrit à la main — zéro modèle lourd ni constructeur glisser-déposer.">Code</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="trilingual" data-preview-text="Conçu nativement en français canadien, anglais et espagnol avec hreflang SEO complet.">Trilingue</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="aoda" data-preview-text="Liens d’évitement, zones tactiles de 44 px+, navigation clavier et contraste WCAG 2.1 AA.">LAPHO</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="security" data-preview-text="En-têtes Cloudflare (CSP, HSTS, X-Frame-Options) et pièges antipourriel sur chaque formulaire.">Sécurité</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="seo" data-preview-text="Titres uniques, Schema.org JSON-LD, plan XML et fichier de découverte IA /llms.txt.">SEO &amp; IA</button>
+              <button type="button" class="feature-pill-btn" role="tab" aria-selected="false" aria-pressed="false" data-feature-pill="ownership" data-preview-text="Propriété à 100 % de votre domaine disponible, du code source et de vos actifs de marque.">Propriété</button>
             </div>
             <p class="feature-pill-preview" data-feature-preview aria-live="polite">Code HTML/CSS/JS écrit à la main — zéro modèle lourd ni constructeur glisser-déposer.</p>
           </div>
 
           <div class="included-grid">
-            <article class="included-card card-accent--rose is-highlighted glass-panel reveal" data-feature-card="custom">
-              <span class="bento-icon" aria-hidden="true">
+            <article class="included-card card-accent--orange is-highlighted glass-panel reveal" data-feature-card="custom">
+              <span class="bento-icon bento-icon--orange" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
               </span>
               <h3>Code HTML/CSS/JS fait à la main</h3>
@@ -300,8 +313,8 @@
     </section>
 
     <!-- 3. Pleins feux sur la sécurité et la performance -->
-    <section id="security" class="section">
-      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
+    <section id="security" class="section section-carbon">
+      <div class="ambient-orb ambient-orb--emerald" aria-hidden="true"></div>
       <div class="container">
         <div class="security-spotlight-grid">
           <div class="reveal">
@@ -364,7 +377,7 @@
             </div>
           </div>
 
-          <div class="security-visual-panel felt-surface glass-panel reveal">
+          <div class="security-visual-panel glass-panel reveal">
             <div class="felt-grain" aria-hidden="true"></div>
             <div style="position:relative; z-index:2; display:grid; gap:18px;">
               <div class="hero-quickstart-head">
@@ -415,8 +428,13 @@
     </section>
 
     <!-- 4. Portfolio et réalisations -->
-    <section id="portfolio" class="section section-alt">
-      <div class="ambient-orb ambient-orb--rose" aria-hidden="true"></div>
+    <section id="portfolio" class="section section-light-gallery">
+      <div class="pricing-arc pricing-arc--top" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none" focusable="false">
+          <path d="M-4,-4 L1444,-4 L1444,68 Q720,-4 -4,68 Z" fill="#06090f"></path>
+          <path d="M0,68 Q720,-4 1440,68" fill="none" stroke="rgba(251, 146, 60, 0.24)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      </div>
       <div class="container">
         <div class="section-header centered reveal">
           <span class="section-eyebrow">Réalisations et démos en direct</span>
@@ -524,12 +542,18 @@
           </article>
         </div>
       </div>
+      <div class="pricing-arc pricing-arc--bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none" focusable="false">
+          <path d="M-4,76 L1444,76 L1444,4 Q720,76 -4,4 Z" fill="#111113"></path>
+          <path d="M0,4 Q720,76 1440,4" fill="none" stroke="rgba(251, 146, 60, 0.24)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      </div>
     </section>
 
     <!-- 5. À propos et processus (Développeur indépendant) -->
-    <section id="about" class="section">
+    <section id="about" class="section section-charcoal">
+      <div class="ambient-orb ambient-orb--orange" aria-hidden="true"></div>
       <div class="ambient-orb ambient-orb--amber" aria-hidden="true"></div>
-      <div class="ambient-orb ambient-orb--cyan" aria-hidden="true"></div>
       <div class="container about-container">
         <div class="about-grid">
           <div class="solo-dev-card reveal">
@@ -617,7 +641,7 @@
     <section id="pricing" class="section section-light">
       <div class="pricing-arc pricing-arc--top" aria-hidden="true">
         <svg viewBox="0 0 1440 72" preserveAspectRatio="none" focusable="false">
-          <path d="M-4,-4 L1444,-4 L1444,68 Q720,-4 -4,68 Z" fill="#020617"></path>
+          <path d="M-4,-4 L1444,-4 L1444,68 Q720,-4 -4,68 Z" fill="#111113"></path>
           <path d="M0,68 Q720,-4 1440,68" fill="none" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
         </svg>
       </div>
@@ -833,6 +857,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261216f"></script>
+  <script src="/script.js?v=20261216g"></script>
 </body>
 </html>
