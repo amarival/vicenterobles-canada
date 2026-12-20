@@ -332,7 +332,7 @@
         btn.classList.add('active');
         const filter = btn.dataset.filter;
         document.querySelectorAll('.project-card').forEach((card) => {
-          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
         });
       });
     });
@@ -378,7 +378,7 @@
         btn.classList.add('active');
         const type = btn.dataset.type;
         document.querySelectorAll('.class-card').forEach((card) => {
-          card.style.display = (type === 'all' || card.dataset.type === type) ? 'block' : 'none';
+          card.style.display = (type === 'all' || card.dataset.type === type) ? '' : 'none';
         });
       });
     });

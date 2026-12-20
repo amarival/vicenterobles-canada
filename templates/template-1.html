@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, follow">
   <title>Maison Laurent Fine Dining Demo | yourwebpage.online</title>
-  <meta name="description" content="Explore the Maison Laurent fine dining and cafe sample built by yourwebpage.online. Features a dark editorial layout, menu tabs, and booking UI.">
+  <meta name="description" content="Explore the Maison Laurent fine dining and artisan café sample built by yourwebpage.online. Nocturnal editorial design, interactive multi-tab menu, cellar showcase, and reservation UI.">
   <meta property="og:title" content="Maison Laurent Fine Dining Demo | yourwebpage.online">
-  <meta property="og:description" content="Explore the Maison Laurent fine dining and cafe sample built by yourwebpage.online. Features a dark editorial layout, menu tabs, and booking UI.">
+  <meta property="og:description" content="Explore the Maison Laurent fine dining and artisan café sample built by yourwebpage.online. Nocturnal editorial design, interactive multi-tab menu, cellar showcase, and reservation UI.">
   <meta property="og:url" content="https://yourwebpage.online/templates/template-1.html">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <style>
@@ -18,8 +18,18 @@
     }
     @font-face {
       font-family: 'Plus Jakarta Sans';
+      src: url('../assets/fonts/PlusJakartaSans-Medium.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
       src: url('../assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
       font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('../assets/fonts/PlusJakartaSans-Bold.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
     }
     @font-face {
       font-family: 'Playfair Display';
@@ -33,292 +43,699 @@
     }
     @font-face {
       font-family: 'Playfair Display';
+      src: url('../assets/fonts/PlayfairDisplay-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
       src: url('../assets/fonts/PlayfairDisplay-Bold.woff2') format('woff2');
       font-weight: 700; font-display: swap;
     }
 
     :root {
-      --bg: #0c0a09;
-      --surface: #171412;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
-      --text: #fafaf9;
-      --muted: #a8a29e;
-      --border: rgba(212, 175, 55, 0.22);
+      --bg: #0a0807;
+      --bg-elev: #120f0d;
+      --surface: #171310;
+      --surface-2: #1e1915;
+      --gold: #d6b25e;
+      --gold-bright: #ebd08c;
+      --gold-soft: rgba(214, 178, 94, 0.12);
+      --gold-border: rgba(214, 178, 94, 0.26);
+      --line: rgba(255, 248, 235, 0.09);
+      --text: #faf7f2;
+      --muted: #b0a69a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(214, 178, 94, 0.08), transparent 60%),
+        var(--bg);
       color: var(--text);
       line-height: 1.65;
       overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-    :focus-visible { outline: 2.5px solid var(--gold); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; height: auto; display: block; }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
     /* Agency Preview Bar */
     .vr-preview-bar {
       position: sticky;
       top: 0;
-      z-index: 200;
-      background: #0b1120;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 10px 20px;
+      z-index: 300;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .vr-preview-left {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #f8fafc;
     }
-    .vr-preview-left svg { width: 30px; height: 30px; }
+    .vr-preview-left svg { width: 28px; height: 28px; flex-shrink: 0; }
     .vr-preview-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
+    .vr-note { font-size: 0.76rem; color: #94a3b8; }
+    .vr-lang-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .vr-lang { color: #94a3b8; padding: 2px 3px; }
+    .vr-lang.active, .vr-lang:hover { color: #ffffff; }
+    .vr-lang-sep { color: #475569; }
     .vr-btn-back {
-      display: inline-flex; align-items: center; min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.22);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #e2e8f0;
+      display: inline-flex; align-items: center; min-height: 36px;
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.8rem; font-weight: 600; color: #e2e8f0;
+      transition: background 0.2s ease;
     }
     .vr-btn-back:hover { background: rgba(255,255,255,0.08); }
     .vr-btn-book {
-      display: inline-flex; align-items: center; min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; min-height: 36px;
+      padding: 6px 14px; border-radius: 8px;
+      background: #e11d48; color: #ffffff;
+      font-size: 0.8rem; font-weight: 700;
+      transition: background 0.2s ease;
     }
     .vr-btn-book:hover { background: #be123c; }
 
-    /* Restaurant Nav */
+    /* Editorial Top Nav */
+    .resto-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(10, 8, 7, 0.75);
+      backdrop-filter: blur(10px);
+    }
     .resto-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 0;
+      gap: 20px;
     }
     .resto-brand {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .resto-brand strong {
       font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
-      letter-spacing: 0.04em;
-      color: var(--gold);
+      font-size: 1.48rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+    .resto-brand span {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
     .resto-links {
       display: flex;
-      gap: 28px;
-      font-size: 0.9rem;
+      gap: 32px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
     }
-    .resto-links a:hover { color: var(--gold); }
+    .resto-links a { position: relative; padding-bottom: 4px; transition: color 0.2s ease; }
+    .resto-links a:hover { color: var(--gold-bright); }
     .gold-btn {
-      display: inline-block;
-      padding: 12px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 26px;
       border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: 0.86rem;
+      color: var(--gold-bright);
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       background: transparent;
       cursor: pointer;
       transition: all 0.25s ease;
     }
     .gold-btn:hover, .gold-btn.solid {
-      background: var(--gold);
-      color: #0c0a09;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #0a0807;
+      border-color: var(--gold-bright);
+    }
+    .gold-btn.solid:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
-    /* Hero */
+    /* Cinematic Hero */
     .hero {
       position: relative;
-      min-height: 78vh;
+      min-height: 84vh;
       display: flex;
-      align-items: center;
-      padding: 72px 0;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 84px 0 0;
       overflow: hidden;
+      border-bottom: 1px solid var(--line);
     }
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(12,10,9,0.92) 38%, rgba(12,10,9,0.55) 100%), url('../assets/images/restaurant-hero.jpg') center/cover no-repeat;
+      background:
+        linear-gradient(180deg, rgba(10,8,7,0.52) 0%, rgba(10,8,7,0.28) 45%, rgba(10,8,7,0.96) 100%),
+        linear-gradient(95deg, rgba(10,8,7,0.94) 18%, rgba(10,8,7,0.68) 54%, rgba(10,8,7,0.25) 100%),
+        url('../assets/images/restaurant-hero.jpg') center/cover no-repeat;
+      transform: scale(1.02);
       z-index: 0;
     }
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 620px;
+      padding-bottom: 64px;
     }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(10, 8, 7, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+    .hero-content { max-width: 680px; }
     .eyebrow {
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      font-size: 0.75rem;
       font-weight: 600;
       margin-bottom: 14px;
       display: block;
     }
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2.6rem, 5vw, 4.2rem);
-      line-height: 1.08;
-      font-weight: 700;
-      margin-bottom: 20px;
+      font-size: clamp(2.8rem, 5.8vw, 4.75rem);
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+      color: #ffffff;
     }
-    .hero h1 em { color: var(--gold); font-style: italic; font-weight: 400; }
+    .hero h1 em {
+      color: var(--gold-bright);
+      font-style: italic;
+      font-weight: 400;
+    }
     .hero p {
-      color: #d6d3d1;
-      font-size: 1.06rem;
-      margin-bottom: 30px;
+      color: #ded6cb;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Evening Snapshot Bar */
+    .hero-snapshot {
+      position: relative;
+      z-index: 2;
+      background: rgba(18, 15, 13, 0.84);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--gold-border);
+    }
+    .snap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .snap-item {
+      padding: 24px 26px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .snap-item:last-child { border-right: none; }
+    .snap-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .snap-item strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .snap-item small { font-size: 0.84rem; color: var(--muted); }
+
+    /* Press Strip */
+    .press-strip {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: 22px 0;
+    }
+    .press-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      color: rgba(214, 178, 94, 0.62);
     }
 
-    /* Menu Section */
-    .section { padding: 88px 0; }
+    /* Sections */
+    .section { padding: 104px 0; position: relative; }
+    .section-elev { background: var(--bg-elev); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .section-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 3.5vw, 2.8rem);
-      margin-bottom: 12px;
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin-bottom: 16px;
     }
-    .menu-tabs {
+    .section-sub {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 1rem;
+    }
+
+    /* Story & Staggered Gallery */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .story-photos {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+      position: relative;
+    }
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+    }
+    .photo-frame.offset { margin-top: 44px; }
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .photo-frame:hover img { transform: scale(1.04); }
+    .photo-caption {
+      position: absolute;
+      left: 14px; bottom: 14px;
+      padding: 6px 12px;
+      background: rgba(10, 8, 7, 0.84);
+      border: 1px solid var(--gold-border);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .story-quote {
+      margin: 28px 0 32px;
+      padding: 22px 24px;
+      border-left: 2px solid var(--gold);
+      background: linear-gradient(90deg, var(--gold-soft), transparent);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.65;
+      color: #f4ede1;
+    }
+    .story-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .stat-cell strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .stat-cell span {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Menu */
+    .menu-header {
       display: flex;
-      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
       flex-wrap: wrap;
-      margin: 28px 0 36px;
+      margin-bottom: 32px;
+    }
+    .tasting-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 22px 28px;
+      margin-bottom: 32px;
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.14), rgba(23, 19, 16, 0.92));
+      border: 1px solid var(--gold-border);
+    }
+    .tasting-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.32rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+    .tasting-banner p { font-size: 0.9rem; color: #ded6cb; }
+    .tasting-price-box {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tasting-price-box strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #ffffff;
+    }
+    .tasting-price-box span { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+    .menu-tabs {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: 36px;
     }
     .tab-btn {
       min-height: 44px;
-      padding: 10px 20px;
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 22px;
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       transition: all 0.2s ease;
     }
+    .tab-btn:hover { color: #ffffff; }
     .tab-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
+      border-color: var(--gold-border);
+      color: var(--gold-bright);
       background: var(--gold-soft);
     }
     .menu-grid {
       display: none;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px 36px;
     }
     .menu-grid.active { display: grid; }
     .menu-item {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.07);
       padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .menu-item:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-2px);
+    }
+    .menu-item-top {
       display: flex;
-      justify-content: space-between;
-      gap: 16px;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .menu-item-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .menu-item h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.22rem;
-      margin-bottom: 6px;
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: #ffffff;
     }
-    .menu-item p { font-size: 0.9rem; color: var(--muted); }
+    .menu-tag {
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 2px 7px;
+      font-weight: 600;
+    }
+    .menu-leader {
+      flex: 1;
+      border-bottom: 1px dotted rgba(214, 178, 94, 0.3);
+      min-width: 18px;
+    }
     .menu-price {
       font-family: 'Playfair Display', serif;
-      color: var(--gold);
-      font-size: 1.15rem;
+      color: var(--gold-bright);
+      font-size: 1.18rem;
       font-weight: 700;
       white-space: nowrap;
     }
+    .menu-item p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
-    /* Story & Gallery */
-    .story-grid {
+    /* Private Dining Showcase */
+    .private-card {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .story-photos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .story-photos img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border: 1px solid var(--border);
-    }
-
-    /* Reservation Box */
-    .reserve-box {
+      grid-template-columns: 1.05fr 0.95fr;
+      border: 1px solid var(--gold-border);
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 44px;
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 36px;
-      align-items: center;
+      overflow: hidden;
     }
+    .private-body {
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .private-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 32px;
+    }
+    .private-list li {
+      position: relative;
+      padding-left: 22px;
+      color: #ded6cb;
+      font-size: 0.94rem;
+    }
+    .private-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.78rem;
+      top: 2px;
+    }
+    .private-media {
+      position: relative;
+      min-height: 360px;
+      background:
+        linear-gradient(90deg, rgba(23,19,16,0.5) 0%, transparent 35%),
+        url('../assets/images/restaurant-interior.jpg') center/cover no-repeat;
+    }
+
+    /* Reservations */
+    .reserve-box {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--gold-border);
+      padding: 52px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .hours-card {
+      margin-top: 24px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      background: rgba(10, 8, 7, 0.55);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .hours-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    .hours-card strong { color: #ffffff; }
     .reserve-form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
     }
     .reserve-form input, .reserve-form select {
-      background: #0c0a09;
-      border: 1px solid rgba(255,255,255,0.16);
+      min-height: 48px;
+      background: #0a0807;
+      border: 1px solid rgba(255,248,235,0.16);
       color: #ffffff;
       padding: 12px 14px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease;
+    }
+    .reserve-form input:focus, .reserve-form select:focus {
+      border-color: var(--gold);
+      outline: none;
     }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
     .reserve-form .full { grid-column: 1 / -1; }
     .reserve-msg {
       display: none;
       grid-column: 1 / -1;
-      padding: 12px 14px;
+      padding: 14px 16px;
       background: var(--gold-soft);
       border: 1px solid var(--gold);
       color: #fef08a;
+      font-size: 0.92rem;
+    }
+
+    /* Rich Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: #070504;
+      padding: 68px 0 32px;
+      color: var(--muted);
       font-size: 0.9rem;
     }
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 36px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .ft-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 0.85fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--line);
     }
+    .ft-col h4 {
+      font-size: 0.74rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .ft-col p { font-size: 0.88rem; line-height: 1.75; color: var(--muted); }
+    .ft-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+    .ft-bottom a:hover { color: var(--gold-bright); }
 
+    @media (max-width: 960px) {
+      .story-grid, .private-card, .reserve-box { grid-template-columns: 1fr; gap: 36px; }
+      .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .snap-grid { grid-template-columns: 1fr; }
+      .snap-item { border-right: none; border-bottom: 1px solid var(--line); padding: 18px 20px; }
+      .snap-item:last-child { border-bottom: none; }
+      .private-body { padding: 36px 26px; }
+      .private-media { min-height: 260px; }
+    }
     @media (max-width: 820px) {
       .resto-links { display: none; }
-      .menu-grid.active, .story-grid, .reserve-box, .reserve-form { grid-template-columns: 1fr; }
-      .reserve-box { padding: 28px 20px; }
+      .menu-grid.active, .reserve-form { grid-template-columns: 1fr; }
+      .reserve-box { padding: 30px 22px; }
+      .section { padding: 72px 0; }
+      .photo-frame.offset { margin-top: 0; }
+      .vr-note { display: none; }
     }
-    @media (max-width: 480px) { .container { padding: 0 16px; } .vr-preview-bar { padding: 10px 14px; } }
+    @media (max-width: 560px) {
+      .container { padding: 0 18px; }
+      .ft-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .stat-cell strong { font-size: 1.55rem; }
+      .tasting-price-box { text-align: left; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -344,186 +761,460 @@
       <span>Back to yourwebpage.online</span>
     </a>
     <div class="vr-preview-actions">
-      <span style="font-size:0.78rem; color:#94a3b8;">Example site only — yours can be completely customized</span>
+      <span class="vr-note">Live sample — fully customizable for your business</span>
+      <div class="vr-lang-wrap" role="navigation" aria-label="Language"><a href="/templates/template-1.html" class="vr-lang active" aria-current="true">EN</a><span class="vr-lang-sep" aria-hidden="true">|</span><a href="/fr/templates/template-1.html" class="vr-lang">FR</a><span class="vr-lang-sep" aria-hidden="true">|</span><a href="/es/templates/template-1.html" class="vr-lang">ES</a></div>
       <a href="../index.html#portfolio" class="vr-btn-back">← All Samples</a>
       <a href="../booking.html" class="vr-btn-book">Want a site like this? Book now</a>
     </div>
   </div>
 
-  <div class="container">
-    <nav class="resto-nav">
-      <a href="#main-content" class="resto-brand">MAISON LAURENT</a>
-      <div class="resto-links">
-        <a href="#menu">Menu</a>
-        <a href="#story">The Space</a>
-        <a href="#reserve">Reservations</a>
-      </div>
-      <a href="../booking.html" class="gold-btn">Book a Table</a>
-    </nav>
-  </div>
-
-  <section id="main-content" class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
+  <header class="resto-header">
     <div class="container">
-      <div class="hero-content">
-        <span class="eyebrow">King Street West • Ontario</span>
-        <h1>Seasonal Canadian Gastronomy, <em>After Dark.</em></h1>
-        <p>From morning espresso &amp; laminated pastries to an intimate seven-course tasting menu crafted with Ontario farms and coastal fisheries.</p>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <a href="../booking.html" class="gold-btn solid">Reserve a Table</a>
-          <a href="#menu" class="gold-btn">Explore Menu</a>
+      <nav class="resto-nav" aria-label="Restaurant navigation">
+        <a href="#main-content" class="resto-brand">
+          <strong>MAISON LAURENT</strong>
+          <span>Gastronomy &amp; Café</span>
+        </a>
+        <div class="resto-links">
+          <a href="#story">The Space</a>
+          <a href="#menu">Menu</a>
+          <a href="#private">Private Dining</a>
+          <a href="#reserve">Reservations</a>
         </div>
+        <a href="#reserve" class="gold-btn">Book a Table</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">Featured in Canada’s 100 Best • Ontario VQA Partner</span>
+          <span class="eyebrow">418 King Street West • Ontario</span>
+          <h1>Seasonal Canadian Gastronomy, <em>After Dark.</em></h1>
+          <p>From morning espresso and laminated pastries to an intimate seven-course tasting menu forged over live white-oak embers with Ontario farms and Atlantic fisheries.</p>
+          <div class="hero-actions">
+            <a href="#reserve" class="gold-btn solid">Reserve a Table</a>
+            <a href="#menu" class="gold-btn">Explore the Menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-snapshot">
+        <div class="container">
+          <div class="snap-grid">
+        <div class="snap-item">
+          <span class="snap-kicker">Tonight’s Tasting</span>
+          <strong>7 Courses • $145 CAD</strong>
+          <small>Optional VQA & Old-World wine pairing +$95</small>
+        </div>
+        <div class="snap-item">
+          <span class="snap-kicker">Chef’s Counter</span>
+          <strong>14 Walnut Seats</strong>
+          <small>Front-row view of the open hearth kitchen</small>
+        </div>
+        <div class="snap-item">
+          <span class="snap-kicker">Morning Café</span>
+          <strong>Daily 8 AM – 3 PM</strong>
+          <small>Single-origin espresso & fresh viennoiserie</small>
+        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="press-strip" aria-label="Press and recognition">
+      <div class="container press-row">
+        <span>CANADA’S 100 BEST</span>
+        <span>ENROUTE MAGAZINE</span>
+        <span>ONTARIO VQA CELLAR</span>
+        <span>THE GLOBE & MAIL</span>
+        <span>MICHELIN GUIDE WATCH</span>
       </div>
     </div>
-  </section>
 
-  <section id="menu" class="section">
-    <div class="container">
-      <span class="eyebrow">Culinary Selection</span>
-      <h2 class="section-title">Curated Menu &amp; Café</h2>
-
-      <div class="menu-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="dinner" type="button">Dinner Tasting</button>
-        <button class="tab-btn" data-tab="cafe" type="button">Artisan Café</button>
-        <button class="tab-btn" data-tab="wine" type="button">Wine &amp; Cocktails</button>
+    <section id="story" class="section">
+      <div class="container story-grid">
+        <div class="story-photos">
+          <div class="photo-frame">
+            <img src="../assets/images/restaurant-interior.jpg" alt="Candlelit dining room" loading="lazy" width="1400" height="933" decoding="async">
+            <span class="photo-caption">Open Hearth • King Street West</span>
+          </div>
+          <div class="photo-frame offset">
+            <img src="../assets/images/restaurant-dish.jpg" alt="Seasonal tasting course" loading="lazy" width="1400" height="2100" decoding="async">
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">The Philosophy</span>
+          <h2 class="section-title">Intimate Architecture, Unhurried Evenings.</h2>
+          <p class="section-sub">Built around a custom cast-iron hearth and a hand-finished 14-seat Ontario black walnut counter, Maison Laurent pairs old-world hospitality with ingredients harvested within hours of service.</p>
+          <blockquote class="story-quote">
+            “Every plate begins with fire, restraint, and growers we know by first name—from Prince Edward County vines to Digby Bay scallops.”
+            <cite>— Chef Julien Laurent, Founder</cite>
+          </blockquote>
+          <div class="stats-row">
+          <div class="stat-cell">
+            <strong>14</strong>
+            <span>Chef’s Counter Seats</span>
+          </div>
+          <div class="stat-cell">
+            <strong>280+</strong>
+            <span>Cellar Labels</span>
+          </div>
+          <div class="stat-cell">
+            <strong>100%</strong>
+            <span>Canadian Harvest</span>
+          </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section id="menu" class="section section-elev">
+      <div class="container">
+        <div class="menu-header">
+          <div>
+            <span class="eyebrow">Culinary Selection</span>
+            <h2 class="section-title">Curated Menu &amp; Artisan Café</h2>
+            <p class="section-sub">Our menu shifts weekly with Ontario’s micro-seasons. Toggle between evening tasting dishes, morning café pastries, and our cellar list.</p>
+          </div>
+          <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="dinner" type="button" role="tab">Dinner Tasting</button>
+        <button class="tab-btn" data-tab="cafe" type="button" role="tab">Artisan Café</button>
+        <button class="tab-btn" data-tab="wine" type="button" role="tab">Wine & Cocktails</button>
+          </div>
+        </div>
+
+        <div class="tasting-banner">
+          <div>
+            <h3>Chef’s Seven-Course Tasting Experience</h3>
+            <p>Available Tuesday through Sunday evenings • Dietary adaptations prepared with 24 hours’ notice.</p>
+          </div>
+          <div class="tasting-price-box">
+            <strong>$145 CAD</strong>
+            <span>Sommelier Pairing +$95</span>
+          </div>
+        </div>
 
       <div class="menu-grid active" id="tab-dinner">
-        <div class="menu-item">
-          <div>
-            <h3>Digby Scallop Crudo</h3>
-            <p>Sea buckthorn aguachile, charred leek oil, crispy Ontario wild rice.</p>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Digby Scallop Crudo</h3>
+              <span class="menu-tag">Signature</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$28</span>
           </div>
-          <span class="menu-price">$28</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Dry-Aged Muscovy Duck</h3>
-            <p>Blackcurrant jus, roasted sunchoke purée, pickled spruce tips.</p>
+          <p>Sea buckthorn aguachile, charred leek oil, crispy Ontario wild rice, finger lime.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Dry-Aged Muscovy Duck</h3>
+              <span class="menu-tag">Hearth</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$54</span>
           </div>
-          <span class="menu-price">$54</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Wild Chanterelle Agnolotti</h3>
-            <p>36-month aged Quebec Comté, brown butter emulsion, black truffle.</p>
+          <p>14-day aged breast, blackcurrant jus, roasted sunchoke purée, pickled spruce tips.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Wild Chanterelle Agnolotti</h3>
+              <span class="menu-tag">Vegetarian</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$38</span>
           </div>
-          <span class="menu-price">$38</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Charred AAA Ribeye</h3>
-            <p>Bone marrow bordelaise, smoked pomme purée, blistered maitake.</p>
+          <p>36-month aged Quebec Comté, brown butter emulsion, shaved Périgord black truffle.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Charred AAA Ribeye</h3>
+              <span class="menu-tag">For Two / One</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$76</span>
           </div>
-          <span class="menu-price">$76</span>
-        </div>
+          <p>Bone marrow bordelaise, smoked Yukon Gold pomme purée, blistered maitake.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Cedar-Planked Sablefish</h3>
+              <span class="menu-tag">GF</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$49</span>
+          </div>
+          <p>Smoked dashi broth, charred bok choy, crispy shallots, fermented maple glaze.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Dark Chocolate &amp; Birch Tart</h3>
+              <span class="menu-tag">Dessert</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$19</span>
+          </div>
+          <p>70% Valrhona ganache, roasted hazelnut praline, birch syrup crème fraîche.</p>
+        </article>
       </div>
 
       <div class="menu-grid" id="tab-cafe">
-        <div class="menu-item">
-          <div>
-            <h3>Single-Origin Cortado</h3>
-            <p>Small-batch Ethiopian roast, velvety steamed organic oat or whole milk.</p>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Single-Origin Cortado</h3>
+              <span class="menu-tag">House Roast</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$6</span>
           </div>
-          <span class="menu-price">$6</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Maple Cardamom Kouign-Amann</h3>
-            <p>Caramelized laminated pastry glazed with Quebec dark amber maple.</p>
+          <p>Small-batch Ethiopian natural roast, velvety steamed organic oat or whole milk.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Maple Cardamom Kouign-Amann</h3>
+              <span class="menu-tag">Baked 7 AM</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$8</span>
           </div>
-          <span class="menu-price">$8</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Smoked Salmon Tartine</h3>
-            <p>Country sourdough, whipped dill crème fraîche, caper berries.</p>
+          <p>Caramelized laminated pastry glazed with Quebec dark amber maple and green cardamom.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Smoked Salmon Tartine</h3>
+              <span class="menu-tag">Savory</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$21</span>
           </div>
-          <span class="menu-price">$21</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Matcha Pistachio Éclair</h3>
-            <p>Uji ceremonial matcha diplomat cream, roasted Sicilian pistachio.</p>
+          <p>Country sourdough, whipped dill crème fraîche, caper berries, pickled shallots.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Matcha Pistachio Éclair</h3>
+              <span class="menu-tag">Pastry</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$11</span>
           </div>
-          <span class="menu-price">$11</span>
-        </div>
+          <p>Uji ceremonial matcha diplomat cream, roasted Sicilian pistachio praline glaze.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Truffle Soft-Scramble Brioche</h3>
+              <span class="menu-tag">Brunch</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$18</span>
+          </div>
+          <p>Pasture-raised eggs, aged Gruyère, fresh chives, toasted house milk brioche.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Cold-Pressed Honeycrisp Tonic</h3>
+              <span class="menu-tag">Seasonal</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$9</span>
+          </div>
+          <p>Ontario orchard apple cider reduction, rosemary sprig, sparkling tonic water.</p>
+        </article>
       </div>
 
       <div class="menu-grid" id="tab-wine">
-        <div class="menu-item">
-          <div>
-            <h3>Niagara Peninsula Pinot Noir</h3>
-            <p>2021 Reserve • Silky red cherry, forest floor, subtle French oak.</p>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Niagara Peninsula Pinot Noir</h3>
+              <span class="menu-tag">VQA 2021</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$24 / gl</span>
           </div>
-          <span class="menu-price">$24 / gl</span>
-        </div>
-        <div class="menu-item">
-          <div>
-            <h3>Smoked Cedar Old Fashioned</h3>
-            <p>Canadian rye whisky, maple bitters, charred cedarwood smoke.</p>
+          <p>Reserve single-vineyard • Silky red cherry, forest floor, subtle French oak.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Smoked Cedar Old Fashioned</h3>
+              <span class="menu-tag">House Cocktail</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$22</span>
           </div>
-          <span class="menu-price">$22</span>
+          <p>Small-batch Canadian rye whisky, charred maple bitters, torched cedar smoke.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Prince Edward County Chardonnay</h3>
+              <span class="menu-tag">VQA 2022</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$23 / gl</span>
+          </div>
+          <p>Limestone-driven minerality, Meyer lemon zest, toasted brioche finish.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Blackcurrant &amp; Spruce Negroni</h3>
+              <span class="menu-tag">Aperitif</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$21</span>
+          </div>
+          <p>Botanical Ontario gin, wild cassis liqueur, sweet vermouth, spruce tip oil.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Champagne Blanc de Blancs</h3>
+              <span class="menu-tag">Grower NV</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$34 / gl</span>
+          </div>
+          <p>Crisp green apple, chalky salinity, fine persistent mousse — Côte des Blancs.</p>
+        </article>
+        <article class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-title">
+              <h3>Botanical Zero-Proof Spritz</h3>
+              <span class="menu-tag">0% ABV</span>
+            </div>
+            <span class="menu-leader" aria-hidden="true"></span>
+            <span class="menu-price">$15</span>
+          </div>
+          <p>Distilled juniper &amp; gentian botanicals, blood orange, verjus, tonic.</p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <section id="private" class="section">
+      <div class="container">
+        <div class="private-card">
+          <div class="private-body">
+            <span class="eyebrow">Private Dining &amp; Cellar</span>
+            <h2 class="section-title">The Walnut Cellar Room</h2>
+            <p class="section-sub">Enclosed behind floor-to-ceiling smoked glass and 280 cellar bottles, our private dining room hosts 10 to 18 guests for executive dinners, anniversaries, and custom sommelier tastings.</p>
+            <ul class="private-list">
+          <li>Dedicated sommelier &amp; printed bespoke tasting menus</li>
+          <li>Private audio, warm candlelight &amp; custom floral styling</li>
+          <li>Available Tuesday–Sunday evenings with zero room rental fee (minimum spend applies)</li>
+            </ul>
+            <div>
+              <a href="../booking.html" class="gold-btn">Inquire About Private Events</a>
+            </div>
+          </div>
+          <div class="private-media" aria-hidden="true"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="story" class="section" style="padding-top:0;">
-    <div class="container story-grid">
-      <div class="story-photos">
-        <img src="../assets/images/restaurant-interior.jpg" alt="Candlelit fine dining interior" loading="lazy" width="1400" height="933" decoding="async">
-        <img src="../assets/images/restaurant-dish.jpg" alt="Plated fine dining dish" loading="lazy" width="1400" height="2100" decoding="async">
-      </div>
-      <div>
-        <span class="eyebrow">The Atmosphere</span>
-        <h2 class="section-title">Intimate Architecture, Unhurried Evenings</h2>
-        <p style="color:var(--muted); margin-bottom:20px;">
-          Designed around an open hearth and a 14-seat walnut chef’s counter, Maison Laurent pairs old-world hospitality with contemporary Canadian ingredients.
-        </p>
-        <p style="color:var(--muted);">
-          <strong>Café Hours:</strong> Daily 8:00 AM – 3:00 PM<br>
-          <strong>Dinner Service:</strong> Tue – Sun, 5:30 PM – 11:00 PM
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="reserve" class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="reserve-box">
-        <div>
-          <span class="eyebrow">Reservations</span>
-          <h2 class="section-title" style="margin-bottom:10px;">Reserve Your Evening</h2>
-          <p style="color:var(--muted);">Interactive reservation preview. Select your party size and preferred seating time.</p>
+    <section id="reserve" class="section section-elev">
+      <div class="container">
+        <div class="reserve-box">
+          <div>
+            <span class="eyebrow">Reservations</span>
+            <h2 class="section-title">Reserve Your Evening</h2>
+            <p class="section-sub">Interactive reservation preview. Select your preferred seating area, party size, date, and evening time.</p>
+            <div class="hours-card">
+              <h3>Hours &amp; Location</h3>
+              <p><strong>Artisan Café:</strong> Daily, 8:00 AM – 3:00 PM<br><strong>Dinner Service:</strong> Tue – Sun, 5:30 PM – 11:00 PM<br><strong>Address:</strong> 418 King Street West, Ontario<br><strong>Dress Code:</strong> Smart Casual</p>
+            </div>
+          </div>
+          <form class="reserve-form" id="restoReserveForm">
+            <div class="hp-field" aria-hidden="true"><label for="hpResto">Do not fill</label><input type="text" id="hpResto" name="_hp_resto" tabindex="-1" autocomplete="new-password"></div>
+            <div class="field">
+              <label for="restoName">Guest Name</label>
+              <input type="text" id="restoName" placeholder="e.g., Clara Beaumont" required>
+            </div>
+            <div class="field">
+              <label for="restoParty">Party Size</label>
+              <select id="restoParty">
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>8 Guests (Large Table)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="restoDate">Preferred Date</label>
+              <input type="date" id="restoDate" required>
+            </div>
+            <div class="field">
+              <label for="restoTime">Seating Time</label>
+              <select id="restoTime">
+              <option>5:45 PM</option>
+              <option>6:30 PM</option>
+              <option>7:30 PM</option>
+              <option>8:30 PM</option>
+              <option>9:15 PM</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="restoArea">Dining Area</label>
+              <select id="restoArea">
+              <option>Main Dining Room</option>
+              <option>Walnut Chef’s Counter</option>
+              <option>Intimate Booth</option>
+              </select>
+            </div>
+            <button type="submit" class="gold-btn solid full">Confirm Table Preview</button>
+            <div class="reserve-msg" id="restoMsg" role="status" aria-live="polite">Table preview confirmed! (Sample demo — <a href="../booking.html" style="text-decoration:underline; font-weight:700;">book a real site like this at yourwebpage.online</a>.)</div>
+          </form>
         </div>
-        <form class="reserve-form" id="restoReserveForm">
-          <div class="hp-field" aria-hidden="true"><label for="hpResto">Do not fill</label><input type="text" id="hpResto" name="_hp_resto" tabindex="-1" autocomplete="new-password"></div>
-          <input type="text" aria-label="Your Name" placeholder="Your Name" required>
-          <select aria-label="Party Size">
-            <option>2 Guests</option>
-            <option>4 Guests</option>
-            <option>6 Guests</option>
-          </select>
-          <input type="date" aria-label="Reservation Date" required>
-          <select aria-label="Time">
-            <option>6:30 PM</option>
-            <option>7:30 PM</option>
-            <option>8:30 PM</option>
-          </select>
-          <button type="submit" class="gold-btn solid full">Confirm Preview</button>
-          <div class="reserve-msg" id="restoMsg">Table preview confirmed! (Sample demo — <a href="../booking.html" style="text-decoration:underline;">book a real site like this at yourwebpage.online</a>.)</div>
-        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
-      <p>Maison Laurent • 418 King Street West, Ontario • Sample Website by <a href="../index.html" style="color:var(--gold);">yourwebpage.online</a> • <a href="../privacy.html" style="text-decoration:underline;">Privacy Policy</a> • <a href="../terms.html" style="text-decoration:underline;">Terms of Service</a></p>
+      <div class="ft-grid">
+        <div class="ft-col">
+          <div class="resto-brand" style="margin-bottom:14px;">
+            <strong>MAISON LAURENT</strong>
+            <span>King Street West • Ontario</span>
+          </div>
+          <p>Nocturnal Canadian gastronomy &amp; morning artisan café crafted around live-fire cooking, Ontario farms, and unhurried hospitality.</p>
+        </div>
+        <div class="ft-col">
+          <h4>Hours</h4>
+          <p><strong>Artisan Café:</strong> Daily, 8:00 AM – 3:00 PM<br><strong>Dinner Service:</strong> Tue – Sun, 5:30 PM – 11:00 PM<br><strong>Address:</strong> 418 King Street West, Ontario<br><strong>Dress Code:</strong> Smart Casual</p>
+        </div>
+        <div class="ft-col">
+          <h4>Visit</h4>
+          <p>418 King Street West<br>Toronto, ON M5V 1K4<br>(416) 555-0148</p>
+        </div>
+        <div class="ft-col">
+          <h4>Built by yourwebpage.online</h4>
+          <p style="margin-bottom:14px;">This is a live hospitality showcase. Want a custom restaurant or café website tailored to your brand?</p>
+          <a href="../booking.html" class="gold-btn" style="min-height:40px; padding:8px 16px;">Start Your Website →</a>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>© 2026 Maison Laurent (Sample Concept) • Hand-coded by <a href="../index.html" style="color:var(--gold);">yourwebpage.online</a></span>
+        <span><a href="../privacy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Service</a></span>
+      </div>
     </div>
   </footer>
 
-  <script src="../script.js?v=20261219a"></script>
+  <script src="../script.js?v=20261220c"></script>
 </body>
 </html>

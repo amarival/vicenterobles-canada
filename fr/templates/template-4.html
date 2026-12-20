@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, follow">
-  <title>Exemple studio fitness Iron &amp; Maple | yourwebpage.online</title>
-  <meta name="description" content="Découvrez l’exemple fitness Iron &amp; Maple conçu par yourwebpage.online. Inclut typographie dynamique, horaire filtrable et profil d’entraîneur.">
-  <meta property="og:title" content="Exemple studio fitness Iron &amp; Maple | yourwebpage.online">
-  <meta property="og:description" content="Découvrez l’exemple fitness Iron &amp; Maple conçu par yourwebpage.online. Inclut typographie dynamique, horaire filtrable et profil d’entraîneur.">
+  <title>Exemple studio fitness Iron & Maple | yourwebpage.online</title>
+  <meta name="description" content="Découvrez l’exemple de studio fitness Iron & Maple conçu par yourwebpage.online. Design athlétique carbone et lime, horaire filtrable de 9 cours, coaching et abonnements.">
+  <meta property="og:title" content="Exemple studio fitness Iron & Maple | yourwebpage.online">
+  <meta property="og:description" content="Découvrez l’exemple de studio fitness Iron & Maple conçu par yourwebpage.online. Design athlétique carbone et lime, horaire filtrable de 9 cours, coaching et abonnements.">
   <meta property="og:url" content="https://yourwebpage.online/fr/templates/template-4.html">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <style>
@@ -18,8 +18,18 @@
     }
     @font-face {
       font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-Medium.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
       src: url('/assets/fonts/PlusJakartaSans-SemiBold.woff2') format('woff2');
       font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('/assets/fonts/PlusJakartaSans-Bold.woff2') format('woff2');
+      font-weight: 700; font-display: swap;
     }
     @font-face {
       font-family: 'Plus Jakarta Sans';
@@ -28,151 +38,280 @@
     }
     @font-face {
       font-family: 'Space Grotesk';
+      src: url('/assets/fonts/SpaceGrotesk-Medium.woff2') format('woff2');
+      font-weight: 500; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
       src: url('/assets/fonts/SpaceGrotesk-Bold.woff2') format('woff2');
       font-weight: 700; font-display: swap;
     }
 
     :root {
-      --dark: #111315;
-      --surface: #1b1f24;
-      --lime: #bef264;
-      --lime-hover: #a3e635;
+      --dark: #0c0e11;
+      --surface: #151920;
+      --surface-2: #1c222b;
+      --lime: #c6f648;
+      --lime-hover: #b2e82e;
+      --bone: #f5f6f2;
       --white: #ffffff;
       --muted: #9ca3af;
+      --line: rgba(255, 255, 255, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--dark);
+      background:
+        radial-gradient(ellipse 65% 40% at 85% 0%, rgba(198, 246, 72, 0.11), transparent 55%),
+        var(--dark);
       color: var(--white);
-      line-height: 1.6;
+      line-height: 1.62;
       overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
     :focus-visible { outline: 2.5px solid var(--lime); outline-offset: 3px; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; height: auto; display: block; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
+    /* Agency Preview Bar */
     .vr-preview-bar {
       position: sticky;
       top: 0;
-      z-index: 200;
-      background: #0b1120;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 10px 20px;
+      z-index: 300;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .vr-preview-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-    .vr-preview-left svg { width: 30px; height: 30px; }
+    .vr-preview-left { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; color: #f8fafc; }
+    .vr-preview-left svg { width: 28px; height: 28px; flex-shrink: 0; }
     .vr-preview-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .vr-note { font-size: 0.76rem; color: #94a3b8; }
+    .vr-lang-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.75rem; font-weight: 700;
+    }
+    .vr-lang { color: #94a3b8; padding: 2px 3px; }
+    .vr-lang.active, .vr-lang:hover { color: #ffffff; }
+    .vr-lang-sep { color: #475569; }
     .vr-btn-back {
-      display: inline-flex; align-items: center; min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.22);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #e2e8f0;
+      display: inline-flex; align-items: center; min-height: 36px;
+      padding: 6px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.8rem; font-weight: 600; color: #e2e8f0;
     }
     .vr-btn-book {
-      display: inline-flex; align-items: center; min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 8px;
-      background: #e11d48;
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; min-height: 36px;
+      padding: 6px 14px; border-radius: 8px;
+      background: #e11d48; color: #ffffff;
+      font-size: 0.8rem; font-weight: 700;
     }
 
+    /* Studio Nav */
+    .fit-header { border-bottom: 1px solid var(--line); background: rgba(12, 14, 17, 0.82); backdrop-filter: blur(10px); }
     .fit-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0; gap: 20px;
     }
     .fit-logo {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 1.35rem;
+      font-size: 1.42rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
     .fit-logo span { color: var(--lime); }
-    .fit-links { display: flex; gap: 26px; font-weight: 600; font-size: 0.92rem; color: var(--muted); }
+    .fit-links { display: flex; gap: 28px; font-weight: 600; font-size: 0.86rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
     .fit-links a:hover { color: var(--lime); }
     .lime-btn {
-      display: inline-block;
-      padding: 13px 24px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
       background: var(--lime);
-      color: #111315;
+      color: #0c0e11;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-radius: 6px;
-      border: none;
+      letter-spacing: 0.06em;
+      border-radius: 8px;
+      border: 1px solid var(--lime);
       cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .lime-btn:hover { background: var(--lime-hover); }
+    .lime-btn:hover { background: var(--lime-hover); transform: translateY(-1px); }
+    .dark-outline-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      background: var(--surface);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: all 0.2s ease;
+    }
+    .dark-outline-btn:hover { border-color: var(--lime); color: var(--lime); }
+    .full { width: 100%; }
 
+    /* Hero */
     .hero {
-      padding: 56px 0 80px;
+      padding: 64px 0 84px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
       align-items: center;
     }
     .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(198, 246, 72, 0.12);
+      border: 1px solid rgba(198, 246, 72, 0.34);
+      color: var(--lime);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.74rem;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.85rem, 5.6vw, 4.7rem);
+      line-height: 0.97;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero p { color: var(--muted); font-size: 1.06rem; line-height: 1.72; margin-bottom: 30px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+    .hstats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .hstat strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.7rem;
+      color: var(--lime);
+      line-height: 1.1;
+    }
+    .hstat span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .hero-visual { position: relative; }
+    .hero-img {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 246, 72, 0.35);
+      box-shadow: 0 28px 65px -20px rgba(0, 0, 0, 0.8);
+    }
+    .hero-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .hero-float {
+      position: absolute;
+      left: 18px; right: 18px; bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(12, 14, 17, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(198, 246, 72, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-float small { display: block; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; }
+    .hero-float strong { font-family: 'Space Grotesk', sans-serif; font-size: 0.98rem; color: #ffffff; }
+    .spots-pill {
+      padding: 5px 10px; border-radius: 6px;
+      background: var(--lime); color: #0c0e11;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section { padding: 88px 0; }
+    .section-eyebrow {
       display: inline-block;
       color: var(--lime);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-size: 0.8rem;
-      margin-bottom: 14px;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      margin-bottom: 10px;
     }
-    .hero h1 {
+    .section-h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
-      line-height: 1.02;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
       text-transform: uppercase;
-      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 12px;
     }
-    .hero h1 span { color: var(--lime); }
-    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 28px; max-width: 520px; }
-    .hero-img {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid rgba(190, 242, 100, 0.3);
-    }
-    .hero-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-    .section { padding: 72px 0; }
-    .section-light { background: #ffffff; color: #111315; }
-    .sched-filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 28px; }
+    /* Training Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .pillar-card {
+      padding: 30px 26px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .pillar-card:hover { border-color: rgba(198, 246, 72, 0.5); transform: translateY(-3px); }
+    .pillar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .pillar-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--lime); }
+    .pillar-meta { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .pillar-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.32rem; text-transform: uppercase; margin-bottom: 10px; }
+    .pillar-card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* High-Contrast Light Schedule Section */
+    .section-light {
+      background: var(--bone);
+      color: #111315;
+    }
+    .section-light .section-eyebrow { color: #4d7c0f; }
+    .sched-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px; margin-bottom: 34px;
+    }
+    .sched-top p { color: #4b5563; max-width: 520px; }
+    .sched-filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .sfilter {
       min-height: 44px;
-      padding: 8px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1.5px solid #d1d5db;
-      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
       font-family: inherit;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
+    .sfilter:hover { border-color: #111315; color: #111315; }
     .sfilter.active {
       background: #111315;
       color: var(--lime);
@@ -184,52 +323,151 @@
       gap: 20px;
     }
     .class-card {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 22px;
-      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid #e2e4dd;
+      border-radius: 14px;
+      padding: 24px;
+      background: #ffffff;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
+    .class-card:hover {
+      transform: translateY(-3px);
+      border-color: #111315;
+      box-shadow: 0 14px 32px -14px rgba(17, 19, 21, 0.2);
+    }
+    .class-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .class-time {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #4d7c0f;
     }
-    .class-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin: 6px 0; }
-    .class-card p { font-size: 0.9rem; color: #4b5563; }
+    .class-badge {
+      padding: 3px 9px; border-radius: 6px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+    }
+    .badge-strength { background: #111315; color: var(--lime); }
+    .badge-hiit { background: #fee2e2; color: #b91c1c; }
+    .badge-mobility { background: #e0f2fe; color: #0369a1; }
+    .class-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin-bottom: 8px; color: #111315; }
+    .class-card p { font-size: 0.9rem; color: #4b5563; line-height: 1.58; margin-bottom: 18px; flex: 1; }
+    .class-foot { padding-top: 14px; border-top: 1px solid #eceee8; display: flex; flex-direction: column; gap: 10px; }
+    .class-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 600; color: #475569; }
+    .intensity { display: inline-flex; gap: 4px; }
+    .intensity i { width: 7px; height: 7px; border-radius: 50%; background: #d1d5db; display: block; }
+    .intensity i.on { background: #111315; }
+    .class-link { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #111315; }
+    .class-link:hover { color: #4d7c0f; }
 
+    /* Coach Showcase */
     .trainer-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 44px;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 52px;
       align-items: center;
     }
-    .trainer-photos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
+    .trainer-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
     .trainer-photos img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border-radius: 10px;
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+      border-radius: 14px; border: 1px solid var(--line);
+    }
+    .trainer-photos img:last-child { margin-top: 32px; border-color: rgba(198, 246, 72, 0.35); }
+    .cred-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 30px;
+    }
+    .cred-list li {
+      padding: 7px 13px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 0.82rem; font-weight: 600; color: #e5e7eb;
     }
 
+    /* Membership Tiers */
+    .mem-section { background: #08090c; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+    .mem-card {
+      display: flex; flex-direction: column;
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .mem-card.featured {
+      border-color: var(--lime);
+      background: linear-gradient(180deg, rgba(198, 246, 72, 0.08), var(--surface));
+      box-shadow: 0 24px 60px -24px rgba(198, 246, 72, 0.22);
+    }
+    .mem-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .mem-top h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; text-transform: uppercase; }
+    .mem-badge {
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--lime); color: #0c0e11;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+    }
+    .mem-price strong { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; color: #ffffff; }
+    .mem-price span { font-size: 0.86rem; color: var(--muted); }
+    .mem-list {
+      list-style: none; display: grid; gap: 11px;
+      margin: 22px 0 28px; padding-top: 20px; border-top: 1px solid var(--line);
+      color: #d1d5db; font-size: 0.9rem; flex: 1;
+    }
+    .mem-list li { display: flex; gap: 10px; }
+    .mem-list span { color: var(--lime); font-weight: 800; }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 44px;
+    }
+    .result-quote {
+      padding: 26px 28px;
+      border-radius: 14px;
+      background: var(--surface);
+      border-left: 3px solid var(--lime);
+    }
+    .result-quote p { font-size: 0.96rem; color: #f3f4f6; line-height: 1.65; margin-bottom: 10px; }
+    .result-quote cite { font-style: normal; font-size: 0.8rem; font-weight: 700; color: var(--lime); }
+
+    /* Footer */
     footer {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding: 32px 0;
-      text-align: center;
+      padding: 64px 0 32px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
+    .ft-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr 0.85fr 1.1fr;
+      gap: 36px;
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ft-col h4 { font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+    .ft-col p { line-height: 1.75; }
+    .ft-bottom { padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; }
 
-    @media (max-width: 860px) {
-      .hero, .sched-grid, .trainer-grid { grid-template-columns: 1fr; }
-      .fit-links { display: none; }
+    @media (max-width: 960px) {
+      .hero, .trainer-grid { grid-template-columns: 1fr; }
+      .pillars-grid, .sched-grid, .mem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 480px) { .container { padding: 0 16px; } .vr-preview-bar { padding: 10px 14px; } }
+    @media (max-width: 760px) {
+      .fit-links, .vr-note { display: none; }
+      .pillars-grid, .sched-grid, .mem-grid, .quotes-grid, .ft-grid { grid-template-columns: 1fr; }
+      .trainer-photos img:last-child { margin-top: 0; }
+      .section { padding: 68px 0; }
+    }
+    @media (max-width: 480px) { .container { padding: 0 18px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -237,6 +475,7 @@
   </style>
 </head>
 <body>
+  <!-- yourwebpage.online Preview Bar -->
   <div class="vr-preview-bar">
     <a href="/fr/" class="vr-preview-left">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -254,91 +493,368 @@
       <span>Retour à yourwebpage.online</span>
     </a>
     <div class="vr-preview-actions">
-      <span style="font-size:0.78rem; color:#94a3b8;">Exemple seulement — votre site peut être entièrement personnalisé</span>
+      <span class="vr-note">Site exemple — 100 % personnalisable pour votre entreprise</span>
+      <div class="vr-lang-wrap" role="navigation" aria-label="Language"><a href="/templates/template-4.html" class="vr-lang">EN</a><span class="vr-lang-sep" aria-hidden="true">|</span><a href="/fr/templates/template-4.html" class="vr-lang active" aria-current="true">FR</a><span class="vr-lang-sep" aria-hidden="true">|</span><a href="/es/templates/template-4.html" class="vr-lang">ES</a></div>
       <a href="/fr/#portfolio" class="vr-btn-back">← Tous les exemples</a>
-      <a href="/fr/booking.html" class="vr-btn-book">Vous voulez un site comme celui-ci ? Réservez</a>
+      <a href="/fr/booking.html" class="vr-btn-book">Un site comme celui-ci ? Réserver</a>
     </div>
   </div>
 
-  <div class="container">
-    <nav class="fit-nav">
-      <a href="#main-content" class="fit-logo">IRON <span>&amp;</span> MAPLE</a>
-      <div class="fit-links">
-        <a href="#schedule">Horaire des cours</a>
-        <a href="#coach">Encadrement</a>
-      </div>
-      <a href="/fr/booking.html" class="lime-btn">Rejoindre le studio</a>
-    </nav>
+  <header class="fit-header">
+    <div class="container">
+      <nav class="fit-nav" aria-label="Studio navigation">
+        <a href="#main-content" class="fit-logo">IRON <span>&amp;</span> MAPLE</a>
+        <div class="fit-links">
+          <a href="#pillars">Programmes</a>
+          <a href="#schedule">Horaire</a>
+          <a href="#coach">Coaching</a>
+          <a href="#membership">Abonnements</a>
+        </div>
+        <a href="/fr/booking.html" class="lime-btn" style="min-height:42px; padding:9px 18px;">Essai gratuit</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="main-content" class="hero">
+  <main id="main-content">
+    <section class="container hero">
       <div>
-        <span class="hero-tag">Liberty Village • Ontario</span>
-        <h1>Entraînez-vous fort. Bougez <span>mieux.</span></h1>
-        <p>Conditionnement en petits groupes, haltérophilie olympique et entraînement privé 1 à 1 conçus pour des résultats concrets et durables.</p>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <span class="hero-tag">Liberty Village • 85 Hanna Ave, Ontario</span>
+        <h1>Entraînez-vous fort.<br>Bougez <span>plus fort.</span></h1>
+        <p>Force en petits groupes, haltérophilie olympique et coaching privé conçus pour les Canadiens actifs qui veulent des résultats mesurables.</p>
+        <div class="hero-actions">
           <a href="#schedule" class="lime-btn">Voir l’horaire</a>
-          <a href="#coach" class="lime-btn" style="background:var(--surface); color:#fff;">Rencontrer le coach</a>
+          <a href="/fr/booking.html" class="dark-outline-btn">Réserver un essai gratuit</a>
+        </div>
+        <div class="hstats">
+          <div class="hstat">
+            <strong>8 MAX</strong>
+            <span>Athlètes / cours</span>
+          </div>
+          <div class="hstat">
+            <strong>6 500</strong>
+            <span>Pi² de turf & racks</span>
+          </div>
+          <div class="hstat">
+            <strong>4,9 ★</strong>
+            <span>Note des membres</span>
+          </div>
         </div>
       </div>
-      <div class="hero-img">
-        <img src="/assets/images/fitness-hero.jpg" alt="Athlète à l’entraînement chez Iron and Maple" width="1400" height="933" decoding="async">
+
+      <div class="hero-visual">
+        <div class="hero-img">
+          <img src="/assets/images/fitness-hero.jpg" alt="Athlete training at Iron and Maple Fitness Studio" width="1400" height="933" decoding="async">
+        </div>
+        <div class="hero-float">
+          <div>
+            <small>PROCHAINE SÉANCE</small>
+            <strong>6 h 30 • Fondations Barre</strong>
+          </div>
+          <span class="spots-pill">2 PLACES LIBRES</span>
+        </div>
       </div>
     </section>
-  </div>
 
-  <section id="schedule" class="section section-light">
-    <div class="container">
-      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:2.3rem; text-transform:uppercase;">Horaire hebdomadaire</h2>
-      <div class="sched-filters">
-        <button class="sfilter active" data-type="all" type="button">Tous les cours</button>
-        <button class="sfilter" data-type="strength" type="button">Force</button>
-        <button class="sfilter" data-type="hiit" type="button">HIIT</button>
-        <button class="sfilter" data-type="mobility" type="button">Mobilité</button>
+    <section id="pillars" class="section" style="padding-top:20px;">
+      <div class="container">
+        <span class="section-eyebrow">Système d’entraînement</span>
+        <h2 class="section-h2">Trois piliers de performance toute l’année</h2>
+        <div class="pillars-grid">
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">01</span>
+            <span class="pillar-meta">Max 8 athlètes • 50 min</span>
+          </div>
+          <h3>Force et barre</h3>
+          <p>Cages de compétition, disques calibrés et blocs de surcharge progressive sur 12 semaines.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">02</span>
+            <span class="pillar-meta">Haute intensité • 45 min</span>
+          </div>
+          <h3>Conditionnement métabolique</h3>
+          <p>Traîneaux sur turf, SkiErg Concept2, kettlebells et intervalles haute intensité.</p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-top">
+            <span class="pillar-num">03</span>
+            <span class="pillar-meta">Tous niveaux • 50 min</span>
+          </div>
+          <h3>Mobilité et longévité</h3>
+          <p>Contrôle articulaire FRC, ouverture thoracique et gainage profond pour durer sans douleur.</p>
+        </article>
+        </div>
       </div>
+    </section>
 
-      <div class="sched-grid">
-        <div class="class-card" data-type="strength">
-          <div class="class-time">Lun / Mer • 6 h 30</div>
-          <h3>Fondations à la barre</h3>
-          <p>Technique progressive de squat, soulevé de terre et développé en groupes de 8 max.</p>
+    <section id="schedule" class="section section-light">
+      <div class="container">
+        <div class="sched-top">
+          <div>
+            <span class="section-eyebrow">Horaire hebdomadaire</span>
+            <h2 class="section-h2">Filtrez votre entraînement de la semaine</h2>
+            <p>Chaque cours est limité à 8 personnes pour un suivi technique à chaque répétition.</p>
+          </div>
+          <div class="sched-filters" role="group" aria-label="Class filter">
+          <button class="sfilter active" data-type="all" type="button">Tous les cours (9)</button>
+          <button class="sfilter" data-type="strength" type="button">Force (3)</button>
+          <button class="sfilter" data-type="hiit" type="button">HIIT (3)</button>
+          <button class="sfilter" data-type="mobility" type="button">Mobilité (3)</button>
+          </div>
         </div>
-        <div class="class-card" data-type="hiit">
-          <div class="class-time">Mar / Jeu • 17 h 30</div>
-          <h3>Moteur métabolique</h3>
-          <p>45 minutes d’intervalles intenses avec traîneaux, kettlebells et rameurs.</p>
-        </div>
-        <div class="class-card" data-type="mobility">
-          <div class="class-time">Ven / Dim • 9 h 00</div>
-          <h3>Mobilité athlétique et gainage</h3>
-          <p>Longévité articulaire, mobilité thoracique et stabilité profonde du tronc.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="coach" class="section">
-    <div class="container trainer-grid">
-      <div class="trainer-photos">
-        <img src="/assets/images/fitness-trainer.jpg" alt="Entraîneur personnel accompagnant un client" loading="lazy" width="1400" height="1750" decoding="async">
-        <img src="/assets/images/fitness-studio.jpg" alt="Poids libres et zone d’entraînement moderne" loading="lazy" width="1400" height="933" decoding="async">
+        <div class="sched-grid">
+        <article class="class-card" data-type="strength">
+          <div class="class-head">
+            <span class="class-time">Lun / Mer • 6 h 30</span>
+            <span class="class-badge badge-strength">FORCE</span>
+          </div>
+          <h3>Fondations Barre</h3>
+          <p>Squat, soulevé de terre et développé strict avec charges progressives personnalisées.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Marcus • 50 min</span>
+              <span class="intensity" aria-label="Intensity 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="hiit">
+          <div class="class-head">
+            <span class="class-time">Mar / Jeu • 17 h 30</span>
+            <span class="class-badge badge-hiit">HIIT</span>
+          </div>
+          <h3>Moteur Métabolique</h3>
+          <p>45 minutes de traîneaux, complexes kettlebell et intervalles au rameur Concept2.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Nadia • 45 min</span>
+              <span class="intensity" aria-label="Intensity 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="mobility">
+          <div class="class-head">
+            <span class="class-time">Ven / Dim • 9 h 00</span>
+            <span class="class-badge badge-mobility">MOBILITÉ</span>
+          </div>
+          <h3>Mobilité Athlétique &amp; Core</h3>
+          <p>Longévité articulaire, amplitude hanches/thorax et stabilité profonde.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Devon • 50 min</span>
+              <span class="intensity" aria-label="Intensity 2 of 5"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="strength">
+          <div class="class-head">
+            <span class="class-time">Mar / Jeu • 7 h 00</span>
+            <span class="class-badge badge-strength">FORCE</span>
+          </div>
+          <h3>Puissance Haut du Corps</h3>
+          <p>Tractions lestées, développé incliné et blocs de force au-dessus de la tête.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Marcus • 50 min</span>
+              <span class="intensity" aria-label="Intensity 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="hiit">
+          <div class="class-head">
+            <span class="class-time">Mer / Ven • 12 h 15</span>
+            <span class="class-badge badge-hiit">HIIT</span>
+          </div>
+          <h3>Turf Express Midi</h3>
+          <p>Séance dynamique du midi combinant SkiErg, cordes ondulatoires et marches chargées.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Nadia • 40 min</span>
+              <span class="intensity" aria-label="Intensity 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="mobility">
+          <div class="class-head">
+            <span class="class-time">Lun / Mer • 18 h 45</span>
+            <span class="class-badge badge-mobility">MOBILITÉ</span>
+          </div>
+          <h3>Décompression du soir</h3>
+          <p>Respiration guidée et ouverture épaules/hanches pour contrer la posture de bureau.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Devon • 45 min</span>
+              <span class="intensity" aria-label="Intensity 2 of 5"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="strength">
+          <div class="class-head">
+            <span class="class-time">Sam • 10 h 00</span>
+            <span class="class-badge badge-strength">FORCE</span>
+          </div>
+          <h3>Labo Haltérophilie</h3>
+          <p>Progressions techniques d’épaulé-jeté et d’arraché en mini-groupes encadrés.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Marcus • 60 min</span>
+              <span class="intensity" aria-label="Intensity 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="hiit">
+          <div class="class-head">
+            <span class="class-time">Sam • 8 h 30</span>
+            <span class="class-badge badge-hiit">HIIT</span>
+          </div>
+          <h3>Relais Turf en duo</h3>
+          <p>Circuit énergique en binôme avec relais rameur et charges sur turf.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Nadia • 50 min</span>
+              <span class="intensity" aria-label="Intensity 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        <article class="class-card" data-type="mobility">
+          <div class="class-head">
+            <span class="class-time">Dim • 11 h 00</span>
+            <span class="class-badge badge-mobility">MOBILITÉ</span>
+          </div>
+          <h3>Résilience Coureur</h3>
+          <p>Stabilité chevilles, genoux et hanches pensée pour les coureurs de fond.</p>
+          <div class="class-foot">
+            <div class="class-meta-row">
+              <span>Coach Devon • 50 min</span>
+              <span class="intensity" aria-label="Intensity 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span>
+            </div>
+            <a href="/fr/booking.html" class="class-link">Réserver →</a>
+          </div>
+        </article>
+        </div>
       </div>
-      <div>
-        <span class="hero-tag">Entraînement privé 1 à 1</span>
-        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:2.3rem; text-transform:uppercase; margin-bottom:14px;">Un encadrement adapté à votre corps et à votre horaire</h2>
-        <p style="color:var(--muted); margin-bottom:24px;">
-          Que vous prépariez un demi-marathon, repreniez la force après une blessure ou cherchiez un suivi structuré, nos coachs certifiés bâtissent des blocs de 12 semaines sur mesure.
-        </p>
-        <a href="/fr/booking.html" class="lime-btn">Réserver une séance d’essai</a>
+    </section>
+
+    <section id="coach" class="section">
+      <div class="container trainer-grid">
+        <div class="trainer-photos">
+          <img src="/assets/images/fitness-trainer.jpg" alt="Personal trainer coaching client" loading="lazy" width="1400" height="1750" decoding="async">
+          <img src="/assets/images/fitness-studio.jpg" alt="Modern gym weights and turf" loading="lazy" width="1400" height="933" decoding="async">
+        </div>
+        <div>
+          <span class="section-eyebrow">Entraînement privé 1-sur-1</span>
+          <h2 class="section-h2">Un coaching adapté à votre corps et votre horaire</h2>
+          <p style="color:var(--muted); margin-top:14px; font-size:1rem; line-height:1.72;">Que vous prépariez un demi-marathon, repreniez la force après une blessure ou cherchiez un vrai suivi sans gym bondé, nos coachs bâtissent votre bloc sur 12 semaines.</p>
+          <ul class="cred-list">
+            <li>Coachs certifiés CSCS</li>
+            <li>Évaluation InBody &amp; force</li>
+            <li>Planification 12 semaines</li>
+          </ul>
+          <a href="/fr/booking.html" class="lime-btn">Réserver une évaluation gratuite</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="membership" class="section mem-section">
+      <div class="container">
+        <span class="section-eyebrow">Abonnements du studio</span>
+        <h2 class="section-h2">Tarifs clairs en CAD — Sans contrat annuel</h2>
+        <div class="mem-grid">
+        <article class="mem-card">
+          <div class="mem-top">
+            <h3>Forfait 10 cours</h3>
+            
+          </div>
+          <div class="mem-price"><strong>240 $</strong> <span>CAD • Valide 6 mois</span></div>
+          <ul class="mem-list">
+            <li><span>✓</span>Accès Force, HIIT et Mobilité</li>
+            <li><span>✓</span>Réservation 14 jours d’avance</li>
+            <li><span>✓</span>Serviettes et casiers inclus</li>
+            <li><span>✓</span>Pause voyage en tout temps</li>
+          </ul>
+          <a href="/fr/booking.html" class="dark-outline-btn full">Prendre 10 cours</a>
+        </article>
+        <article class="mem-card featured">
+          <div class="mem-top">
+            <h3>Studio Illimité</h3>
+            <span class="mem-badge">Meilleur choix</span>
+          </div>
+          <div class="mem-price"><strong>189 $</strong> <span>/mois CAD • Mois par mois</span></div>
+          <ul class="mem-list">
+            <li><span>✓</span>Cours en petits groupes illimités (max 8)</li>
+            <li><span>✓</span>Accès libre au turf et aux cages</li>
+            <li><span>✓</span>Bilan InBody trimestriel inclus</li>
+            <li><span>✓</span>1 passe invité par mois</li>
+          </ul>
+          <a href="/fr/booking.html" class="lime-btn full">Choisir Illimité</a>
+        </article>
+        <article class="mem-card">
+          <div class="mem-top">
+            <h3>Hybride 1-sur-1</h3>
+            
+          </div>
+          <div class="mem-price"><strong>420 $</strong> <span>/mois CAD • Suivi complet</span></div>
+          <ul class="mem-list">
+            <li><span>✓</span>4 séances privées par mois</li>
+            <li><span>✓</span>Cours en petits groupes illimités</li>
+            <li><span>✓</span>Plan 12 semaines et nutrition</li>
+            <li><span>✓</span>Suivi direct avec votre coach</li>
+          </ul>
+          <a href="/fr/booking.html" class="dark-outline-btn full">Demander un suivi</a>
+        </article>
+        </div>
+
+        <div class="quotes-grid">
+        <blockquote class="result-quote">
+          <p>« J’ai ajouté 45 lb à mon soulevé de terre en 12 semaines et mes douleurs au dos ont disparu. Meilleur coaching en petit groupe en Ontario. »</p>
+          <cite>— Jordan K., membre depuis 2024</cite>
+        </blockquote>
+        <blockquote class="result-quote">
+          <p>« Avec 8 personnes maximum, les coachs corrigent chaque série. Zéro attente pour les cages et une énergie incroyable à 6 h 30. »</p>
+          <cite>— Priya S., membre Illimité</cite>
+        </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
-      <p>Iron &amp; Maple Performance Studio • 85, avenue Hanna, Ontario • Exemple par <a href="/fr/" style="color:var(--lime);">yourwebpage.online</a> • <a href="/fr/privacy.html" style="text-decoration:underline;">Confidentialité</a> • <a href="/fr/terms.html" style="text-decoration:underline;">Conditions</a></p>
+      <div class="ft-grid">
+        <div class="ft-col">
+          <div class="fit-logo" style="margin-bottom:12px;">IRON <span>&amp;</span> MAPLE</div>
+          <p>Force en petits groupes, haltérophilie olympique et coaching privé à Liberty Village, Ontario.</p>
+        </div>
+        <div class="ft-col">
+          <h4>Heures d’ouverture</h4>
+          <p>Mon – Fri: 5:30 AM – 9:00 PM<br>Sat – Sun: 7:30 AM – 4:00 PM</p>
+        </div>
+        <div class="ft-col">
+          <h4>Adresse</h4>
+          <p>85 Hanna Ave, Unit 104<br>Liberty Village, ON<br>(416) 555-0183</p>
+        </div>
+        <div class="ft-col">
+          <h4>Conçu par yourwebpage.online</h4>
+          <p style="margin-bottom:14px;">Ceci est un exemple interactif. Vous voulez un site dynamique sur mesure pour votre gym ou studio ?</p>
+          <a href="/fr/booking.html" class="lime-btn" style="min-height:40px; padding:8px 16px;">Lancer votre site →</a>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>© 2026 Iron &amp; Maple Performance Studio (Concept exemple) • Codé à la main par <a href="/fr/" style="color:var(--lime);">yourwebpage.online</a></span>
+        <span><a href="/fr/privacy.html">Confidentialité</a> &middot; <a href="/fr/terms.html">Conditions d’utilisation</a></span>
+      </div>
     </div>
   </footer>
 
-  <script src="/script.js?v=20261219a"></script>
+  <script src="/script.js?v=20261220c"></script>
 </body>
 </html>
