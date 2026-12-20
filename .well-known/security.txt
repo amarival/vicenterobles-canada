@@ -1,4 +1,4 @@
-Contact: mailto:vicente.roblesagguirre@gmail.com
+Contact: mailto:vicente.roblesaguirre@gmail.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, fr, es
 Canonical: https://yourwebpage.online/.well-known/security.txt

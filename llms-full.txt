@@ -2,7 +2,7 @@
 
 Canonical Base URL: `https://yourwebpage.online`
 Studio: yourwebpage.online (Ontario, Canada)
-Email: `vicente.roblesagguirre@gmail.com`
+Email: `vicente.roblesaguirre@gmail.com`
 Phone (Optional Scheduled Calls): `+1-647-855-6007` (Mon, Wed, Thu & Fri, 6:00 PM – 8:00 PM EST; closed Tuesdays and weekends)
 Service Area: Ontario and businesses across Canada
 Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es/`)
@@ -48,7 +48,7 @@ Supported Site Languages: English (`/`), Canadian French (`/fr/`), Spanish (`/es
 
 ## 4. Client Journey (5 Steps)
 
-1. **Share Project Vision**: Submit details via email (`vicente.roblesagguirre@gmail.com`) or the [booking page](https://yourwebpage.online/booking.html) (supporting drag-and-drop PDFs, Word docs, images, and inspiration URLs; see the [Website Prep Checklist](https://yourwebpage.online/email-guide.html) for what to include), or book an optional 6:00–8:00 PM EST evening call (Mon, Wed, Thu, Fri).
+1. **Share Project Vision**: Submit details via email (`vicente.roblesaguirre@gmail.com`) or the [booking page](https://yourwebpage.online/booking.html) (supporting drag-and-drop PDFs, Word docs, images, and inspiration URLs; see the [Website Prep Checklist](https://yourwebpage.online/email-guide.html) for what to include), or book an optional 6:00–8:00 PM EST evening call (Mon, Wed, Thu, Fri).
 2. **Written Scope & Transparent Quote**: Receive clear page scope, timeline, and CAD quote ($2,000–$2,500) with $0 due upfront.
 3. **Custom Build, Accessibility & SEO**: Hand-coded HTML/CSS/JS build with mobile optimization, AODA/WCAG checks, edge security headers, and structured metadata.
 4. **Live Preview & Refinements**: Test the live staging link on phone and desktop and request adjustments until 100% satisfied.

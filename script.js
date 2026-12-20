@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const TARGET_EMAIL = 'vicente.roblesagguirre@gmail.com';
+  const TARGET_EMAIL = 'vicente.roblesaguirre@gmail.com';
   const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   const LOCALE_MAP = { en: 'en-CA', fr: 'fr-CA', es: 'es-ES' };
   const LOCALE = LOCALE_MAP[PAGE_LANG] || 'en-CA';
@@ -30,7 +30,7 @@
       filesCountLabel: '{count} file(s) • {size} / 10 MB',
       removeLabel: 'Remove',
       confirmSentTitle: 'Email sent!',
-      confirmSentDesc: 'Your project details, reference websites, and attached files have been sent directly to vicente.roblesagguirre@gmail.com. I will reply personally soon.',
+      confirmSentDesc: 'Your project details, reference websites, and attached files have been sent directly to vicente.roblesaguirre@gmail.com. I will reply personally soon.',
       confirmFallbackTitle: 'Your email draft is ready!',
       confirmFallbackDesc: 'Automatic sending could not complete right now. Use "Copy Message & Email Address" or "Open Email App" below to send directly (re-attach any files in your email app).',
       sendFailedPrefix: 'Could not send automatically right now — please use the email options below.'
@@ -56,7 +56,7 @@
       filesCountLabel: '{count} fichier(s) • {size} / 10 Mo',
       removeLabel: 'Supprimer',
       confirmSentTitle: 'Courriel envoyé !',
-      confirmSentDesc: 'Les détails de votre projet, vos sites de référence et vos fichiers joints ont été envoyés directement à vicente.roblesagguirre@gmail.com. Je vous répondrai personnellement sous peu.',
+      confirmSentDesc: 'Les détails de votre projet, vos sites de référence et vos fichiers joints ont été envoyés directement à vicente.roblesaguirre@gmail.com. Je vous répondrai personnellement sous peu.',
       confirmFallbackTitle: 'Votre brouillon de courriel est prêt !',
       confirmFallbackDesc: 'L’envoi automatique n’a pas pu aboutir pour le moment. Utilisez « Copier le message et le courriel » ou « Ouvrir la messagerie » ci-dessous (joignez vos fichiers dans votre messagerie).',
       sendFailedPrefix: 'Impossible d’envoyer automatiquement pour le moment — veuillez utiliser les options ci-dessous.'
@@ -82,7 +82,7 @@
       filesCountLabel: '{count} archivo(s) • {size} / 10 MB',
       removeLabel: 'Eliminar',
       confirmSentTitle: '¡Correo enviado!',
-      confirmSentDesc: 'Los detalles de tu proyecto, sitios de referencia y archivos adjuntos se han enviado directamente a vicente.roblesagguirre@gmail.com. Te responderé personalmente pronto.',
+      confirmSentDesc: 'Los detalles de tu proyecto, sitios de referencia y archivos adjuntos se han enviado directamente a vicente.roblesaguirre@gmail.com. Te responderé personalmente pronto.',
       confirmFallbackTitle: '¡Tu borrador de correo está listo!',
       confirmFallbackDesc: 'No se pudo completar el envío automático en este momento. Usa "Copiar mensaje y correo" o "Abrir aplicación de correo" abajo (adjunta tus archivos manualmente).',
       sendFailedPrefix: 'No se pudo enviar automáticamente en este momento — usa las opciones de correo de abajo.'
