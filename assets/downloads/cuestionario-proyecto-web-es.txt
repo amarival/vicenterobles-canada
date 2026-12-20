@@ -3,10 +3,11 @@ CUESTIONARIO DE PROYECTO WEB — yourwebpage.online
 ========================================================================
 
 CÓMO USAR ESTE ARCHIVO:
-1. Completa tus respuestas abajo (los puntos marcados con * son obligatorios).
-2. Guarda este archivo y envíalo por correo—junto con tu logo, fotos o PDFs—a:
-   vicente.roblesaguirre@gmail.com
-   (O simplemente copia y pega tus respuestas directamente en tu correo.)
+1. Completa tus respuestas abajo (los puntos con * son obligatorios).
+2. Deja en blanco los puntos opcionales que no apliquen o aún no tengas.
+3. Guarda este archivo y envíalo por correo—junto con tu logo, fotos,
+   PDFs o documentos Word—a: vicente.roblesaguirre@gmail.com
+   (O copia y pega tus respuestas directamente en tu correo.)
 
 ------------------------------------------------------------------------
 INFORMACIÓN OBLIGATORIA (* = Obligatorio)
@@ -18,69 +19,151 @@ INFORMACIÓN OBLIGATORIA (* = Obligatorio)
 * 2. Tu correo electrónico de contacto (y teléfono, opcional):
 
 
-* 3. Nombre del negocio (y eslogan, si tienes uno):
+* 3. Nombre del negocio y eslogan:
+     (Ortografía exacta para mostrar en el encabezado y pie de página)
 
 
-* 4. Descripción del negocio y objetivo principal del sitio web:
-     (¿Qué ofreces, a quién te diriges y qué acción principal quieres lograr—
-     llamadas, cotizaciones por correo, reservas o mostrar tu portafolio?)
+* 4. Descripción del negocio, historia y objetivo principal de la web:
+     - Qué ofreces, tu historia y años de experiencia:
+     - Objetivo principal (recibir llamadas, cotizaciones por correo,
+       reservas o mostrar tu portafolio):
 
 
-* 5. Principales servicios, productos o menú (con precios o "Solicitar cotización"):
+* 5. Lista de servicios, productos o menú:
+     (Descripciones breves y precios, o indica si debemos mostrar
+     "Solicitar cotización")
 
 
 * 6. Datos de contacto públicos para mostrar en el sitio:
-     (Dirección / ciudad / zona de servicio, teléfono público, correo público)
+     - Teléfono público:
+     - Correo de atención al cliente:
+     - WhatsApp / línea de mensajes (si la usas):
 
 
 ------------------------------------------------------------------------
-DETALLES OPCIONALES (Completa lo que aplique — puedes dejar en blanco el resto)
+01. DIRECCIÓN, HORARIOS Y REDES SOCIALES (Opcional)
 ------------------------------------------------------------------------
 
-7. Horarios de atención (incluyendo días cerrados u horarios de temporada):
+7. Dirección, indicaciones y zona de servicio:
+   (Calle, local/oficina, notas de estacionamiento, enlace de Google
+   Maps—o ciudades/zonas que atiendes si vas a domicilio o en línea)
 
 
-8. Redes sociales y perfil de Google Business:
-   (Instagram, Facebook, TikTok, LinkedIn, YouTube, Google Maps)
+8. Horarios de atención y días festivos:
+   (Horas por día, días cerrados, feriados u horarios especiales)
 
 
-9. Páginas que necesitas en el sitio:
-   (ej., Inicio, Nosotros, Servicios/Menú, Galería/Portafolio, Precios, FAQ, Contacto)
+9. Redes sociales:
+   (Instagram, Facebook, TikTok, LinkedIn, YouTube)
 
 
-10. Logo, colores de marca y estilo visual:
-    (Adjunta tu logo en .svg/.png/.pdf si lo tienes, o dime si prefieres un logo
-    tipográfico limpio. Indica colores o estilos que te gusten o quieras evitar.)
+------------------------------------------------------------------------
+02. CLIENTES IDEALES Y TU DIFERENCIAL (Opcional)
+------------------------------------------------------------------------
+
+10. Clientes ideales:
+    (A quién te diriges—familias, propietarios, empresas B2B, público
+    local en Canadá, etc.)
 
 
-11. 2 a 4 sitios web de referencia (y qué te gusta de cada uno):
-    (O indícame cuál de nuestros 4 diseños de ejemplo te gustó más.)
+11. Tu diferencial (qué te destaca):
+    (Garantías, certificaciones, premios o por qué los clientes te
+    eligen frente a la competencia)
 
 
-12. Fotos, PDFs o documentos que adjuntarás:
-    (O avísame si quieres que incluya fotos profesionales de archivo. Para archivos
-    grandes de más de 25 MB, pega aquí un enlace de Google Drive, Dropbox, OneDrive,
-    iCloud o WeTransfer.)
+------------------------------------------------------------------------
+03. PÁGINAS, SISTEMAS EXTERNOS, PREGUNTAS Y POLÍTICAS (Opcional)
+------------------------------------------------------------------------
+
+12. Páginas necesarias:
+    (ej., Inicio, Nosotros, Servicios/Menú, Galería/Portafolio, Precios,
+    Preguntas frecuentes, Contacto)
 
 
-13. Testimonios de clientes, preguntas frecuentes (FAQ) o políticas a incluir:
+13. Sistemas de reservas o pedidos a conectar:
+    (Enlaces a OpenTable, Square, Calendly, Shopify u otras plataformas
+    de citas/pedidos que debamos vincular)
 
 
-14. Nombre de dominio, idiomas y fecha deseada de lanzamiento:
-    - Dominio (ej., tunegocio.ca — ¿ya lo tienes o necesitas ayuda para elegirlo?):
-    - Idiomas necesarios (ES / EN / FR):
-    - Fecha estimada de lanzamiento:
+14. Preguntas frecuentes (FAQ) y políticas:
+    (Dudas comunes de clientes, políticas de depósito o cancelación,
+    zonas de entrega o servicio)
 
 
-15. Preferencia de plan de alojamiento y mantenimiento:
-    (Opcional: $30/mes con 5 cambios menores, $300/año o autogestionado tras la entrega)
+------------------------------------------------------------------------
+04. LOGO, COLORES, REFERENCIAS Y QUÉ EVITAR (Opcional)
+------------------------------------------------------------------------
+
+15. Tu logo:
+    (Adjunta en .svg, .png transparente o .pdf—o dime si prefieres un
+    logo tipográfico limpio)
 
 
-16. Cualquier otro detalle o pregunta:
+16. Colores de marca y estilo visual:
+    (Códigos hex/colores si los tienes, más el estilo deseado—lujo
+    oscuro, minimalista, enérgico o cálido)
+
+
+17. 2 a 4 sitios web de referencia (y qué te gusta de cada uno):
+    (Enlaces de referencia—diseño, colores o secciones que te gustan—o
+    indica cuál de nuestros 4 diseños de ejemplo prefieres)
+
+
+18. Qué evitar:
+    (Colores, diseños o estilos que definitivamente NO quieres usar)
+
+
+------------------------------------------------------------------------
+05. FOTOS, DOCUMENTOS ACTUALES, RESEÑAS Y LOGOS DE SOCIOS (Opcional)
+------------------------------------------------------------------------
+
+19. Fotos y multimedia:
+    (¿Adjuntas fotos en alta resolución de tu equipo, local, interior,
+    platos, productos o trabajos—o prefieres que incluya fotos de
+    archivo profesionales?)
+
+
+20. Documentos actuales adjuntos (o enlace para archivos grandes):
+    (Menús en PDF, folletos, listas de precios o archivos Word [.pdf,
+    .doc, .docx]. Para archivos de más de 25 MB, pega aquí un enlace de
+    Google Drive, Google Docs, Dropbox, OneDrive, iCloud o WeTransfer.)
+
+
+21. Testimonios y logos de clientes/socios:
+    (Reseñas reales con nombre o iniciales, más logos de clientes o
+    socios que tengas permiso de mostrar)
+
+
+------------------------------------------------------------------------
+06. DOMINIO, IDIOMAS, SEO, FECHA Y PLAN DE CUIDADO (Opcional)
+------------------------------------------------------------------------
+
+22. Nombre de dominio:
+    (¿Ya tienes un dominio—ej., tunegocio.ca en GoDaddy, Namecheap o
+    Cloudflare—o necesitas ayuda para elegir y registrar uno?)
+
+
+23. Idiomas necesarios:
+    (Solo español, bilingüe ES/EN o ES/EN/FR)
+
+
+24. Perfil de Google Business y palabras clave SEO:
+    - Enlace a tu perfil de Google Business (si tienes):
+    - Ciudades y palabras clave principales para posicionarte en Google:
+
+
+25. Fecha deseada de lanzamiento y plan de mantenimiento:
+    - Fecha meta de lanzamiento:
+    - Plan opcional de alojamiento y cuidado ($30/mes con 5 cambios
+      menores, $300/año o autogestionado tras la entrega):
+
+
+26. Cualquier otro detalle o pregunta:
 
 
 ========================================================================
 Envía este archivo completo a: vicente.roblesaguirre@gmail.com
+Archivos grandes (>25 MB): https://yourwebpage.online/es/enviar-archivos.html
 Llamadas opcionales: lun., mié., jue. y vie., 6:00 PM – 8:00 PM EST (Cerrado martes)
 https://yourwebpage.online/es/booking.html
 ========================================================================

@@ -3,11 +3,11 @@ QUESTIONNAIRE DE PROJET WEB — yourwebpage.online
 ========================================================================
 
 COMMENT UTILISER CE FICHIER :
-1. Remplissez vos réponses ci-dessous (les champs marqués d'un * sont obligatoires).
-2. Enregistrez ce fichier et envoyez-le par courriel—avec votre logo, photos
-   ou PDF—à :
-   vicente.roblesaguirre@gmail.com
-   (Vous pouvez aussi simplement copier-coller vos réponses dans votre courriel.)
+1. Remplissez vos réponses ci-dessous (les points avec * sont obligatoires).
+2. Laissez vides les questions optionnelles qui ne s'appliquent pas encore.
+3. Enregistrez ce fichier et envoyez-le par courriel—avec votre logo,
+   photos, PDF ou documents Word—à : vicente.roblesaguirre@gmail.com
+   (Ou copiez-collez vos réponses directement dans votre courriel.)
 
 ------------------------------------------------------------------------
 INFORMATIONS OBLIGATOIRES (* = Obligatoire)
@@ -19,69 +19,152 @@ INFORMATIONS OBLIGATOIRES (* = Obligatoire)
 * 2. Votre adresse courriel (et numéro de téléphone, optionnel) :
 
 
-* 3. Nom de l'entreprise (et slogan, si vous en avez un) :
+* 3. Nom de l'entreprise et slogan :
+     (Orthographe exacte à afficher dans l'en-tête et le pied de page)
 
 
-* 4. Description de l'entreprise et objectif principal du site Web :
-     (Que faites-vous, qui est votre clientèle cible et quelle action voulez-vous
-     encourager—appels, demandes de soumission, réservations ou portfolio ?)
+* 4. Description de l'entreprise, histoire et objectif principal du site :
+     - Ce que vous faites, votre histoire et vos années d'expérience :
+     - Objectif principal (appels téléphoniques, demandes de soumission,
+       réservations ou présentation de portfolio ?) :
 
 
-* 5. Principaux services, produits ou menu (avec tarifs ou « Demander un devis ») :
+* 5. Liste des services, produits ou menu :
+     (Descriptions courtes et prix, ou précisez si l'on doit afficher
+     « Demander un devis »)
 
 
 * 6. Coordonnées publiques à afficher sur le site :
-     (Adresse / ville / zone desservie, téléphone public, courriel public)
+     - Téléphone public :
+     - Courriel client :
+     - Ligne texto / WhatsApp (si utilisée) :
 
 
 ------------------------------------------------------------------------
-DÉTAILS OPTIONNELS (Remplissez ce qui s'applique — laissez vide si incertain)
+01. ADRESSE, HORAIRES ET RÉSEAUX SOCIAUX (Optionnel)
 ------------------------------------------------------------------------
 
-7. Heures d'ouverture (incluant les jours de fermeture ou horaires saisonniers) :
+7. Adresse, itinéraire et zone desservie :
+   (Adresse civique, bureau/local, indications de stationnement, lien
+   Google Maps—ou villes/régions desservies si service mobile/en ligne)
 
 
-8. Réseaux sociaux et fiche Google Business :
-   (Instagram, Facebook, TikTok, LinkedIn, YouTube, Google Maps)
+8. Heures d'ouverture et jours fériés :
+   (Horaires par jour, jours de fermeture, jours fériés ou horaires
+   saisonniers)
 
 
-9. Pages souhaitées sur le site :
-   (ex. : Accueil, À propos, Services/Menu, Galerie/Portfolio, Tarifs, FAQ, Contact)
+9. Réseaux sociaux :
+   (Instagram, Facebook, TikTok, LinkedIn, YouTube)
 
 
-10. Logo, couleurs de marque et ambiance visuelle :
-    (Joignez votre logo en .svg/.png/.pdf si disponible, ou précisez si vous
-    souhaitez un logo typographique. Indiquez les couleurs/styles aimés ou à éviter.)
+------------------------------------------------------------------------
+02. CLIENTÈLE CIBLE ET POINTS FORTS (Optionnel)
+------------------------------------------------------------------------
+
+10. Clientèle cible :
+    (À qui vous vous adressez—familles, propriétaires, entreprises B2B,
+    clientèle locale au Canada, etc.)
 
 
-11. 2 à 4 sites Web d'inspiration (et ce que vous aimez sur chacun) :
-    (Ou indiquez lequel de nos 4 exemples de sites vous plaît le plus.)
+11. Vos points forts (ce qui vous distingue) :
+    (Garanties, certifications, prix reçus ou raisons pour lesquelles
+    les clients vous choisissent)
 
 
-12. Photos, PDF ou documents joints :
-    (Ou dites-moi si vous souhaitez des photos libres de droits. Pour les fichiers
-    de plus de 25 Mo, collez simplement un lien Google Drive, Dropbox, OneDrive,
-    iCloud ou WeTransfer ici.)
+------------------------------------------------------------------------
+03. PAGES, OUTILS DE RÉSERVATION, FAQ ET POLITIQUES (Optionnel)
+------------------------------------------------------------------------
+
+12. Pages désirées :
+    (ex. : Accueil, À propos, Services/Menu, Galerie/Portfolio, Tarifs,
+    FAQ, Contact)
 
 
-13. Témoignages clients, questions fréquentes (FAQ) ou politiques à inclure :
+13. Outils de réservation ou de commande à connecter :
+    (Liens OpenTable, Square, Calendly, Shopify ou systèmes de prise de
+    rendez-vous à intégrer)
 
 
-14. Nom de domaine, langues et date de lancement souhaitée :
-    - Domaine (ex. : votreentreprise.ca — déjà acquis ou besoin d'aide ?) :
-    - Langues désirées (FR / EN / ES) :
+14. FAQ et politiques :
+    (Questions fréquentes des clients, politiques d'acompte ou
+    d'annulation, zones de livraison ou de service)
+
+
+------------------------------------------------------------------------
+04. LOGO, COULEURS, INSPIRATIONS ET ÉLÉMENTS À ÉVITER (Optionnel)
+------------------------------------------------------------------------
+
+15. Votre logo :
+    (Joignez en .svg, .png transparent ou .pdf—ou précisez si vous
+    souhaitez un logo typographique épuré)
+
+
+16. Couleurs de marque et ambiance :
+    (Codes couleurs/hex si vous les avez, plus le style désiré—luxe
+    sombre, minimaliste épuré, dynamique, chaleureux)
+
+
+17. 2 à 4 sites Web d'inspiration (et pourquoi) :
+    (Liens vers des sites que vous aimez et ce que vous appréciez sur
+    chacun—mise en page, couleurs, sections—ou l'un de nos 4 exemples)
+
+
+18. Éléments à éviter :
+    (Couleurs, mises en page ou styles que vous ne voulez absolument pas)
+
+
+------------------------------------------------------------------------
+05. PHOTOS, FICHIERS EXISTANTS, AVIS ET LOGOS PARTENAIRES (Optionnel)
+------------------------------------------------------------------------
+
+19. Photos et médias :
+    (Joignez-vous des photos haute résolution de votre équipe, façade,
+    intérieur, plats, produits ou réalisations—ou souhaitez-vous des
+    photos libres de droits ?)
+
+
+20. Fichiers existants joints (ou lien pour gros fichiers) :
+    (Menus PDF, brochures, listes de prix ou documents Word [.pdf, .doc,
+    .docx]. Pour les fichiers de plus de 25 Mo, collez un lien Google
+    Drive, Google Docs, Dropbox, OneDrive, iCloud ou WeTransfer ici.)
+
+
+21. Témoignages et logos clients/partenaires :
+    (Avis de clients satisfaits avec nom ou initiales, ainsi que tout
+    logo de client ou partenaire que vous avez l'autorisation d'afficher)
+
+
+------------------------------------------------------------------------
+06. DOMAINE, LANGUES, SEO, ÉCHÉANCIER ET ENTRETIEN (Optionnel)
+------------------------------------------------------------------------
+
+22. Nom de domaine :
+    (Possédez-vous déjà un domaine—ex. : votreentreprise.ca chez GoDaddy,
+    Namecheap ou Cloudflare—ou souhaitez-vous de l'aide pour en choisir un ?)
+
+
+23. Langues désirées :
+    (Français uniquement, bilingue FR/EN ou FR/EN/ES)
+
+
+24. Fiche Google Business et mots-clés SEO :
+    - Lien vers votre fiche Google Business (le cas échéant) :
+    - Villes et mots-clés principaux visés sur Google :
+
+
+25. Date de lancement souhaitée et forfait d'entretien :
     - Date cible de lancement :
+    - Forfait optionnel d'hébergement et d'entretien (30 $/mois avec 5
+      mises à jour mineures, 300 $/an ou gestion autonome après livraison) :
 
 
-15. Préférence pour le forfait d'hébergement et d'entretien :
-    (Optionnel : 30 $/mois avec 5 mises à jour mineures, 300 $/an ou gestion autonome)
-
-
-16. Autres précisions ou questions :
+26. Autres précisions ou questions :
 
 
 ========================================================================
 Envoyez ce fichier rempli à : vicente.roblesaguirre@gmail.com
+Fichiers volumineux (>25 Mo) : https://yourwebpage.online/fr/envoyer-fichiers.html
 Appels optionnels : lun., mer., jeu. et ven., 18 h – 20 h HNE (Fermé mardi)
 https://yourwebpage.online/fr/booking.html
 ========================================================================
