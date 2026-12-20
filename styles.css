@@ -2832,6 +2832,69 @@ section.felt-surface:not(.hero):not(.booking-hero) {
   color: #ffffff;
 }
 
+.direct-email-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.direct-email-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+.direct-email-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.direct-email-address {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  font-weight: 700;
+  color: #ffffff;
+  word-break: break-all;
+  text-decoration: underline;
+  text-decoration-color: rgba(251, 113, 133, 0.55);
+  text-underline-offset: 4px;
+}
+
+.direct-email-address:hover {
+  color: #fda4af;
+}
+
+.direct-email-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.direct-email-copy-btn,
+.direct-email-open-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.direct-email-steps {
+  padding-top: 4px;
+}
+
+@media (max-width: 540px) {
+  .direct-email-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .large-upload-card {
   margin-bottom: 24px;
   padding: 28px;

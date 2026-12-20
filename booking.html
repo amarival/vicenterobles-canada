@@ -23,8 +23,7 @@
   <meta name="twitter:description" content="Start your custom website by email or request an optional call in Canada. Pay nothing until your website is built. Share your goals and files.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261220b">
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261220c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -177,98 +176,55 @@
 
         <!-- Right Column: Separate Email Inquiry & Solicit a Call Boxes -->
         <div class="booking-forms-stack">
-          <!-- Box 1: Email Inquiry -->
+          <!-- Box 1: Direct Email -->
           <div class="booking-form-card">
             <div class="form-card-header">
               <h2>1. Send an Email</h2>
-              <p>Complete your entire website project directly through email—no call needed.</p>
+              <p>I receive emails anytime—day or night. Just copy my email address below into your own email app and send your message, files, and links directly.</p>
               <div class="email-guide-callout">
                 <span>Not sure what to write?</span>
                 <a href="email-guide.html">See the full Website Prep Checklist &rarr;</a>
               </div>
             </div>
 
-            <!-- FormSubmit target: keep your email below or replace with your activated FormSubmit hash -->
-            <form id="bookingForm" class="form-grid" action="https://formsubmit.co/vicente.roblesaguirre@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-              <input type="hidden" name="_subject" id="formSubject" value="Website Project Inquiry (Email)">
-              <input type="hidden" name="_replyto" id="formReplyTo" value="">
-              <input type="hidden" name="_next" id="formNext" value="https://yourwebpage.online/booking.html?sent=1">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
-              <input type="hidden" name="reference_websites" id="hiddenReferenceWebsites" value="">
-              <input type="hidden" name="attached_files_list" id="hiddenAttachedFilesList" value="">
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="clientName">Your Name *</label>
-                  <input type="text" id="clientName" name="name" placeholder="e.g., Alex Tremblay" required>
-                </div>
-                <div class="form-group">
-                  <label for="clientEmail">Your Email *</label>
-                  <input type="email" id="clientEmail" name="email" placeholder="alex@yourbusiness.ca" required>
-                </div>
+            <div class="direct-email-panel">
+              <div class="gcal-live-pill">
+                <span class="gcal-live-dot" aria-hidden="true"></span>
+                <span>Emails received anytime — 24/7</span>
               </div>
 
-              <div class="form-group">
-                <label for="projectDetails">Describe the Website You Want *</label>
-                <textarea id="projectDetails" name="project_details" placeholder="Tell me about your business, which of the 4 sample styles you liked most (if any), the pages/features you need, and whether you're interested in the Monthly ($30/mo) or Yearly ($300/yr) hosting &amp; care plan..." required></textarea>
+              <div class="direct-email-box">
+                <span class="direct-email-label">Copy this email address into your mail app:</span>
+                <a href="mailto:vicente.roblesaguirre@gmail.com" class="direct-email-address">vicente.roblesaguirre@gmail.com</a>
               </div>
 
-              <div class="form-group">
-                <label for="projectFiles">Files &amp; Websites to Base It On (Optional)</label>
-                <div id="fileDropzone" class="file-dropzone" role="button" tabindex="0" aria-label="Drag files here or click to attach PDFs, documents, images, or website links">
-                  <div class="dropzone-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="17 8 12 3 7 8"/>
-                      <line x1="12" y1="3" x2="12" y2="15"/>
-                    </svg>
-                  </div>
-                  <p class="dropzone-title">Drag files here</p>
-                  <p class="dropzone-hint">Drop PDFs, Word docs (.doc, .docx), text files, images, or drag a website link here — or click to browse (smaller files up to ~5–10 MB total)</p>
-                  <input type="file" id="projectFiles" name="attachment[]" class="sr-only" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.pages,.md,.csv,.png,.jpg,.jpeg,.webp,.svg,.url,.webloc">
-                </div>
-                <ul id="attachedFilesList" class="attached-files-list" aria-live="polite"></ul>
-                <div id="filesMeta" class="files-meta"></div>
-                <div class="large-files-callout">
-                  <a href="send-files.html" class="large-files-btn">Sending files over 10 MB? See your options &rarr;</a>
-                </div>
-
-                <div class="ref-url-box">
-                  <label for="refUrlInput" class="ref-url-label">Websites to base yours off of (paste or drag URLs)</label>
-                  <div class="ref-url-row">
-                    <input type="url" id="refUrlInput" placeholder="https://example.com" autocomplete="off">
-                    <button type="button" id="addRefUrlBtn" class="btn btn-outline">Add Website</button>
-                  </div>
-                  <ul id="refUrlsList" class="ref-urls-list" aria-live="polite"></ul>
-                </div>
+              <div class="direct-email-actions">
+                <button type="button" class="btn btn-primary btn-lg direct-email-copy-btn" data-copy-email>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span data-copy-label>Copy Email Address</span>
+                </button>
+                <a href="mailto:vicente.roblesaguirre@gmail.com?subject=Website%20Project%20Inquiry" class="btn btn-outline btn-lg direct-email-open-btn">
+                  Open Email App &rarr;
+                </a>
               </div>
 
-              <div class="hp-field" aria-hidden="true">
-                <label for="hpCheckEmail">Do not fill</label>
-                <input type="text" id="hpCheckEmail" name="_honey" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-              </div>
+              <ul class="gcal-schedule-list direct-email-steps">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span><strong>Paste into any email app</strong> — works with Gmail, Apple Mail, Outlook, Yahoo, or your phone’s mail app.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  <span><strong>Attach your files directly</strong> — include logos, photos, PDFs, Word docs, or reference website links right in your email.</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Personal reply</strong> — I read every message myself and reply directly to your email.</span>
+                </li>
+              </ul>
 
-              <div id="formError" class="form-error" role="alert"></div>
-
-              <p class="form-privacy-note">
-                By sending this inquiry, you agree that your details will be used solely to respond to your project request in accordance with our <a href="privacy.html">Privacy Policy</a>.
-              </p>
-
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgRacvgAktLRN0t" data-language="en" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired" data-error-callback="onTurnstileError"></div>
-
-              <button type="submit" id="sendEmailBtn" class="btn btn-primary btn-lg" style="width:100%;">
-                Send Email
-              </button>
-            </form>
-
-            <div id="formConfirmation" class="form-confirmation" role="status" aria-live="polite">
-              <h3 id="confirmTitle">Email sent!</h3>
-              <p id="confirmDesc">
-                Your project details, reference websites, and attached files have been sent directly to <strong>vicente.roblesaguirre@gmail.com</strong>. I will reply personally soon.
-              </p>
-              <div class="confirmation-actions">
-                <button type="button" id="copyInquiryBtn" class="btn btn-dark">Copy Message &amp; Email Address</button>
-                <a id="mailtoRetry" href="mailto:vicente.roblesaguirre@gmail.com" class="btn btn-outline">Open Email App</a>
+              <div class="large-files-callout">
+                <a href="send-files.html" class="large-files-btn">Sending very large files (over 25 MB)? See your options &rarr;</a>
               </div>
             </div>
           </div>
@@ -420,6 +376,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261220a"></script>
+  <script src="script.js?v=20261220b"></script>
 </body>
 </html>
