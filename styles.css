@@ -3560,6 +3560,13 @@ section.felt-surface:not(.hero):not(.booking-hero) {
   font-size: 0.96rem;
 }
 
+.guide-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
