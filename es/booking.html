@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Inicia tu sitio web por correo o solicita una llamada opcional en Canadá. No pagas nada hasta que esté creada. Envía tus archivos hoy.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261216j">
+  <link rel="stylesheet" href="/styles.css?v=20261219a">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json">
   {
@@ -272,76 +272,23 @@
               <p>¿Prefieres hablar en vivo? Selecciona fecha y hora (lun., mié., jue. y vie., 6:00 PM – 8:00 PM EST • Cerrado los martes). Se requiere correo y teléfono.</p>
             </div>
 
-            <form id="solicitCallForm" class="form-grid" novalidate>
-              <div class="form-group">
-                <label for="callName">Tu nombre *</label>
-                <input type="text" id="callName" name="callName" placeholder="ej., Alex Tremblay" required>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label for="callEmail">Tu correo electrónico *</label>
-                  <input type="email" id="callEmail" name="callEmail" placeholder="alex@tunegocio.ca" required>
-                </div>
-                <div class="form-group">
-                  <label for="callPhone">Tu número de teléfono *</label>
-                  <input type="tel" id="callPhone" name="callPhone" placeholder="(416) 555-0199" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Seleccionar fecha * (Solo lun., mié., jue. y vie. — Cerrado los martes)</label>
-                <input type="hidden" id="callDate" name="callDate" required>
-                <div class="calendar-widget" id="callCalendar" aria-label="Calendario de fechas disponibles">
-                  <div class="calendar-header">
-                    <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Mes anterior">&lsaquo;</button>
-                    <span class="calendar-month-label" id="calMonthLabel">Diciembre 2026</span>
-                    <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Mes siguiente">&rsaquo;</button>
-                  </div>
-                  <div class="calendar-weekdays" aria-hidden="true">
-                    <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
-                  </div>
-                  <div class="calendar-days" id="calDaysGrid"></div>
-                  <div class="calendar-legend">
-                    <span>Cerrado los martes y fines de semana</span>
-                    <span class="selected-date-pill" id="selectedDateLabel">Ninguna fecha seleccionada</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Seleccionar hora * (6:00 PM – 8:00 PM EST)</label>
-                <input type="hidden" id="callTimeSlot" name="callTimeSlot" required>
-                <div class="time-slots-grid" id="timeSlotsGrid"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="callNotes">Nota rápida (opcional)</label>
-                <input type="text" id="callNotes" name="callNotes" placeholder="ej., Rediseño de restaurante / preguntas de precios">
-              </div>
-
-              <div class="hp-field" aria-hidden="true">
-                <label for="hpCheckCall">No completar</label>
-                <input type="text" id="hpCheckCall" name="hp_check_call" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
-              </div>
-
-              <div id="callFormError" class="form-error" role="alert"></div>
-
-              <button type="submit" class="btn btn-dark btn-lg" style="width:100%;">
-                Solicitar llamada
-              </button>
-            </form>
-
-            <div id="callFormConfirmation" class="form-confirmation" role="status" aria-live="polite">
-              <h3>¡Tu solicitud de llamada está lista!</h3>
-              <p>
-                Tu aplicación de correo debería abrirse con la notificación de llamada programada para <strong>vicente.roblesaguirre@gmail.com</strong> con la fecha, hora, correo y teléfono.
-              </p>
-              <div class="confirmation-actions">
-                <button type="button" id="copyCallBtn" class="btn btn-dark">Copiar solicitud y correo</button>
-                <a id="callMailtoRetry" href="mailto:vicente.roblesaguirre@gmail.com" class="btn btn-outline">Abrir correo otra vez</a>
-              </div>
+            <!-- Google Calendar Appointment Scheduling begin -->
+            <div class="gcal-embed-wrap">
+              <iframe
+                class="gcal-embed-iframe"
+                src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl?gv=true"
+                title="Programar una llamada de consulta en Google Calendar"
+                width="100%"
+                height="600"
+                loading="lazy"
+              ></iframe>
             </div>
+            <!-- end Google Calendar Appointment Scheduling -->
+
+            <p class="gcal-fallback-note">
+              ¿No carga el calendario?
+              <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl" target="_blank" rel="noopener noreferrer">Abrir el calendario de citas en una pestaña nueva</a>.
+            </p>
 
             <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border); font-size:0.92rem; color:var(--text-muted);">
               <p style="color:var(--text); font-weight:700; margin-bottom:4px;">

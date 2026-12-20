@@ -2691,6 +2691,37 @@ section.felt-surface:not(.hero):not(.booking-hero) {
   color: var(--text-muted);
 }
 
+.gcal-embed-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.gcal-embed-iframe {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 0;
+}
+
+.gcal-fallback-note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.gcal-fallback-note a {
+  color: #fda4af;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gcal-fallback-note a:hover {
+  color: #ffffff;
+}
+
 .email-guide-callout {
   margin-top: 12px;
   padding: 12px 14px;

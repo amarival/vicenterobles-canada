@@ -5,23 +5,15 @@
 (function () {
   const TARGET_EMAIL = 'vicente.roblesaguirre@gmail.com';
   const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-  const LOCALE_MAP = { en: 'en-CA', fr: 'fr-CA', es: 'es-ES' };
-  const LOCALE = LOCALE_MAP[PAGE_LANG] || 'en-CA';
 
   const I18N = {
     en: {
       copied: 'Copied!',
       copiedMsg: 'Message & Email Copied!',
-      copiedCall: 'Call Request & Email Copied!',
       spamBlocked: 'Submission blocked by spam protection. Please refresh the page and try again.',
       turnstileReq: 'Please complete the security verification before sending your email.',
       emailFieldsReq: 'Please fill in your name, email address, and project details.',
       invalidEmail: 'Please enter a valid email address.',
-      callFieldsReq: 'Please enter your name, email, phone number, and select an available date and time.',
-      invalidPhone: 'Please enter a valid phone number.',
-      dateUnavail: 'That date is not available. Please select Monday, Wednesday, Thursday, or Friday.',
-      selectDateFirst: 'Select an available date first',
-      bookedLabel: 'Booked',
       sending: 'Sending...',
       sendEmailBtn: 'Send Email',
       unsupportedFile: 'Unsupported file type: {name}. Allowed: PDF, Word docs, text, images, or website links.',
@@ -38,16 +30,10 @@
     fr: {
       copied: 'Copié !',
       copiedMsg: 'Message et courriel copiés !',
-      copiedCall: 'Demande d’appel et courriel copiés !',
       spamBlocked: 'Envoi bloqué par la protection anti-pourriel. Veuillez actualiser la page et réessayer.',
       turnstileReq: 'Veuillez compléter la vérification de sécurité avant d’envoyer votre courriel.',
       emailFieldsReq: 'Veuillez remplir votre nom, votre courriel et la description de votre projet.',
       invalidEmail: 'Veuillez entrer une adresse courriel valide.',
-      callFieldsReq: 'Veuillez entrer votre nom, courriel, téléphone et choisir une date et une heure.',
-      invalidPhone: 'Veuillez entrer un numéro de téléphone valide.',
-      dateUnavail: 'Cette date n’est pas disponible. Veuillez choisir lundi, mercredi, jeudi ou vendredi.',
-      selectDateFirst: 'Choisissez d’abord une date disponible',
-      bookedLabel: 'Réservé',
       sending: 'Envoi en cours...',
       sendEmailBtn: 'Envoyer le courriel',
       unsupportedFile: 'Type de fichier non pris en charge : {name}. Formats acceptés : PDF, Word, texte, images ou liens Web.',
@@ -64,16 +50,10 @@
     es: {
       copied: '¡Copiado!',
       copiedMsg: '¡Mensaje y correo copiados!',
-      copiedCall: '¡Solicitud de llamada y correo copiados!',
       spamBlocked: 'Envío bloqueado por la protección antispam. Por favor recarga la página e inténtalo de nuevo.',
       turnstileReq: 'Por favor completa la verificación de seguridad antes de enviar tu correo.',
       emailFieldsReq: 'Por favor ingresa tu nombre, correo electrónico y los detalles del proyecto.',
       invalidEmail: 'Por favor ingresa un correo electrónico válido.',
-      callFieldsReq: 'Por favor ingresa tu nombre, correo, teléfono y selecciona una fecha y hora disponibles.',
-      invalidPhone: 'Por favor ingresa un número de teléfono válido.',
-      dateUnavail: 'Esa fecha no está disponible. Elige lunes, miércoles, jueves o viernes.',
-      selectDateFirst: 'Selecciona primero una fecha disponible',
-      bookedLabel: 'Ocupado',
       sending: 'Enviando...',
       sendEmailBtn: 'Enviar correo',
       unsupportedFile: 'Tipo de archivo no compatible: {name}. Permitidos: PDF, Word, texto, imágenes o enlaces web.',
@@ -871,269 +851,7 @@
     }
   }
 
-  // 6. Box 2: Solicit a Call Form Handler (Interactive Calendar + Time Slots)
-  const solicitCallForm = document.getElementById('solicitCallForm');
-  if (solicitCallForm) {
-    // You can pre-mark any already-booked dates/times here (YYYY-MM-DD: ['6:00 PM EST'])
-    const BOOKED_CALL_SLOTS = {};
-    const CALL_TIME_SLOTS = [
-      '6:00 PM EST', '6:30 PM EST',
-      '7:00 PM EST', '7:30 PM EST', '8:00 PM EST'
-    ];
-
-    const callDateInput = document.getElementById('callDate');
-    const callTimeInput = document.getElementById('callTimeSlot');
-    const calMonthLabel = document.getElementById('calMonthLabel');
-    const calDaysGrid = document.getElementById('calDaysGrid');
-    const calPrevBtn = document.getElementById('calPrevBtn');
-    const calNextBtn = document.getElementById('calNextBtn');
-    const selectedDateLabel = document.getElementById('selectedDateLabel');
-    const timeSlotsGrid = document.getElementById('timeSlotsGrid');
-
-    const callError = document.getElementById('callFormError');
-    const callConfirm = document.getElementById('callFormConfirmation');
-    const callMailtoRetry = document.getElementById('callMailtoRetry');
-    const copyCallBtn = document.getElementById('copyCallBtn');
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    let viewYear = today.getFullYear();
-    let viewMonth = today.getMonth();
-    let latestCallText = '';
-
-    function getLocalBookedSlots() {
-      try {
-        return JSON.parse(localStorage.getItem('vr_booked_slots') || '{}');
-      } catch {
-        return {};
-      }
-    }
-
-    function saveLocalBookedSlot(dateStr, timeSlot) {
-      const stored = getLocalBookedSlots();
-      if (!stored[dateStr]) stored[dateStr] = [];
-      if (!stored[dateStr].includes(timeSlot)) stored[dateStr].push(timeSlot);
-      try {
-        localStorage.setItem('vr_booked_slots', JSON.stringify(stored));
-      } catch {
-        // ignore storage errors
-      }
-    }
-
-    function getBookedForDate(dateStr) {
-      const preset = BOOKED_CALL_SLOTS[dateStr] || [];
-      const local = getLocalBookedSlots()[dateStr] || [];
-      return new Set([...preset, ...local]);
-    }
-
-    function isDateAvailable(dateObj) {
-      if (dateObj < today) return false;
-      const dow = dateObj.getDay();
-      // Only Mon (1), Wed (3), Thu (4), Fri (5). Closed on Tue (2), Sat (6), Sun (0).
-      return dow === 1 || dow === 3 || dow === 4 || dow === 5;
-    }
-
-    function renderTimeSlots(dateStr) {
-      timeSlotsGrid.innerHTML = '';
-      const booked = dateStr ? getBookedForDate(dateStr) : new Set();
-
-      CALL_TIME_SLOTS.forEach((slot) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'time-slot-btn';
-        const isTaken = booked.has(slot);
-
-        if (!dateStr) {
-          btn.disabled = true;
-          btn.textContent = slot.replace(' EST', '');
-          btn.title = T.selectDateFirst;
-        } else if (isTaken) {
-          btn.disabled = true;
-          btn.textContent = `${slot.replace(' EST', '')} (${T.bookedLabel})`;
-        } else {
-          btn.textContent = slot.replace(' EST', '');
-          const isSelected = callTimeInput.value === slot;
-          if (isSelected) btn.classList.add('selected');
-          btn.setAttribute('aria-pressed', String(isSelected));
-          btn.addEventListener('click', () => {
-            callTimeInput.value = slot;
-            renderTimeSlots(dateStr);
-          });
-        }
-        timeSlotsGrid.appendChild(btn);
-      });
-    }
-
-    function renderCalendar() {
-      const monthDate = new Date(viewYear, viewMonth, 1);
-      calMonthLabel.textContent = monthDate.toLocaleDateString(LOCALE, {
-        month: 'long',
-        year: 'numeric'
-      });
-
-      const isCurrentMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
-      calPrevBtn.disabled = isCurrentMonth;
-
-      calDaysGrid.innerHTML = '';
-      const firstDayOffset = monthDate.getDay();
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-
-      for (let i = 0; i < firstDayOffset; i++) {
-        const empty = document.createElement('span');
-        empty.className = 'cal-day empty';
-        calDaysGrid.appendChild(empty);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const cellDate = new Date(viewYear, viewMonth, day);
-        const yyyy = cellDate.getFullYear();
-        const mm = String(cellDate.getMonth() + 1).padStart(2, '0');
-        const dd = String(cellDate.getDate()).padStart(2, '0');
-        const dateStr = `${yyyy}-${mm}-${dd}`;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cal-day';
-        btn.textContent = String(day);
-
-        const bookedCount = getBookedForDate(dateStr).size;
-        const available = isDateAvailable(cellDate) && bookedCount < CALL_TIME_SLOTS.length;
-
-        if (!available) {
-          btn.disabled = true;
-          btn.classList.add('unavailable');
-          btn.setAttribute('aria-disabled', 'true');
-        } else {
-          const isSelected = callDateInput.value === dateStr;
-          if (isSelected) btn.classList.add('selected');
-          btn.setAttribute('aria-pressed', String(isSelected));
-          btn.addEventListener('click', () => {
-            callDateInput.value = dateStr;
-            callTimeInput.value = '';
-            selectedDateLabel.textContent = cellDate.toLocaleDateString(LOCALE, {
-              weekday: 'short',
-              month: 'short',
-              day: 'numeric',
-              year: 'numeric'
-            });
-            renderCalendar();
-            renderTimeSlots(dateStr);
-          });
-        }
-        calDaysGrid.appendChild(btn);
-      }
-    }
-
-    calPrevBtn.addEventListener('click', () => {
-      if (calPrevBtn.disabled) return;
-      viewMonth--;
-      if (viewMonth < 0) {
-        viewMonth = 11;
-        viewYear--;
-      }
-      renderCalendar();
-    });
-
-    calNextBtn.addEventListener('click', () => {
-      viewMonth++;
-      if (viewMonth > 11) {
-        viewMonth = 0;
-        viewYear++;
-      }
-      renderCalendar();
-    });
-
-    renderCalendar();
-    renderTimeSlots('');
-
-    solicitCallForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      callError.classList.remove('visible');
-      callError.textContent = '';
-
-      if (isHoneypotFilled(['#hpCheckCall', '#callFaxNumber'])) {
-        callError.textContent = T.spamBlocked;
-        callError.classList.add('visible');
-        return;
-      }
-
-      const name = document.getElementById('callName').value.trim();
-      const email = document.getElementById('callEmail').value.trim();
-      const phone = document.getElementById('callPhone').value.trim();
-      const dateStr = callDateInput.value;
-      const timeSlot = callTimeInput.value;
-      const notes = document.getElementById('callNotes').value.trim();
-
-      if (!name || !email || !phone || !dateStr || !timeSlot) {
-        callError.textContent = T.callFieldsReq;
-        callError.classList.add('visible');
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        callError.textContent = T.invalidEmail;
-        callError.classList.add('visible');
-        return;
-      }
-
-      const digits = phone.replace(/\D/g, '');
-      if (digits.length < 7) {
-        callError.textContent = T.invalidPhone;
-        callError.classList.add('visible');
-        return;
-      }
-
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const selectedDate = new Date(y, m - 1, d);
-      if (!isDateAvailable(selectedDate)) {
-        callError.textContent = T.dateUnavail;
-        callError.classList.add('visible');
-        return;
-      }
-
-      const formattedDate = selectedDate.toLocaleDateString(LOCALE, {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-
-      saveLocalBookedSlot(dateStr, timeSlot);
-      renderTimeSlots(dateStr);
-
-      const subject = `Call Scheduled: ${name} — ${formattedDate} at ${timeSlot}`;
-      const bodyLines = [
-        `Hello yourwebpage.online,`,
-        ``,
-        `Someone has solicited a consultation call on your website:`,
-        ``,
-        `--- Scheduled Call Details ---`,
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone Number: ${phone}`,
-        `Date: ${formattedDate}`,
-        `Time: ${timeSlot}`,
-        notes ? `Topic / Notes: ${notes}` : `Topic / Notes: (Not specified)`,
-        ``,
-        `Sent via yourwebpage.online`
-      ];
-      const body = bodyLines.join('\n');
-      latestCallText = `To: ${TARGET_EMAIL}\nSubject: ${subject}\n\n${body}`;
-
-      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      callMailtoRetry.setAttribute('href', mailtoHref);
-      callConfirm.classList.add('visible');
-
-      window.location.href = mailtoHref;
-    });
-
-    if (copyCallBtn) {
-      copyCallBtn.addEventListener('click', () => {
-        copyTextWithFeedback(copyCallBtn, latestCallText, T.copiedCall);
-      });
-    }
-  }
+  // 6. Box 2: Solicit a Call is handled by the embedded Google Calendar Appointment Schedule.
 
   // 7. Portfolio Template Interactive Controls (CSP-compliant external script)
   // Template 1: Restaurant Menu Tabs & Reservation Preview
