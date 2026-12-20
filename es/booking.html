@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Inicia tu sitio web por correo o solicita una llamada opcional en Canadá. No pagas nada hasta que esté creada. Envía tus archivos hoy.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261219a">
+  <link rel="stylesheet" href="/styles.css?v=20261220a">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json">
   {
@@ -272,23 +272,63 @@
               <p>¿Prefieres hablar en vivo? Selecciona fecha y hora (lun., mié., jue. y vie., 6:00 PM – 8:00 PM EST • Cerrado los martes). Se requiere correo y teléfono.</p>
             </div>
 
-            <!-- Google Calendar Appointment Scheduling begin -->
-            <div class="gcal-embed-wrap">
-              <iframe
-                class="gcal-embed-iframe"
-                src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl?gv=true"
-                title="Programar una llamada de consulta en Google Calendar"
-                width="100%"
-                height="600"
-                loading="lazy"
-              ></iframe>
-            </div>
-            <!-- end Google Calendar Appointment Scheduling -->
+            <!-- Desktop View: Inline Google Calendar Appointment Scheduling -->
+            <div class="gcal-desktop-view">
+              <!-- Google Calendar Appointment Scheduling begin -->
+              <div class="gcal-embed-wrap">
+                <iframe
+                  class="gcal-embed-iframe"
+                  src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl?gv=true"
+                  title="Programar una llamada de consulta en Google Calendar"
+                  width="100%"
+                  height="600"
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <!-- end Google Calendar Appointment Scheduling -->
 
-            <p class="gcal-fallback-note">
-              ¿No carga el calendario?
-              <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl" target="_blank" rel="noopener noreferrer">Abrir el calendario de citas en una pestaña nueva</a>.
-            </p>
+              <p class="gcal-fallback-note">
+                ¿No carga el calendario?
+                <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl" target="_blank" rel="noopener noreferrer">Abrir el calendario de citas en una pestaña nueva</a>.
+              </p>
+            </div>
+
+            <!-- Mobile View: Native Availability Card + Full-Screen Booking Button -->
+            <div class="gcal-mobile-card">
+              <div class="gcal-live-pill">
+                <span class="gcal-live-dot" aria-hidden="true"></span>
+                <span>Disponibilidad en tiempo real en Google Calendar</span>
+              </div>
+
+              <ul class="gcal-schedule-list">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span><strong>Lun., mié., jue. y vie.</strong> — Cerrado martes y fines de semana</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span><strong>6:00 PM – 8:00 PM EST</strong> — Llamada de consulta de 30 minutos</span>
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Horarios en vivo</strong> — las horas reservadas se actualizan automáticamente</span>
+                </li>
+              </ul>
+
+              <a
+                href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2TY28v_i0GxrA38VGMygHQ2Roy8mT-9BeYxV-I50LLCmM_TNRPS0vYJ2uhZ7LAI0F-MT_WipUl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg gcal-mobile-cta"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Elegir fecha y hora &rarr;</span>
+              </a>
+
+              <p class="gcal-mobile-caption">
+                Abre la página móvil de reservas de Google Calendar — recibirás un correo de confirmación al instante.
+              </p>
+            </div>
 
             <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border); font-size:0.92rem; color:var(--text-muted);">
               <p style="color:var(--text); font-weight:700; margin-bottom:4px;">
