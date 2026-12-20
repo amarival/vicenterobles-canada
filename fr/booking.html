@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Lancez votre site Web par courriel ou demandez un appel au Canada. Ne payez rien avant que votre site soit créé. Envoyez vos fichiers.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261220a">
+  <link rel="stylesheet" href="/styles.css?v=20261220b">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json">
   {
@@ -188,10 +188,15 @@
               </div>
             </div>
 
+            <!-- Cible FormSubmit : conservez votre courriel ci-dessous ou remplacez-le par votre identifiant activé -->
             <form id="bookingForm" class="form-grid" action="https://formsubmit.co/vicente.roblesaguirre@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-              <input type="hidden" name="_subject" value="Nouvelle demande de projet Web">
+              <input type="hidden" name="_subject" id="formSubject" value="Nouvelle demande de projet Web">
+              <input type="hidden" name="_replyto" id="formReplyTo" value="">
+              <input type="hidden" name="_next" id="formNext" value="https://yourwebpage.online/fr/booking.html?sent=1">
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="reference_websites" id="hiddenReferenceWebsites" value="">
+              <input type="hidden" name="attached_files_list" id="hiddenAttachedFilesList" value="">
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="clientName">Votre nom *</label>
@@ -219,11 +224,14 @@
                     </svg>
                   </div>
                   <p class="dropzone-title">Glissez vos fichiers ici</p>
-                  <p class="dropzone-hint">Déposez des PDF, documents Word (.doc, .docx), fichiers texte, images ou un lien de site Web — ou cliquez pour parcourir (max 10 Mo)</p>
+                  <p class="dropzone-hint">Déposez des PDF, documents Word (.doc, .docx), fichiers texte, images ou un lien de site Web — ou cliquez pour parcourir (fichiers légers jusqu’à ~5–10 Mo au total)</p>
                   <input type="file" id="projectFiles" name="attachment[]" class="sr-only" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.pages,.md,.csv,.png,.jpg,.jpeg,.webp,.svg,.url,.webloc">
                 </div>
                 <ul id="attachedFilesList" class="attached-files-list" aria-live="polite"></ul>
                 <div id="filesMeta" class="files-meta"></div>
+                <div class="large-files-callout">
+                  <a href="/fr/envoyer-fichiers.html" class="large-files-btn">Fichiers de plus de 10 Mo ? Voir vos options &rarr;</a>
+                </div>
 
                 <div class="ref-url-box">
                   <label for="refUrlInput" class="ref-url-label">Sites Web sur lesquels vous inspirer (collez ou glissez des URL)</label>
@@ -412,6 +420,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261219a"></script>
+  <script src="/script.js?v=20261220a"></script>
 </body>
 </html>

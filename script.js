@@ -17,7 +17,7 @@
       sending: 'Sending...',
       sendEmailBtn: 'Send Email',
       unsupportedFile: 'Unsupported file type: {name}. Allowed: PDF, Word docs, text, images, or website links.',
-      maxSizeExceeded: 'Total attached files cannot exceed 10 MB.',
+      maxSizeExceeded: 'Total attached files cannot exceed 10 MB. Use the "Sending files over 10 MB?" link below for large-file options.',
       invalidUrl: 'Please enter a valid website URL (e.g., https://example.com).',
       filesCountLabel: '{count} file(s) • {size} / 10 MB',
       removeLabel: 'Remove',
@@ -37,7 +37,7 @@
       sending: 'Envoi en cours...',
       sendEmailBtn: 'Envoyer le courriel',
       unsupportedFile: 'Type de fichier non pris en charge : {name}. Formats acceptés : PDF, Word, texte, images ou liens Web.',
-      maxSizeExceeded: 'La taille totale des fichiers joints ne peut pas dépasser 10 Mo.',
+      maxSizeExceeded: 'La taille totale des fichiers joints ne peut pas dépasser 10 Mo. Utilisez le lien « Fichiers de plus de 10 Mo ? » ci-dessous pour vos options.',
       invalidUrl: 'Veuillez entrer une adresse de site Web valide (ex. : https://exemple.ca).',
       filesCountLabel: '{count} fichier(s) • {size} / 10 Mo',
       removeLabel: 'Supprimer',
@@ -57,7 +57,7 @@
       sending: 'Enviando...',
       sendEmailBtn: 'Enviar correo',
       unsupportedFile: 'Tipo de archivo no compatible: {name}. Permitidos: PDF, Word, texto, imágenes o enlaces web.',
-      maxSizeExceeded: 'El tamaño total de los archivos adjuntos no puede superar los 10 MB.',
+      maxSizeExceeded: 'El tamaño total de los archivos adjuntos no puede superar los 10 MB. Usa el enlace "¿Archivos de más de 10 MB?" de abajo para ver tus opciones.',
       invalidUrl: 'Por favor ingresa una URL de sitio web válida (ej., https://ejemplo.com).',
       filesCountLabel: '{count} archivo(s) • {size} / 10 MB',
       removeLabel: 'Eliminar',
@@ -406,8 +406,36 @@
     const confirmBox = document.getElementById('formConfirmation');
     const confirmTitle = document.getElementById('confirmTitle');
     const confirmDesc = document.getElementById('confirmDesc');
+    const confirmActions = confirmBox ? confirmBox.querySelector('.confirmation-actions') : null;
     const mailtoRetry = document.getElementById('mailtoRetry');
     const copyFallbackBtn = document.getElementById('copyInquiryBtn');
+
+    const formSubjectInput = document.getElementById('formSubject');
+    const formReplyToInput = document.getElementById('formReplyTo');
+    const formNextInput = document.getElementById('formNext');
+    const hiddenRefWebsitesInput = document.getElementById('hiddenReferenceWebsites');
+    const hiddenAttachedFilesInput = document.getElementById('hiddenAttachedFilesList');
+
+    // Show confirmation banner cleanly when redirected back from FormSubmit (?sent=1)
+    try {
+      const currentParams = new URLSearchParams(window.location.search);
+      if (currentParams.get('sent') === '1' && confirmBox) {
+        if (confirmTitle) confirmTitle.textContent = T.confirmSentTitle;
+        if (confirmDesc) confirmDesc.textContent = T.confirmSentDesc;
+        if (confirmActions) confirmActions.style.display = 'none';
+        confirmBox.classList.add('visible');
+
+        currentParams.delete('sent');
+        const remainingQuery = currentParams.toString();
+        const cleanUrl = `${window.location.pathname}${remainingQuery ? `?${remainingQuery}` : ''}${window.location.hash || ''}`;
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
 
     const dropzone = document.getElementById('fileDropzone');
     const fileInput = document.getElementById('projectFiles');
@@ -751,97 +779,44 @@
       }
 
       const subject = `Website Project Inquiry (Email) from ${name}`;
-      const bodyLines = [
-        `Hello yourwebpage.online,`,
-        ``,
-        `I would like to start a custom website project via email.`,
-        ``,
-        `--- Client Details ---`,
-        `Name: ${name}`,
-        `Email: ${email}`,
-        ``,
-        `--- Website Requirements & Vision ---`,
-        details
-      ];
-      if (referenceUrls.length > 0) {
-        bodyLines.push('', '--- Reference Websites ---', ...referenceUrls);
+      const totalBytes = attachedFiles.reduce((sum, f) => sum + f.size, 0);
+      if (totalBytes > MAX_TOTAL_BYTES) {
+        showFormError(T.maxSizeExceeded);
+        return;
       }
-      if (attachedFiles.length > 0) {
-        bodyLines.push('', '--- Attached Files ---', ...attachedFiles.map((f) => `${f.name} (${formatBytes(f.size)})`));
+
+      if (formSubjectInput) formSubjectInput.value = subject;
+      if (formReplyToInput) formReplyToInput.value = email;
+      if (formNextInput && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('sent', '1');
+        nextUrl.hash = '';
+        formNextInput.value = nextUrl.toString();
       }
-      bodyLines.push('', 'Sent via yourwebpage.online');
-
-      const body = bodyLines.join('\n');
-      latestFormattedText = `To: ${TARGET_EMAIL}\nSubject: ${subject}\n\n${body}`;
-      const mailtoHref = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      mailtoRetry.setAttribute('href', mailtoHref);
-
-      const formData = new FormData();
-      formData.append('name', name);
-      formData.append('email', email);
-      formData.append('_replyto', email);
-      formData.append('_subject', subject);
-      formData.append('_captcha', 'false');
-      formData.append('_template', 'table');
-      formData.append('_honey', '');
-      formData.append('project_details', details);
-      formData.append('reference_websites', referenceUrls.length > 0 ? referenceUrls.join('\n') : 'None provided');
-      formData.append(
-        'attached_files_list',
-        attachedFiles.length > 0
+      if (hiddenRefWebsitesInput) {
+        hiddenRefWebsitesInput.value = referenceUrls.length > 0 ? referenceUrls.join('\n') : 'None provided';
+      }
+      if (hiddenAttachedFilesInput) {
+        hiddenAttachedFilesInput.value = attachedFiles.length > 0
           ? attachedFiles.map((f) => `${f.name} (${formatBytes(f.size)})`).join(', ')
-          : 'None'
-      );
-      attachedFiles.forEach((file) => {
-        formData.append('attachment[]', file, file.name);
-      });
+          : 'None';
+      }
+
+      // Sync dragged & selected files back into the native file input for multipart/form-data POST
+      if (fileInput && typeof DataTransfer !== 'undefined') {
+        const dt = new DataTransfer();
+        attachedFiles.forEach((file) => dt.items.add(file));
+        fileInput.files = dt.files;
+      }
 
       if (sendEmailBtn) {
         sendEmailBtn.disabled = true;
         sendEmailBtn.textContent = T.sending;
       }
 
-      try {
-        const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-          method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' }
-        });
-        const result = await response.json().catch(() => ({}));
-        const isSuccess = response.ok && (result.success === true || result.success === 'true');
-
-        if (!isSuccess) {
-          throw new Error(result.message || 'Submission failed');
-        }
-
-        if (confirmTitle) confirmTitle.textContent = T.confirmSentTitle;
-        if (confirmDesc) confirmDesc.textContent = T.confirmSentDesc;
-        confirmBox.classList.add('visible');
-
-        bookingForm.reset();
-        attachedFiles = [];
-        referenceUrls = [];
-        renderAttachedFiles();
-        renderReferenceUrls();
-
-        if (window.turnstile && typeof window.turnstile.reset === 'function' && turnstileState !== 'unavailable') {
-          window.turnstile.reset();
-          turnstileState = 'pending';
-        }
-        if (sendEmailBtn) {
-          sendEmailBtn.textContent = T.sendEmailBtn;
-          sendEmailBtn.disabled = false;
-        }
-      } catch {
-        showFormError(T.sendFailedPrefix);
-        if (confirmTitle) confirmTitle.textContent = T.confirmFallbackTitle;
-        if (confirmDesc) confirmDesc.textContent = T.confirmFallbackDesc;
-        confirmBox.classList.add('visible');
-        if (sendEmailBtn) {
-          sendEmailBtn.textContent = T.sendEmailBtn;
-          sendEmailBtn.disabled = false;
-        }
-      }
+      bookingForm.setAttribute('method', 'POST');
+      bookingForm.setAttribute('enctype', 'multipart/form-data');
+      HTMLFormElement.prototype.submit.call(bookingForm);
     });
 
     if (copyFallbackBtn) {

@@ -201,4 +201,33 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/seguridad.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/security.html" />
   </url>
+
+  <!-- Sending Large Files (>10 MB) Guide -->
+  <url>
+    <loc>https://yourwebpage.online/send-files.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/send-files.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/envoyer-fichiers.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/enviar-archivos.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/send-files.html" />
+  </url>
+  <url>
+    <loc>https://yourwebpage.online/fr/envoyer-fichiers.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/send-files.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/envoyer-fichiers.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/enviar-archivos.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/send-files.html" />
+  </url>
+  <url>
+    <loc>https://yourwebpage.online/es/enviar-archivos.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yourwebpage.online/send-files.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yourwebpage.online/fr/envoyer-fichiers.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yourwebpage.online/es/enviar-archivos.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yourwebpage.online/send-files.html" />
+  </url>
 </urlset>

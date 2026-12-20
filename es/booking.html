@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Inicia tu sitio web por correo o solicita una llamada opcional en Canadá. No pagas nada hasta que esté creada. Envía tus archivos hoy.">
   <meta name="twitter:image" content="https://yourwebpage.online/assets/images/hero-code-backdrop.jpg">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/styles.css?v=20261220a">
+  <link rel="stylesheet" href="/styles.css?v=20261220b">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json">
   {
@@ -188,10 +188,15 @@
               </div>
             </div>
 
+            <!-- Destino FormSubmit: conserva tu correo abajo o reemplázalo con tu identificador activado -->
             <form id="bookingForm" class="form-grid" action="https://formsubmit.co/vicente.roblesaguirre@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-              <input type="hidden" name="_subject" value="Nueva consulta de proyecto web">
+              <input type="hidden" name="_subject" id="formSubject" value="Nueva consulta de proyecto web">
+              <input type="hidden" name="_replyto" id="formReplyTo" value="">
+              <input type="hidden" name="_next" id="formNext" value="https://yourwebpage.online/es/booking.html?sent=1">
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="reference_websites" id="hiddenReferenceWebsites" value="">
+              <input type="hidden" name="attached_files_list" id="hiddenAttachedFilesList" value="">
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="clientName">Tu nombre *</label>
@@ -219,11 +224,14 @@
                     </svg>
                   </div>
                   <p class="dropzone-title">Arrastra archivos aquí</p>
-                  <p class="dropzone-hint">Suelta PDFs, documentos Word (.doc, .docx), archivos de texto, imágenes o enlaces de sitios web — o haz clic para elegir (máx. 10 MB)</p>
+                  <p class="dropzone-hint">Suelta PDFs, documentos Word (.doc, .docx), archivos de texto, imágenes o enlaces de sitios web — o haz clic para elegir (archivos pequeños de hasta ~5–10 MB en total)</p>
                   <input type="file" id="projectFiles" name="attachment[]" class="sr-only" multiple accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.pages,.md,.csv,.png,.jpg,.jpeg,.webp,.svg,.url,.webloc">
                 </div>
                 <ul id="attachedFilesList" class="attached-files-list" aria-live="polite"></ul>
                 <div id="filesMeta" class="files-meta"></div>
+                <div class="large-files-callout">
+                  <a href="/es/enviar-archivos.html" class="large-files-btn">¿Archivos de más de 10 MB? Ver tus opciones &rarr;</a>
+                </div>
 
                 <div class="ref-url-box">
                   <label for="refUrlInput" class="ref-url-label">Sitios web en los que basar tu página (pega o arrastra URLs)</label>
@@ -412,6 +420,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261219a"></script>
+  <script src="/script.js?v=20261220a"></script>
 </body>
 </html>
