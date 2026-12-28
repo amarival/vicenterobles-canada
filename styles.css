@@ -4205,6 +4205,439 @@ section.felt-surface:not(.hero):not(.booking-hero) {
   }
 }
 
+/* ==========================================================================
+   Clean Minimal White / Black / Blue Theme (Email Prep Checklist Pages)
+   ========================================================================== */
+body.page-clean-guide {
+  --clean-blue: #2563eb;
+  --clean-blue-dark: #1d4ed8;
+  --clean-blue-soft: #eff6ff;
+  --clean-blue-border: #bfdbfe;
+  --clean-blue-frame: #dbeafe;
+  --clean-ink: #0f172a;
+  --clean-ink-muted: #334155;
+  --clean-border: #e2e8f0;
+  background: #ffffff;
+  color: var(--clean-ink);
+}
+
+/* Remove dark-mode textures and hairlines on the clean guide page */
+body.page-clean-guide .section::before,
+body.page-clean-guide .section::after,
+body.page-clean-guide .site-footer::after,
+body.page-clean-guide .felt-grain,
+body.page-clean-guide .ambient-orb,
+body.page-clean-guide .hero-bg-media,
+body.page-clean-guide .hero-backdrop-scrim {
+  display: none !important;
+}
+
+/* Clean White Sticky Header with Blue Accents */
+body.page-clean-guide .site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--clean-border);
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .site-header.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  border-bottom-color: var(--clean-blue-border);
+  box-shadow: 0 8px 24px -16px rgba(37, 99, 235, 0.25);
+}
+
+body.page-clean-guide .brand-link,
+body.page-clean-guide .brand-wordmark strong {
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .brand-wordmark span {
+  color: var(--clean-blue);
+}
+
+body.page-clean-guide .nav-links > li > a,
+body.page-clean-guide .nav-dropdown-trigger {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .nav-links > li > a:hover,
+body.page-clean-guide .nav-links > li > a.active,
+body.page-clean-guide .nav-dropdown-trigger:hover,
+body.page-clean-guide .nav-dropdown-trigger.active,
+body.page-clean-guide .nav-dropdown.open > .nav-dropdown-trigger {
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .nav-links > li > a::after,
+body.page-clean-guide .nav-dropdown-trigger::after {
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+}
+
+body.page-clean-guide .nav-caret {
+  color: var(--clean-blue);
+}
+
+body.page-clean-guide .nav-dropdown-menu {
+  background: #ffffff;
+  border: 1px solid var(--clean-blue-border);
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.16);
+}
+
+body.page-clean-guide .nav-dropdown-menu a {
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .nav-dropdown-menu a span {
+  color: #64748b;
+}
+
+body.page-clean-guide .nav-dropdown-menu a:hover,
+body.page-clean-guide .nav-dropdown-menu a:focus-visible {
+  background: var(--clean-blue-soft);
+  color: var(--clean-blue-dark);
+}
+
+body.page-clean-guide .nav-dropdown-menu a:hover span {
+  color: var(--clean-blue);
+}
+
+body.page-clean-guide .lang-switcher {
+  background: #f8fafc;
+  border: 1px solid var(--clean-border);
+}
+
+body.page-clean-guide .lang-link {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .lang-link:hover {
+  color: var(--clean-blue-dark);
+}
+
+body.page-clean-guide .lang-link.active {
+  background: var(--clean-blue);
+  color: #ffffff;
+}
+
+body.page-clean-guide .lang-sep {
+  color: #cbd5e1;
+}
+
+body.page-clean-guide .hamburger {
+  background: #ffffff;
+  border: 1px solid var(--clean-blue-border);
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .hamburger:hover {
+  background: var(--clean-blue-soft);
+  border-color: var(--clean-blue);
+  color: var(--clean-blue-dark);
+}
+
+body.page-clean-guide .mobile-menu {
+  background: #ffffff;
+  border-top: 1px solid var(--clean-blue-border);
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .mobile-menu a.mobile-nav-item {
+  color: var(--clean-ink);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+body.page-clean-guide .mobile-nav-group {
+  background: #f8fafc;
+  border: 1px solid var(--clean-blue-frame);
+}
+
+body.page-clean-guide .mobile-nav-group-label {
+  color: var(--clean-blue);
+}
+
+body.page-clean-guide .mobile-nav-sub {
+  color: var(--clean-ink-muted);
+  border-bottom-color: #e2e8f0;
+}
+
+body.page-clean-guide .mobile-nav-sub:hover {
+  color: var(--clean-blue-dark);
+}
+
+body.page-clean-guide .mobile-lang-switcher .lang-link {
+  background: #f8fafc;
+  border-color: var(--clean-border);
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .mobile-lang-switcher .lang-link.active {
+  background: var(--clean-blue);
+  border-color: var(--clean-blue);
+  color: #ffffff;
+}
+
+/* Clean Blue Buttons */
+body.page-clean-guide .btn-primary {
+  background: var(--clean-blue);
+  color: #ffffff;
+  border-color: var(--clean-blue);
+  box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.45);
+}
+
+body.page-clean-guide .btn-primary:hover {
+  background: var(--clean-blue-dark);
+  border-color: var(--clean-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(29, 78, 216, 0.52);
+}
+
+body.page-clean-guide .btn-outline,
+body.page-clean-guide .btn-outline-light {
+  background: #ffffff;
+  color: var(--clean-blue-dark);
+  border: 1.5px solid var(--clean-blue-border);
+  backdrop-filter: none;
+}
+
+body.page-clean-guide .btn-outline:hover,
+body.page-clean-guide .btn-outline-light:hover {
+  background: var(--clean-blue-soft);
+  border-color: var(--clean-blue);
+  color: var(--clean-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.35);
+}
+
+body.page-clean-guide .btn:focus-visible,
+body.page-clean-guide a:focus-visible,
+body.page-clean-guide button:focus-visible {
+  outline: 2px solid var(--clean-blue);
+  outline-offset: 2px;
+}
+
+/* Simple Crisp White Hero */
+body.page-clean-guide .booking-hero {
+  background: #ffffff;
+  color: var(--clean-ink);
+  padding: calc(var(--header-h) + 44px) 0 36px;
+  border-bottom: 1px solid var(--clean-blue-frame);
+}
+
+body.page-clean-guide .booking-hero .section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--clean-blue-soft);
+  border: 1px solid var(--clean-blue-border);
+  color: var(--clean-blue-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body.page-clean-guide .booking-hero h1 {
+  color: #000000;
+  letter-spacing: -0.025em;
+}
+
+body.page-clean-guide .booking-hero p {
+  color: var(--clean-ink-muted);
+}
+
+/* Main White Section & Crisp Blue-Framed Cards */
+body.page-clean-guide .section {
+  background: #ffffff;
+  padding: 40px 0 72px;
+}
+
+body.page-clean-guide code {
+  background: var(--clean-blue-soft);
+  border: 1px solid var(--clean-blue-frame);
+  color: var(--clean-blue-dark);
+  font-weight: 600;
+}
+
+body.page-clean-guide .guide-intro-bar {
+  background: #f8fbff;
+  backdrop-filter: none;
+  border: 1.5px solid var(--clean-blue-border);
+  border-left: 4px solid var(--clean-blue);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px -10px rgba(37, 99, 235, 0.2);
+}
+
+body.page-clean-guide .guide-intro-bar p {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .guide-intro-bar strong {
+  color: #000000;
+}
+
+@keyframes cleanGuideFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.page-clean-guide .guide-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1.5px solid var(--clean-blue-frame);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.08);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  animation: cleanGuideFadeUp 0.45s ease both;
+}
+
+body.page-clean-guide .guide-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+body.page-clean-guide .guide-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--clean-blue);
+  box-shadow: 0 14px 28px -16px rgba(37, 99, 235, 0.28);
+}
+
+body.page-clean-guide .guide-card:hover::before {
+  transform: scaleX(1);
+}
+
+body.page-clean-guide .guide-num {
+  background: var(--clean-blue-soft);
+  border: 1.5px solid var(--clean-blue-border);
+  color: var(--clean-blue-dark);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+body.page-clean-guide .guide-card:hover .guide-num {
+  background: var(--clean-blue);
+  border-color: var(--clean-blue);
+  color: #ffffff;
+}
+
+body.page-clean-guide .guide-card h2 {
+  color: #000000;
+}
+
+body.page-clean-guide .guide-card p {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .guide-list li {
+  color: #1e293b;
+}
+
+body.page-clean-guide .guide-list li::before {
+  color: var(--clean-blue);
+}
+
+body.page-clean-guide .guide-list li strong {
+  color: #000000;
+}
+
+body.page-clean-guide .guide-list a {
+  color: var(--clean-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+body.page-clean-guide .guide-list a:hover {
+  color: var(--clean-blue-dark);
+}
+
+/* Copy-Paste Questionnaire Box */
+body.page-clean-guide .guide-template-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1.5px solid var(--clean-blue-border);
+  border-radius: 16px;
+  color: var(--clean-ink);
+  box-shadow: 0 8px 24px -18px rgba(37, 99, 235, 0.22);
+}
+
+body.page-clean-guide .guide-template-header h2 {
+  color: #000000;
+}
+
+body.page-clean-guide .guide-template-header p {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .guide-template-header strong {
+  color: #000000;
+}
+
+body.page-clean-guide .guide-template-pre {
+  background: #f8fafc;
+  border: 1.5px solid var(--clean-blue-frame);
+  color: #0f172a;
+}
+
+/* Clean Light Footer with Blue Accents */
+body.page-clean-guide .site-footer,
+body.page-clean-guide .site-footer.felt-surface {
+  background: #f8fafc;
+  border-top: 1.5px solid var(--clean-blue-frame);
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .footer-grid {
+  border-bottom-color: var(--clean-border);
+}
+
+body.page-clean-guide .footer-brand .brand-link,
+body.page-clean-guide .footer-brand .brand-wordmark strong {
+  color: var(--clean-ink);
+}
+
+body.page-clean-guide .footer-brand p {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .footer-col h2,
+body.page-clean-guide .footer-col h3,
+body.page-clean-guide .footer-col h4 {
+  color: #000000;
+}
+
+body.page-clean-guide .footer-links a,
+body.page-clean-guide .footer-links li {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .footer-links a:hover {
+  color: var(--clean-blue);
+}
+
+body.page-clean-guide .footer-bottom {
+  color: #64748b;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
