@@ -117,16 +117,17 @@ INFORMACIÓN OBLIGATORIA (* = Obligatorio)
 05. FOTOS, DOCUMENTOS ACTUALES, RESEÑAS Y LOGOS DE SOCIOS (Opcional)
 ------------------------------------------------------------------------
 
-19. Fotos y multimedia:
-    (¿Adjuntas fotos en alta resolución de tu equipo, local, interior,
-    platos, productos o trabajos—o prefieres que incluya fotos de
-    archivo profesionales?)
+19. Fotos y videos (usa un enlace en la nube para archivos grandes):
+    (En lugar de adjuntar muchas fotos o videos directamente a tu correo,
+    súbelos a una carpeta de Google Drive—o Dropbox, OneDrive, iCloud o
+    WeTransfer—configura el acceso como "Cualquier persona con el enlace"
+    y pega el enlace abajo. O avísame si prefieres fotos de archivo.)
 
 
-20. Documentos actuales adjuntos (o enlace para archivos grandes):
-    (Menús en PDF, folletos, listas de precios o archivos Word [.pdf,
-    .doc, .docx]. Para archivos de más de 25 MB, pega aquí un enlace de
-    Google Drive, Google Docs, Dropbox, OneDrive, iCloud o WeTransfer.)
+20. Documentos actuales / enlace de Google Docs:
+    (Logos, PDFs o archivos Word pequeños de menos de ~15 MB pueden
+    adjuntarse directo. Para Google Docs o carpetas/archivos más grandes,
+    pega aquí tu enlace compartido.)
 
 
 21. Testimonios y logos de clientes/socios:
@@ -163,7 +164,7 @@ INFORMACIÓN OBLIGATORIA (* = Obligatorio)
 
 ========================================================================
 Envía este archivo completo a: contact@yourwebpage.online
-Archivos grandes (>25 MB): https://yourwebpage.online/es/enviar-archivos.html
+Fotos/videos grandes (>15 MB — usa un enlace de Google Drive / nube): https://yourwebpage.online/es/enviar-archivos.html
 Llamadas opcionales: lun., mié., jue. y vie., 6:00 PM – 8:00 PM EST (Cerrado martes)
 https://yourwebpage.online/es/booking.html
 ========================================================================

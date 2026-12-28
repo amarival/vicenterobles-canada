@@ -117,16 +117,18 @@ REQUIRED INFORMATION (* = Mandatory)
 05. PHOTOS, EXISTING FILES, REVIEWS & PARTNER LOGOS (Optional)
 ------------------------------------------------------------------------
 
-19. Photos & Media:
-    (Are you attaching high-res photos of your team, storefront,
-    interior, dishes, products, or past work—or should I source
-    professional stock photos?)
+19. Photos & Videos (Please Use a Cloud Link for Large Files):
+    (Instead of attaching large photo sets or videos directly to your
+    email, please upload them to a Google Drive folder—or Dropbox,
+    OneDrive, iCloud, or WeTransfer—set access to "Anyone with the
+    link", and paste the link below. Or let me know if you want me to
+    source professional stock photos.)
 
 
-20. Existing Files Attached (or Large-File Link):
-    (PDF menus, brochures, price sheets, or Word docs [.pdf, .doc,
-    .docx]. For files over 25 MB, paste a Google Drive, Google Docs,
-    Dropbox, OneDrive, iCloud, or WeTransfer link here.)
+20. Existing Files / Google Docs Link:
+    (Small logos, PDFs, or Word docs under ~15 MB can be attached
+    directly. For Google Docs or larger files/folders, paste your
+    shareable link here.)
 
 
 21. Testimonials & Client/Partner Logos:
@@ -163,7 +165,7 @@ REQUIRED INFORMATION (* = Mandatory)
 
 ========================================================================
 Email this completed file to: contact@yourwebpage.online
-Large files (>25 MB): https://yourwebpage.online/send-files.html
+Large photos/videos (>15 MB — use a Google Drive / cloud link): https://yourwebpage.online/send-files.html
 Optional calls: Mon, Wed, Thu & Fri, 6:00 PM – 8:00 PM EST (Closed Tuesdays)
 https://yourwebpage.online/booking.html
 ========================================================================

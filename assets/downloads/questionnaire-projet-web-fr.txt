@@ -118,16 +118,18 @@ INFORMATIONS OBLIGATOIRES (* = Obligatoire)
 05. PHOTOS, FICHIERS EXISTANTS, AVIS ET LOGOS PARTENAIRES (Optionnel)
 ------------------------------------------------------------------------
 
-19. Photos et médias :
-    (Joignez-vous des photos haute résolution de votre équipe, façade,
-    intérieur, plats, produits ou réalisations—ou souhaitez-vous des
-    photos libres de droits ?)
+19. Photos et vidéos (utilisez un lien infonuagique pour les gros fichiers) :
+    (Au lieu de joindre de gros lots de photos ou des vidéos directement
+    à votre courriel, téléversez-les dans un dossier Google Drive—ou
+    Dropbox, OneDrive, iCloud ou WeTransfer—réglez l'accès sur « Tous
+    les utilisateurs disposant du lien », et collez le lien ci-dessous.
+    Ou indiquez-moi si vous souhaitez des photos libres de droits.)
 
 
-20. Fichiers existants joints (ou lien pour gros fichiers) :
-    (Menus PDF, brochures, listes de prix ou documents Word [.pdf, .doc,
-    .docx]. Pour les fichiers de plus de 25 Mo, collez un lien Google
-    Drive, Google Docs, Dropbox, OneDrive, iCloud ou WeTransfer ici.)
+20. Fichiers existants / lien Google Docs :
+    (Les petits logos, PDF ou documents Word de moins de ~15 Mo peuvent
+    être joints directement. Pour Google Docs ou les dossiers plus lourds,
+    collez votre lien de partage ici.)
 
 
 21. Témoignages et logos clients/partenaires :
@@ -164,7 +166,7 @@ INFORMATIONS OBLIGATOIRES (* = Obligatoire)
 
 ========================================================================
 Envoyez ce fichier rempli à : contact@yourwebpage.online
-Fichiers volumineux (>25 Mo) : https://yourwebpage.online/fr/envoyer-fichiers.html
+Photos/vidéos volumineuses (>15 Mo — lien Google Drive / infonuagique) : https://yourwebpage.online/fr/envoyer-fichiers.html
 Appels optionnels : lun., mer., jeu. et ven., 18 h – 20 h HNE (Fermé mardi)
 https://yourwebpage.online/fr/booking.html
 ========================================================================
