@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const TARGET_EMAIL = 'vicente.roblesaguirre@gmail.com';
+  const TARGET_EMAIL = 'contact@yourwebpage.online';
   const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
 
   const I18N = {
