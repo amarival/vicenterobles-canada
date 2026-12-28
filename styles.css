@@ -1702,12 +1702,68 @@ section.felt-surface:not(.hero):not(.booking-hero) {
   min-width: 0;
 }
 
+.mobile-collapse[open] .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.section-light .mobile-collapse-trigger,
+.mobile-collapse--light > .mobile-collapse-trigger {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.section-light .mobile-collapse-trigger:hover,
+.mobile-collapse--light > .mobile-collapse-trigger:hover {
+  background: #ffedd5;
+  border-color: #ea580c;
+  color: #9a3412;
+}
+
+.section-light .mobile-collapse-chevron,
+.mobile-collapse--light .mobile-collapse-chevron {
+  color: #ea580c;
+}
+
+.section-light .pricing-card.featured .mobile-collapse-trigger {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+.pricing-collapse {
+  margin-bottom: 16px;
+}
+
+.pricing-collapse:last-child {
+  margin-bottom: 0;
+}
+
+.pricing-collapse .pricing-list {
+  margin-bottom: 0;
+}
+
 @media (min-width: 768px) {
   .mobile-collapse-trigger {
     display: none;
   }
   .mobile-collapse-body {
     margin-top: 0;
+  }
+  .pricing-card > .pricing-collapse {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+  }
+  .pricing-card > .pricing-collapse:last-child {
+    margin-bottom: 0;
+  }
+  .pricing-collapse > .mobile-collapse-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 }
 
