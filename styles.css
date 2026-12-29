@@ -4147,6 +4147,59 @@ body.page-clean-guide .guide-template-pre {
   color: #0f172a;
 }
 
+/* Clean Legal / Privacy / Terms Document Card */
+body.page-clean-guide .privacy-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1.5px solid var(--clean-blue-frame);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px -16px rgba(37, 99, 235, 0.2);
+}
+
+body.page-clean-guide .privacy-section {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eef2ff;
+}
+
+body.page-clean-guide .privacy-section:last-of-type {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+body.page-clean-guide .privacy-section h2 {
+  color: #000000;
+}
+
+body.page-clean-guide .privacy-section p,
+body.page-clean-guide .privacy-section li {
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .privacy-section strong {
+  color: #000000;
+}
+
+body.page-clean-guide .privacy-section a {
+  color: var(--clean-blue);
+  text-underline-offset: 3px;
+}
+
+body.page-clean-guide .privacy-section a:hover {
+  color: var(--clean-blue-dark);
+}
+
+body.page-clean-guide .privacy-disclaimer {
+  background: #f8fbff;
+  border: 1.5px solid var(--clean-blue-border);
+  border-left: 4px solid var(--clean-blue);
+  color: var(--clean-ink-muted);
+}
+
+body.page-clean-guide .privacy-disclaimer strong {
+  color: #000000;
+}
+
 /* Clean Light Footer with Blue Accents */
 body.page-clean-guide .site-footer,
 body.page-clean-guide .site-footer.felt-surface {
