@@ -362,7 +362,12 @@
         document.querySelectorAll('.sp-price').forEach((el) => {
           const val = el.dataset[mode];
           if (val) {
-            el.innerHTML = `${val}<span style="font-size:0.9rem; color:var(--muted);">${moUnit}</span>`;
+            el.textContent = val;
+            const unitSpan = document.createElement('span');
+            unitSpan.style.fontSize = '0.9rem';
+            unitSpan.style.color = 'var(--muted)';
+            unitSpan.textContent = moUnit;
+            el.appendChild(unitSpan);
           }
         });
       });

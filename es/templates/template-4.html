@@ -410,6 +410,40 @@
       .pillars-grid, .sched-grid, .mem-grid, .quotes-grid, .ft-grid { grid-template-columns: 1fr; }
       .trainer-photos img:last-child { margin-top: 0; }
     }
+    @media (max-width: 767px) {
+      .vr-preview-bar { padding: 6px 12px; gap: 6px; }
+      .vr-preview-left { font-size: 0.78rem; }
+      .vr-btn-back, .vr-btn-book { min-height: 32px; padding: 5px 10px; font-size: 0.76rem; }
+      .hero { padding: 44px 0 38px; gap: 26px; }
+      .section { padding: 52px 0; }
+      .trainer-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .trainer-photos img { height: 190px; }
+      .pillars-grid,
+      .sched-grid,
+      .mem-grid,
+      .quotes-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 16px 2px 16px;
+        scrollbar-width: thin;
+      }
+      .pillars-grid > *,
+      .sched-grid > *,
+      .mem-grid > *,
+      .quotes-grid > * {
+        flex: 0 0 82vw;
+        max-width: 325px;
+        scroll-snap-align: start;
+        opacity: 1;
+        transform: none;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

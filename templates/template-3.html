@@ -462,6 +462,43 @@
       .saas-links, .nav-text-link, .vr-note { display: none; }
       .bento-grid, .region-grid, .ft-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 767px) {
+      .vr-preview-bar { padding: 6px 12px; gap: 6px; }
+      .vr-preview-left { font-size: 0.78rem; }
+      .vr-btn-back, .vr-btn-book { min-height: 32px; padding: 5px 10px; font-size: 0.76rem; }
+      .hero { padding: 44px 0 38px; gap: 28px; }
+      .section { padding: 52px 0; }
+      .feature-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; max-width: 100%; }
+      .feature-tabs::-webkit-scrollbar { display: none; }
+      .feature-tabs .ftab { flex: 0 0 auto; white-space: nowrap; }
+      .bento-grid,
+      .saas-pricing-grid,
+      .region-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 16px 2px 16px;
+        scrollbar-width: thin;
+      }
+      .bento-grid > *,
+      .saas-pricing-grid > * {
+        flex: 0 0 82vw;
+        max-width: 325px;
+        scroll-snap-align: start;
+        opacity: 1;
+        transform: none;
+      }
+      .region-grid > * {
+        flex: 0 0 68vw;
+        max-width: 240px;
+        scroll-snap-align: start;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

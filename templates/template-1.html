@@ -528,6 +528,40 @@
       .ft-grid { grid-template-columns: 1fr; }
       .tasting-price-box { text-align: left; }
     }
+    @media (max-width: 767px) {
+      .vr-preview-bar { padding: 6px 12px; gap: 6px; }
+      .vr-preview-left { font-size: 0.78rem; }
+      .vr-btn-back, .vr-btn-book { min-height: 32px; padding: 5px 10px; font-size: 0.76rem; }
+      .hero { min-height: auto; padding: 54px 0 46px; }
+      .section { padding: 52px 0; }
+      .story-photos { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .photo-frame img { height: 190px; }
+      .menu-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; max-width: 100%; }
+      .menu-tabs::-webkit-scrollbar { display: none; }
+      .menu-tabs .tab-btn { flex: 0 0 auto; white-space: nowrap; }
+      .menu-grid.active,
+      .snap-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 6px 2px 16px;
+        scrollbar-width: thin;
+      }
+      .menu-grid.active > .menu-item,
+      .snap-grid > * {
+        flex: 0 0 82vw;
+        max-width: 315px;
+        scroll-snap-align: start;
+        opacity: 1;
+        transform: none;
+      }
+      .private-media { min-height: 210px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

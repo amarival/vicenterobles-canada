@@ -443,6 +443,39 @@
     @media (max-width: 480px) {
       .ledger-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 767px) {
+      .vr-preview-bar { padding: 6px 12px; gap: 6px; }
+      .vr-preview-left { font-size: 0.78rem; }
+      .vr-btn-back, .vr-btn-book { min-height: 32px; padding: 5px 10px; font-size: 0.76rem; }
+      .hero-band { padding: 48px 0 42px; }
+      .section { padding: 52px 0; }
+      .ledger-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .projects-grid,
+      .disciplines-grid,
+      .materials-grid,
+      .process-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        padding: 6px 2px 16px;
+        scrollbar-width: thin;
+      }
+      .projects-grid > *,
+      .disciplines-grid > *,
+      .materials-grid > *,
+      .process-grid > * {
+        flex: 0 0 82vw;
+        max-width: 325px;
+        scroll-snap-align: start;
+        opacity: 1;
+        transform: none;
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
