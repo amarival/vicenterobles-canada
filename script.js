@@ -301,6 +301,7 @@
         btn.classList.add('active');
         const panel = document.getElementById('tab-' + btn.dataset.tab);
         if (panel) panel.classList.add('active');
+        refreshMobileCarousels();
       });
     });
   }
@@ -334,6 +335,7 @@
         document.querySelectorAll('.project-card').forEach((card) => {
           card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
         });
+        refreshMobileCarousels();
       });
     });
   }
@@ -385,7 +387,127 @@
         document.querySelectorAll('.class-card').forEach((card) => {
           card.style.display = (type === 'all' || card.dataset.type === type) ? '' : 'none';
         });
+        refreshMobileCarousels();
       });
     });
+  }
+
+  // 8. Mobile Horizontal Carousel Pagination Dots (replaces scrollbar on < 768px)
+  const CAROUSEL_SELECTORS = [
+    '.portfolio-grid',
+    '.pricing-grid',
+    '.menu-grid',
+    '.snap-grid',
+    '.projects-grid',
+    '.disciplines-grid',
+    '.materials-grid',
+    '.process-grid',
+    '.bento-grid',
+    '.saas-pricing-grid',
+    '.region-grid',
+    '.pillars-grid',
+    '.sched-grid',
+    '.mem-grid',
+    '.quotes-grid'
+  ].join(', ');
+
+  const carouselRefreshers = [];
+  function refreshMobileCarousels() {
+    carouselRefreshers.forEach((fn) => fn());
+  }
+
+  const carouselNodes = document.querySelectorAll(CAROUSEL_SELECTORS);
+  if (carouselNodes.length > 0) {
+    const mobileCarouselMq = window.matchMedia('(max-width: 767px)');
+    const slideWord = PAGE_LANG === 'fr' ? 'Carte' : (PAGE_LANG === 'es' ? 'Tarjeta' : 'Slide');
+    const navLabel = PAGE_LANG === 'fr' ? 'Pagination du carrousel' : (PAGE_LANG === 'es' ? 'Paginación del carrusel' : 'Carousel pagination');
+
+    carouselNodes.forEach((container) => {
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'carousel-dots';
+      dotsWrap.setAttribute('role', 'group');
+      dotsWrap.setAttribute('aria-label', navLabel);
+      dotsWrap.hidden = true;
+      container.insertAdjacentElement('afterend', dotsWrap);
+
+      let visibleItems = [];
+      let dotButtons = [];
+      let rafPending = false;
+
+      const updateActiveDot = () => {
+        if (!visibleItems.length || !dotButtons.length) return;
+        let activeIdx = 0;
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        if (maxScroll <= 4 || container.scrollLeft <= 6) {
+          activeIdx = 0;
+        } else if (container.scrollLeft >= maxScroll - 6) {
+          activeIdx = visibleItems.length - 1;
+        } else {
+          const viewCenter = container.scrollLeft + container.clientWidth / 2;
+          let closestDist = Infinity;
+          visibleItems.forEach((item, idx) => {
+            const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+            const dist = Math.abs(itemCenter - viewCenter);
+            if (dist < closestDist) {
+              closestDist = dist;
+              activeIdx = idx;
+            }
+          });
+        }
+        dotButtons.forEach((dot, idx) => {
+          const isCurrent = idx === activeIdx;
+          dot.classList.toggle('active', isCurrent);
+          if (isCurrent) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      };
+
+      const rebuildDots = () => {
+        if (!mobileCarouselMq.matches || getComputedStyle(container).display === 'none') {
+          dotsWrap.hidden = true;
+          return;
+        }
+        visibleItems = Array.from(container.children).filter(
+          (child) => getComputedStyle(child).display !== 'none'
+        );
+        if (visibleItems.length <= 1 || container.scrollWidth <= container.clientWidth + 4) {
+          dotsWrap.hidden = true;
+          return;
+        }
+        dotsWrap.hidden = false;
+        dotsWrap.textContent = '';
+        dotButtons = visibleItems.map((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'carousel-dot';
+          btn.setAttribute('aria-label', `${slideWord} ${idx + 1} / ${visibleItems.length}`);
+          btn.addEventListener('click', () => {
+            const targetLeft = item.offsetLeft - (container.clientWidth - item.offsetWidth) / 2;
+            container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          });
+          dotsWrap.appendChild(btn);
+          return btn;
+        });
+        updateActiveDot();
+      };
+
+      container.addEventListener('scroll', () => {
+        if (rafPending || dotsWrap.hidden) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          updateActiveDot();
+        });
+      }, { passive: true });
+
+      carouselRefreshers.push(rebuildDots);
+      rebuildDots();
+    });
+
+    if (typeof mobileCarouselMq.addEventListener === 'function') {
+      mobileCarouselMq.addEventListener('change', refreshMobileCarousels);
+    }
+    window.addEventListener('resize', refreshMobileCarousels, { passive: true });
+    window.addEventListener('load', refreshMobileCarousels);
   }
 })();

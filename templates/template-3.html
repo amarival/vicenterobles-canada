@@ -482,9 +482,13 @@
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
         gap: 14px;
-        padding: 16px 2px 16px;
-        scrollbar-width: thin;
+        padding: 16px 2px 8px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
       }
+      .bento-grid::-webkit-scrollbar,
+      .saas-pricing-grid::-webkit-scrollbar,
+      .region-grid::-webkit-scrollbar { display: none; }
       .bento-grid > *,
       .saas-pricing-grid > * {
         flex: 0 0 82vw;
@@ -499,6 +503,14 @@
         scroll-snap-align: start;
       }
     }
+    .carousel-dots { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 4px 0; }
+    .carousel-dots[hidden] { display: none; }
+    .carousel-dot { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255,255,255,0.28); cursor: pointer; position: relative; transition: width 0.22s ease, background-color 0.22s ease; }
+    .carousel-dot::after { content: ""; position: absolute; inset: -12px -6px; }
+    .carousel-dot.active { width: 24px; background: #38bdf8; }
+    .section-light-pricing .carousel-dot { background: rgba(15,23,42,0.22); }
+    .section-light-pricing .carousel-dot.active { background: #4f46e5; }
+    @media (min-width: 768px) { .carousel-dots { display: none !important; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -887,6 +899,6 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261220c"></script>
+  <script src="../script.js?v=20261228a"></script>
 </body>
 </html>

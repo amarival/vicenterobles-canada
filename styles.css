@@ -1722,12 +1722,54 @@ section.felt-surface:not(.hero):not(.booking-hero) {
 
 @media (min-width: 768px) {
   .mobile-collapse-trigger,
-  .mobile-swipe-hint {
-    display: none;
+  .mobile-swipe-hint,
+  .carousel-dots {
+    display: none !important;
   }
   .mobile-collapse-body {
     margin-top: 0;
   }
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 4px 0;
+}
+
+.carousel-dots[hidden] {
+  display: none;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.24);
+  cursor: pointer;
+  position: relative;
+  transition: width 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.carousel-dot::after {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
+
+.carousel-dot.active {
+  width: 24px;
+  background: #ea580c;
+}
+
+.carousel-dot:focus-visible {
+  outline: 2px solid #ea580c;
+  outline-offset: 3px;
 }
 
 .security-visual-panel {
@@ -3540,9 +3582,14 @@ section.felt-surface:not(.hero):not(.booking-hero) {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     gap: 16px;
-    padding: 6px 4px 18px;
+    padding: 6px 4px 8px;
     margin: 0 -4px;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .portfolio-grid::-webkit-scrollbar,
+  .pricing-grid::-webkit-scrollbar {
+    display: none;
   }
   .portfolio-grid > .portfolio-card {
     flex: 0 0 84vw;
@@ -3560,9 +3607,10 @@ section.felt-surface:not(.hero):not(.booking-hero) {
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     gap: 16px;
-    padding: 18px 4px 18px;
+    padding: 18px 4px 8px;
     margin: 0 -4px;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
   .pricing-grid > .pricing-card {
     flex: 0 0 84vw;
